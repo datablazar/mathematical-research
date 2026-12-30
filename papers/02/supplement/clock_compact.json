@@ -1,0 +1,9 @@
+{
+  "chord_identities": 289,
+  "corrected_estimates": 11550,
+  "deletions": 12,
+  "retained_gaps": 4,
+  "source_inequalities": 1824,
+  "support_blocks": 28,
+  "uncorrected_overshoots": 5
+}

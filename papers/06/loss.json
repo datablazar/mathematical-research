@@ -1,0 +1,6 @@
+{
+  "angular_checks": 21060,
+  "pairs": 30,
+  "positive_lower_bounds": 27,
+  "endpoint_control": true
+}

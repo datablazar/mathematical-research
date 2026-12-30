@@ -1,0 +1,17 @@
+{
+  "selection": {
+    "pairs": 1134,
+    "positive_gaps": 972,
+    "repeated_arguments": 216,
+    "inconsistent_or_steep_controls": 3
+  },
+  "pointwise_pairs": 80,
+  "small_constants": {
+    "retained": 540,
+    "discarded": 180,
+    "tested": 1170,
+    "nonconstant_values": 378,
+    "incompatible_without_thinning": 18
+  },
+  "cubic_samples": 2673
+}

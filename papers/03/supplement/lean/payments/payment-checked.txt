@@ -1,0 +1,84 @@
+lab_result (R : Rule) (d : ℕ) (dummy : Dummy R d) :
+  (∀ (p : ℕ), ∃ S, Quiet R S p) ∧
+    InfiniteIssues R ∧
+      (∀ (i : ℕ), 0 < terms R i ∧ RationalValue (terms R i)) ∧
+        HasSum (terms R) (A R) ∧
+          (0 < A R ∧ 0 < B R ∧ B R ≤ 1 / 8) ∧
+            (∀ (s : ℕ),
+                RationalValue (partialA R s) ∧
+                  RationalValue (run R s).paid ∧ partialA R s < A R ∧ (run R s).paid < B R) ∧
+              Tendsto (partialA R) atTop (𝓝 (A R)) ∧
+                Tendsto (fun s => (run R s).paid) atTop (𝓝 (B R)) ∧
+                  Tendsto (ratio R) atTop (𝓝 0) ∧
+                    ∀ (e : ℕ) (f : ℕ → ℕ) (Z W : ℝ), Reports R e f Z → HasSum (weighted R f) W → cost R e * B R ≠ W + Z
+'lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.finite_dependence {R U : Rule} (n : ℕ) (fee : ∀ e < n, R.fee e = U.fee e)
+  (base : ∀ s < n, ∀ e ≤ s, R.baseline s e = U.baseline s e)
+  (seen : ∀ s < n, ∀ e ≤ s, ∀ i < s, R.seen s e i = U.seen s e i) : run R n = run U n
+'Payment.finite_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.finite_injury (R : Rule) (p : ℕ) : ∃ S, Quiet R S p
+'Payment.finite_injury' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.budget (R : Rule) (n : ℕ) : ∑ s ∈ Finset.range n, charge R s ≤ 1 / 8
+'Payment.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.funds_bounded (R : Rule) (s : ℕ) : (run R s).paid + due (run R s) s 0 ≤ spent R s
+'Payment.funds_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.waiting_debt {R : Rule} {s p : ℕ} {L : ℝ} (ph : (run R s).phase p = Phase.waiting L) :
+  due (run R s) s (p + 1) ≤ spent R s * first p L
+'Payment.waiting_debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.protected_total {R : Rule} {s p : ℕ} {L : ℝ} (h : Permanent R s p L) :
+  B R ≤ (run R s).paid + first p L + first p L / 8
+'Payment.protected_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.issues_unbounded {R : Rule} {e : ℕ} (d : Dummy R e) : Tendsto (fun s => (run R s).used) atTop atTop
+'Payment.issues_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.rational_terms {R : Rule} (hi : InfiniteIssues R) (i : ℕ) : RationalValue (terms R i)
+'Payment.rational_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.rational_approximants (R : Rule) (s : ℕ) : RationalValue (partialA R s) ∧ RationalValue (run R s).paid
+'Payment.rational_approximants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.A_sum {R : Rule} (hi : InfiniteIssues R) : HasSum (terms R) (A R)
+'Payment.A_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.strict_tails {R : Rule} (hi : InfiniteIssues R) (s : ℕ) : partialA R s < A R ∧ (run R s).paid < B R
+'Payment.strict_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.window_clears (R : Rule) (m : ℕ) :
+  ∀ᶠ (S : ℕ) in atTop, ∀ (n : ℕ), ∀ᶠ (t : ℕ) in atTop, window m (run R S).used n (run R t) t = 0
+'Payment.window_clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.tail_comparison {R : Rule} (hi : InfiniteIssues R) (m : ℕ) :
+  ∀ᶠ (S : ℕ) in atTop, ↑m * (A R - partialA R S) ≤ B R - (run R S).paid
+'Payment.tail_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.vanishing {R : Rule} (hi : InfiniteIssues R) : Tendsto (ratio R) atTop (𝓝 0)
+'Payment.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.exists_issues {R : Rule} (hi : InfiniteIssues R) :
+  ∃ σ,
+    StrictMono σ ∧
+      (∀ (i : ℕ), Issue R (σ i) i) ∧
+        (StrictMono fun i => partialA R (σ i)) ∧
+          (StrictMono fun i => (run R (σ i)).paid) ∧
+            Tendsto (fun i => partialA R (σ i)) atTop (𝓝 (A R)) ∧
+              Tendsto (fun i => (run R (σ i)).paid) atTop (𝓝 (B R)) ∧ Tendsto (fun i => ratio R (σ i)) atTop (𝓝 0)
+'Payment.exists_issues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.known_limit {R : Rule} {e : ℕ} {f : ℕ → ℕ} {W Z : ℝ} (hi : InfiniteIssues R) (r : Reports R e f Z)
+  (hw : HasSum (weighted R f) W) : Tendsto (fun s => known R s e (run R s)) atTop (𝓝 W)
+'Payment.known_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.trial_bound {R : Rule} {e : ℕ} {f : ℕ → ℕ} {Z : ℝ} (r : Reports R e f Z) :
+  ∃ n, ∀ (s : ℕ), (run R s).current e ≤ n
+'Payment.trial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.secure {R : Rule} {e n : ℕ} (ho : Offers R e) (hb : ∀ (t : ℕ), (run R t).current e ≤ n) :
+  ∃ s p L, row p = e ∧ Permanent R s p L
+'Payment.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.permanent_factor {R : Rule} {s p : ℕ} {L : ℝ} {f : ℕ → ℕ} {Z : ℝ} (r : Reports R (row p) f Z)
+  (h : Permanent R s p L) : threshold R (row p) ≤ ↑(f (run R s).used)
+'Payment.permanent_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.new_mass {R : Rule} {s p : ℕ} {L : ℝ} {f : ℕ → ℕ} {W Z : ℝ} (hi : InfiniteIssues R) (r : Reports R (row p) f Z)
+  (hw : HasSum (weighted R f) W) (h : Permanent R s p L) :
+  known R s (row p) (run R s) + R.baseline s (row p) + (2 * cost R (row p) + 2) * first p L ≤ W + Z
+'Payment.new_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.excess {R : Rule} {s p : ℕ} {L : ℝ} {f : ℕ → ℕ} {W Z : ℝ} (hi : InfiniteIssues R) (r : Reports R (row p) f Z)
+  (hw : HasSum (weighted R f) W) (h : Permanent R s p L) : cost R (row p) * B R < W + Z
+'Payment.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.excludes {R : Rule} {e : ℕ} {f : ℕ → ℕ} {W Z : ℝ} (hi : InfiniteIssues R) (r : Reports R e f Z)
+  (hw : HasSum (weighted R f) W) : cost R e * B R ≠ W + Z
+'Payment.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.Example.slow_factors {R : Rule} (hi : InfiniteIssues R) :
+  ∃ g, Tendsto g atTop atTop ∧ Summable (weighted R fun i => 8 + g i)
+'Payment.Example.slow_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Payment.Example.compatible : ∃ R f W, Dummy R 0 ∧ Reports R 1 f 10 ∧ HasSum (weighted R f) W ∧ cost R 1 * B R ≠ W + 10
+'Payment.Example.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]

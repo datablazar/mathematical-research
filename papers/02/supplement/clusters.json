@@ -1,0 +1,15 @@
+{
+  "actions": 300,
+  "bad_atoms": 50,
+  "cancellations": 180,
+  "disjoint_rank_blocks": 100,
+  "larger_before_minimum": 180,
+  "negative_shifts": 24,
+  "no_skip_steps": 89,
+  "omitted_coding_rank_rejected": 1,
+  "positive_shifts": 18,
+  "protected_observations": 90,
+  "reordered_tails": 72,
+  "shift_cut_bounds": 14258,
+  "tail_bounds": 300
+}

@@ -1,0 +1,98 @@
+lab_result.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] (P : Witnesses X)
+  (R : Rule X) (z : ℕ → X) (G : Geometry P R z) :
+  (∀ (p t : ℕ), hits R p t ≤ 2 ^ p) ∧
+    (∀ (p : ℕ), ∃ S, Quiet R S p) ∧
+      Tendsto (fun s => (run R s).point) atTop (𝓝 (limit R)) ∧
+        (∀ h ∈ P.good, ∀ (m : ℕ), 0 < m → ∃ S, m ≤ P.level h S ∧ ∑' (i : ℕ), loss P R h (S + i) ≤ 2 * (1 / 2) ^ m / 4) ∧
+          ∀ (e : ℕ) (u : ℕ → ℕ → X) (a : Reads R e u),
+            (∀ (a : ℕ), Tendsto (u a) atTop (𝓝 (limit R))) →
+              (∀ (j : ℕ),
+                  ∃ s,
+                    pick R s = some (Nat.pair e j) ∧
+                      Quiet R (s + 1) (Nat.pair e j + 1) ∧
+                        ∀ t ≥ s + 1, (run R t).mark (Nat.pair e j) = some (scale (run R s) (Nat.pair e j))) ∧
+                ∀ (a : ℕ) (y : X), Dual P e y → Direction (limit R) (u a) y
+'lab_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.finite_injury.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (R : Rule X) (p : ℕ) :
+  ∃ S, Quiet R S p
+'Priority.finite_injury' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.rank_bound.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (R : Rule X) (p t : ℕ) :
+  hits R p t ≤ 2 ^ p
+'Priority.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.waiting_interval.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] {R : Rule X} {S t p : ℕ}
+  (h : ∀ i ≥ S, i < t → ∀ q ≤ p, pick R i ≠ some q) (hole : (run R S).mark p = none) (ht : S ≤ t) :
+  (run R t).count (row p) = (run R S).count (row p) ∧ scale (run R t) p = scale (run R S) p
+'Priority.waiting_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.settled_prefix.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] {R : Rule X} {e : ℕ}
+  (ok : Offers R e) (j : ℕ) : ∃ S, ∀ t ≥ S, ∀ i < j, (run R t).mark (Nat.pair e i) ≠ none
+'Priority.settled_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.survives.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] {R : Rule X} {e : ℕ} (ok : Offers R e)
+  (j : ℕ) :
+  ∃ s,
+    pick R s = some (Nat.pair e j) ∧
+      Quiet R (s + 1) (Nat.pair e j + 1) ∧
+        ∀ t ≥ s + 1, (run R t).mark (Nat.pair e j) = some (scale (run R s) (Nat.pair e j))
+'Priority.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.budget.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (R : Rule X) (n : ℕ) :
+  ∑ s ∈ Finset.range n, charge R s ≤ 1 / 4
+'Priority.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.converges.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] (R : Rule X) :
+  Tendsto (fun s => (run R s).point) atTop (𝓝 (limit R))
+'Priority.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.tail_hold.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] {R : Rule X} {s p : ℕ}
+  [CompleteSpace X] (hit : pick R s = some p) (h : Quiet R (s + 1) (p + 1)) :
+  dist (limit R) (run R (s + 1)).point ≤ eps (target p) * scale (run R s) p / 4
+'Priority.tail_hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.offers_of_reads.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] {R : Rule X} {e : ℕ}
+  {u : ℕ → ℕ → X} [CompleteSpace X] (r : Reads R e u) (hu : ∀ (a : ℕ), Tendsto (u a) atTop (𝓝 (limit R))) : Offers R e
+'Priority.offers_of_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.scaled_error.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] {R : Rule X} {s e j : ℕ}
+  {u : ℕ → ℕ → X} [CompleteSpace X] (r : Reads R e u) (hit : pick R s = some (Nat.pair e j))
+  (hq : Quiet R (s + 1) (Nat.pair e j + 1)) :
+  ∃ i,
+    j ≤ i ∧
+      i ≤ s ∧
+        dist ((scale (run R s) (Nat.pair e j))⁻¹ • (limit R - u (R.column j) i)) (R.dir s (Nat.pair e j)) ≤
+          5 * eps j / 4
+'Priority.scaled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.inner.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (P : Witnesses X) (e : ℕ) :
+  ∃ η, 0 < η ∧ ∀ (y : X), Dual P e y → ‖y‖ ≤ η → ∀ (s : ℕ), Allowed P s e y
+'Priority.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.on_dual.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] {R : Rule X} {e : ℕ} {u : ℕ → ℕ → X}
+  {col : ℕ} {z : ℕ → X} {y : X} {P : Witnesses X} [CompleteSpace X] (G : Geometry P R z) (r : Reads R e u)
+  (hu : ∀ (a : ℕ), Tendsto (u a) atTop (𝓝 (limit R))) (hd : Dual P e y) : Direction (limit R) (u col) y
+'Priority.on_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.from_below.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] {y : X} {w : ℕ → X} {x : X}
+  (d : Direction x w y) (v : X →L[ℝ] ℝ) (hv : ∀ᶠ (i : ℕ) in atTop, v (w i) ≤ v x) : 0 ≤ v y
+'Priority.from_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.row_total.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (R : Rule X) (e S : ℕ) :
+  (Summable fun i => rowCost R e (S + i)) ∧ ∑' (i : ℕ), rowCost R e (S + i) ≤ (1 / 2) ^ (run R S).count e / 8
+'Priority.row_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.projection_total.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] {R : Rule X} {S : ℕ} {z : ℕ → X}
+  {P : Witnesses X} {h m : ℕ} (G : Geometry P R z) (hg : h ∈ P.good) (hm : 0 < m) (hs : m ≤ P.level h S) :
+  (Summable fun i => loss P R h (S + i)) ∧ ∑' (i : ℕ), loss P R h (S + i) ≤ 2 * (1 / 2) ^ m / 4
+'Priority.projection_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Priority.Example.simultaneous :
+  ∃ P R z u,
+    Geometry P R z ∧
+      (∀ (a : ℕ), Tendsto (u a) atTop (𝓝 (limit R))) ∧
+        (∀ (e : ℕ), Nonempty (Reads R e u)) ∧
+          (∀ (e : ℕ) (y : ℝ), Dual P e y) ∧ ∀ (a : ℕ) (y : ℝ), Direction (limit R) (u a) y
+'Priority.Example.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+TailChecks.leastRank (act code : ℕ → ℕ) (entered : ℕ → ℕ → Prop) (t n : ℕ) (least : ∀ (i : ℕ), act t ≤ act i)
+  (repeatRule : ∀ (i j : ℕ), i < j → act i = act j → ∃ k, i < k ∧ k < j ∧ act k < act i)
+  (order : ∀ b < n, code b ≤ act t) (selfBit : ∀ b < n, code b = act t → entered b t)
+  (late : ∀ b < n, (∃ i, entered b i) → ¬entered b t → ∃ j, act j = code b) :
+  (∀ (i : ℕ), act i = act t → i = t) ∧ ∀ b < n, entered b t ↔ ∃ i, entered b i
+'TailChecks.leastRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+TailChecks.ratio (x y z r ε : ℝ) (hy : 1 ≤ y) (hz : |z| ≤ r) (hx : |x - z| ≤ ε) (hδ : y - 1 ≤ ε) :
+  |x / y - z| ≤ (1 + r) * ε
+'TailChecks.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+TailChecks.settled (acts : ℕ → Prop) (s : ℕ) (p final lower loss : ℝ) (pos : 0 < loss) (estimate : p - loss / 2 < lower)
+  (valid : lower ≤ final)
+  (budget : ∀ j ≥ s, acts j → (∀ (i : ℕ), s ≤ i → i < j → ¬acts i) → final ≤ p - loss + loss / 4) (j : ℕ) :
+  j ≥ s → ¬acts j
+'TailChecks.settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+TailChecks.skipped (v : ℕ → ℝ) (u b : ℕ) (hu : u ≤ b) (left : ∀ i < u, v i ≤ v (i + 1))
+  (right : ∀ i ≥ b, v i ≤ v (i + 1)) (bridge : v u ≤ v b) : Monotone fun i => if i < u then v i else v (max i b)
+'TailChecks.skipped' depends on axioms: [propext, Classical.choice, Quot.sound]

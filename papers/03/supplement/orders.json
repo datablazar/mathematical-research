@@ -1,0 +1,20 @@
+{
+  "completed_jump_bounds": 124,
+  "equal_size_failures": 3,
+  "incomplete_rows": 4,
+  "injective_charges": 1280,
+  "interval_bounds": 2700,
+  "mesh_checks": 3072,
+  "prefix_carries": 22,
+  "prefix_checks": 108,
+  "record_charges": 7216,
+  "row_charges": 8,
+  "small_scale_skips": 3840,
+  "smaller_coordinate_failures": 48,
+  "smooth_cap_checks": 2212,
+  "smooth_row_bounds": 360,
+  "split_increments": 108,
+  "subset_bounds": 2110,
+  "tail_bounds": 54,
+  "three_cell_checks": 6144
+}

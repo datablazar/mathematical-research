@@ -1,0 +1,17 @@
+{
+  "cancel_fast": 47,
+  "cancel_pair": 140,
+  "cancel_trial": 39,
+  "fast_pay": 8,
+  "fast_start": 63,
+  "issue_tail_checks": 11734,
+  "multiplier_checks": 1150,
+  "pair_pay": 193,
+  "pair_ratio_checks": 9530,
+  "pair_start": 220,
+  "restraint_checks": 6166,
+  "topups_at_cancel": 17,
+  "trial_fail": 120,
+  "trial_pay": 145,
+  "trial_start": 167
+}

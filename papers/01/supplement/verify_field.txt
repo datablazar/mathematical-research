@@ -1,0 +1,4 @@
+dyadic prefix pairs 32896
+variation and rounding paths 84
+two-dimensional offset crossing tests 580
+lower bounds for negative ordinary secant magnitudes [(16, 6238), (64, 1756832768924719198)]

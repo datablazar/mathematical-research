@@ -1,0 +1,13 @@
+m=4 endpoint / (h^2 M_2) = 41/16
+m=8 endpoint / (h^2 M_2) = 761/256
+m=16 endpoint / (h^2 M_2) = 196601/65536
+m=32 endpoint / (h^2 M_2) = 12884901881/4294967296
+k=2 ordered partitions=3, four first-stop tests passed
+k=3 ordered partitions=13, four first-stop tests passed
+k=4 ordered partitions=75, four first-stop tests passed
+k=5 ordered partitions=541, four first-stop tests passed
+k=6 ordered partitions=4683, four first-stop tests passed
+k=7 ordered partitions=47293, four first-stop tests passed
+k=8 ordered partitions=545835, four first-stop tests passed
+417 admissible signed blocks, 114 with a skipped zero
+42 simultaneous equalities, 168 single-condition failures

@@ -1,0 +1,10 @@
+{
+  "doubled_threshold_misses": 144,
+  "left_sibling_slopes": 511,
+  "negative_consecutive_steps": 44388,
+  "scalar_families": 19683,
+  "shared_endpoint_histories": 1344,
+  "single_vector_tests": 19683,
+  "stopped_nodes": 48,
+  "wrong_child_detected": 463
+}

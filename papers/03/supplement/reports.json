@@ -1,0 +1,16 @@
+{
+  "scheduled": {
+    "pieces": 119,
+    "reports": 612,
+    "advances": 1336,
+    "covers_endpoint": 118,
+    "violations": 0
+  },
+  "missing_delay": {
+    "pieces": 119,
+    "reports": 612,
+    "advances": 0,
+    "covers_endpoint": 118,
+    "violations": 84
+  }
+}

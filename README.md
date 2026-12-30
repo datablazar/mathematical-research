@@ -1,0 +1,44 @@
+# Computational evidence and selected Lean proofs
+
+**Sohail Ahmed** · The Open University, United Kingdom · [ORCID](https://orcid.org/0009-0001-1404-9484)
+
+Each guide describes the computations, expected results and limits of the evidence. The seven reserved manuscript DOIs will resolve after publication. The [paper index](papers.json) gives the SHA-256 of each PDF.
+
+## Reproduce the results
+
+Use Python 3.13, a POSIX shell and diff. The finite checks run offline with the standard library. From this directory run all seven suites or select one.
+
+```sh
+sh verify.sh
+sh verify.sh 07
+```
+
+The runner checks the release manifest, then compares results with saved outputs. A mismatch stops the run. Inspect the first differing result before changing any expected output. Floating-point results may depend on the platform.
+
+## Evidence by paper
+
+| Guide | Scope | Manuscript DOI |
+|---|---|---|
+| [01 · Solovay derivatives](papers/01/EVIDENCE.md) | Finite constructions and controls | [10.5281/zenodo.25794252](https://doi.org/10.5281/zenodo.25794252) |
+| [02 · Semicomputable directions](papers/02/EVIDENCE.md) | Finite schedules and 21 conditional Lean declarations | [10.5281/zenodo.25794264](https://doi.org/10.5281/zenodo.25794264) |
+| [03 · Strong Solovay reducibility](papers/03/EVIDENCE.md) | Finite reports and 25 Lean declarations for a supplied report table | [10.5281/zenodo.25794267](https://doi.org/10.5281/zenodo.25794267) |
+| [04 · Davis inequalities](papers/04/EVIDENCE.md) | Finite inequalities and numerical controls | [10.5281/zenodo.25794271](https://doi.org/10.5281/zenodo.25794271) |
+| [05 · Mixed second derivative](papers/05/EVIDENCE.md) | Exact finite checks | [10.5281/zenodo.25794273](https://doi.org/10.5281/zenodo.25794273) |
+| [06 · Largest roots](papers/06/EVIDENCE.md) | Integer checks and numerical diagnostics | [10.5281/zenodo.25794275](https://doi.org/10.5281/zenodo.25794275) |
+| [07 · Random forests](papers/07/EVIDENCE.md) | Exact checks and a seeded simulation | [10.5281/zenodo.25794292](https://doi.org/10.5281/zenodo.25794292) |
+
+## Check the formal results
+
+Use Lean 4.37.1 with leanchecker on PATH and built Mathlib at commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. Supply its absolute path. This separate command requires a writable working copy.
+
+```sh
+sh verify.sh lean /absolute/path/to/mathlib4
+```
+
+The scripts compile the modules, replay them with leanchecker and compare the reported axiom dependencies against saved transcripts. These results require the assumptions described in the guides for 02 and 03. No complete preprint is formally verified. The GitHub workflow runs only the finite checks.
+
+## Citation and use
+
+See [CITATION.cff](CITATION.cff) for the software citation. Cite the relevant paper for the mathematics. The preprints are separate works and their licences do not automatically extend to this draft software and data. No additional reuse licence has been granted yet.
+
+OpenAI Codex assisted with research, proofs, checks and writing. Claude Science reviewed earlier drafts. The preprints have not been peer reviewed.

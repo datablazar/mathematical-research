@@ -1,0 +1,12 @@
+{
+  "records": {
+    "traces": 20664,
+    "replacements": 18758,
+    "second_neighbour_needed": 383,
+    "full_or_empty": 12600
+  },
+  "lower_bounds": {
+    "program_lengths": 181873,
+    "weak_margin_failures": 2796
+  }
+}

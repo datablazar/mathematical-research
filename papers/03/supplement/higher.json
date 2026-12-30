@@ -1,0 +1,11 @@
+{
+  "affine_blend_failures": 51,
+  "block_bounds": 1784,
+  "coincident_blocks": 13959,
+  "endpoint_jets": 960,
+  "neighbour_checks": 21870,
+  "newton_shifts": 75,
+  "one_sided_failures": 5047,
+  "recursive_bounds": 932,
+  "small_gap_examples": 10
+}

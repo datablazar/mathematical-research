@@ -1,0 +1,2 @@
+Transfer, 405 exact coefficients verified. Repeated-mode control failures 200
+Directional averages, paired checks of the two bounds 7290

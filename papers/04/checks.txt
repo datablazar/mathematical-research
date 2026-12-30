@@ -1,0 +1,24 @@
+Noncommuting control rejected.
+Positive density in place of half-density rejected.
+Above cutoff reciprocal bounds: 9,481
+Adjacent means with a large decrease: 386
+Admissible finite majorants: 100
+Below cutoff reciprocal bounds: 15,799
+Control rejected anticipative singleton tests: 160
+Control rejected removing input dilation: 300
+Control unbounded loss from dropping previous mean: 29
+Endpoint energy and jump sums: 36
+Exact atom intersections: 288
+Exact fair product lower tests: 22
+Exact jump cost tests: 464
+Exact reverse walk lower tests: 6
+Interpolation below two: 564
+Large jumps above cutoff: 2
+Large jumps below cutoff: 2
+Large jumps exposing unbalanced fourth power: 8
+Nonempty events tested: 7,879,620
+Predictable sums with mixed costs: 3,296
+Restricted dual pairings: 188
+Three-coordinate reciprocal comparisons: 6,912
+Weighted pairings and reciprocal estimates: 268
+Finite comparisons passed. Floating-point tolerance 2e-9.

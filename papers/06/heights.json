@@ -1,0 +1,8 @@
+{
+  "orders": 10,
+  "configurations": 180,
+  "hessian_entries": 6930,
+  "positive_mixed_partials": 5940,
+  "gap_flow_entries": 6930,
+  "interpolation_and_density_checks": 2970
+}

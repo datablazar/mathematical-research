@@ -1,0 +1,8 @@
+{
+  "actions": 188,
+  "cancellations": 112,
+  "feasible_inner_tests": 654,
+  "linear_programmes": 156,
+  "repeated_ranks": 102,
+  "wedge_and_exposure_checks": 1233
+}

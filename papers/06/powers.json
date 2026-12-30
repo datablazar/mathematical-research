@@ -1,0 +1,8 @@
+{
+  "grids": 40,
+  "hessian_entries": 720,
+  "scaled_ratio": "4/3",
+  "derivative": "2/9",
+  "scaled_second": "-4/27",
+  "raw_second": "131072/19683"
+}

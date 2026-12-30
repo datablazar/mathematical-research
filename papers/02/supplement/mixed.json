@@ -1,0 +1,12 @@
+{
+  "directions": {
+    "inside": 158,
+    "outside": 1173
+  },
+  "finite_history": {
+    "actions": 25,
+    "erased_marks": 13,
+    "issued": 14
+  },
+  "rejected_reuse": true
+}

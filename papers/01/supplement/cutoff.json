@@ -1,0 +1,18 @@
+{
+  "aggregate_switch_gain": 52554,
+  "aggregate_threshold_cost": 4665,
+  "boxes": 11264,
+  "certified_extensions": 59,
+  "counted_jumps": 30792,
+  "frozen_sign_failures": 8,
+  "invalid_thresholds_rejected": 6,
+  "long_max_certified": 64,
+  "long_prefixes": 512,
+  "max_certified": 2,
+  "max_greedy": 6,
+  "paths": 1024,
+  "precision_checks": 1428,
+  "restarts": 128,
+  "retirements": 8,
+  "uncertainty_failures": 239
+}

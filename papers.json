@@ -1,0 +1,58 @@
+[
+  {
+    "number": "01",
+    "title": "The range of Solovay derivatives at random reals",
+    "doi": "10.5281/zenodo.25794252",
+    "pdf_sha256": "ee869216aa07f31236a3f598eae821c7f789eacb95d70a0267cb7587dd6072d8",
+    "guide": "papers/01/EVIDENCE.md",
+    "scope": "Finite constructions and controls"
+  },
+  {
+    "number": "02",
+    "title": "Semicomputable directions and unattained Solovay derivatives",
+    "doi": "10.5281/zenodo.25794264",
+    "pdf_sha256": "1e4b10c944f49e4a2b95c05c2dffc2484024bc7698b5750d93399639e48b74ba",
+    "guide": "papers/02/EVIDENCE.md",
+    "scope": "Finite schedules and 21 conditional Lean declarations"
+  },
+  {
+    "number": "03",
+    "title": "Strong Solovay reducibility and continuity of the derivative",
+    "doi": "10.5281/zenodo.25794267",
+    "pdf_sha256": "f0ac22dcf93da055dea8b5295e4d29fd577c297843ceb48438535e6648e5a8aa",
+    "guide": "papers/03/EVIDENCE.md",
+    "scope": "Finite reports and 25 Lean declarations for a supplied report table"
+  },
+  {
+    "number": "04",
+    "title": "Davis inequalities and sharp moment growth on commuting grids",
+    "doi": "10.5281/zenodo.25794271",
+    "pdf_sha256": "ad47a3684b69942129934ead6cf2b64ef0973a9d9b767109f3942e313ddd320b",
+    "guide": "papers/04/EVIDENCE.md",
+    "scope": "Finite inequalities and numerical controls"
+  },
+  {
+    "number": "05",
+    "title": "The sharp degree bound for the mixed second derivative",
+    "doi": "10.5281/zenodo.25794273",
+    "pdf_sha256": "c2e51334158c270844b6f769c1a9a1173a6da4809055ee01c6cc54e0a54473c6",
+    "guide": "papers/05/EVIDENCE.md",
+    "scope": "Exact finite checks"
+  },
+  {
+    "number": "06",
+    "title": "Largest roots of polynomials with matching moments",
+    "doi": "10.5281/zenodo.25794275",
+    "pdf_sha256": "09ce4e43051ffec054c7a8e76b9681d7667b009be65b25d510a1745d5327f497",
+    "guide": "papers/06/EVIDENCE.md",
+    "scope": "Integer checks and numerical diagnostics"
+  },
+  {
+    "number": "07",
+    "title": "Random spanning forests and skipped totals in integer optimisation",
+    "doi": "10.5281/zenodo.25794292",
+    "pdf_sha256": "0d2b18fd31a49f486e7838125dba211a35ba5c11a5a3c33e3c6eb0495bdb193b",
+    "guide": "papers/07/EVIDENCE.md",
+    "scope": "Exact checks and a seeded simulation"
+  }
+]

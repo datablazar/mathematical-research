@@ -1,0 +1,40 @@
+{
+  "energy": {
+    "paths": 128,
+    "squared_energy": "159909/524288",
+    "adjacent_error": "86643265/67108864",
+    "charges": [
+      7198,
+      25,
+      0
+    ],
+    "forced_fast_record": true
+  },
+  "bets": {
+    "paths": 1024,
+    "consecutive_pairs": 6144,
+    "wrong_timing_rejected": 1024
+  },
+  "density": {
+    "rounding_steps": 500,
+    "digit_cases": 5103
+  },
+  "dyadic_merges": {
+    "square": {
+      "prefixes": 256,
+      "unique_merges": 255
+    },
+    "reciprocal": {
+      "prefixes": 256,
+      "unique_merges": 255
+    },
+    "product": {
+      "prefixes": 256,
+      "unique_merges": 255
+    },
+    "abs": {
+      "prefixes": 256,
+      "unique_merges": 255
+    }
+  }
+}

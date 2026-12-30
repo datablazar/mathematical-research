@@ -1,0 +1,6 @@
+{
+  "absolute_closeness_controls": 41,
+  "coordinate_checks": 600,
+  "matching_steps": 24,
+  "positive_part_checks": 120
+}

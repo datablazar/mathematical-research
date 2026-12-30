@@ -1,0 +1,11 @@
+{
+  "challenge_paths": 6561,
+  "moves_to_end": 12500,
+  "priority_histories": 3125,
+  "retired_after_four_hits": 4875,
+  "retirements": 3217,
+  "retries": 6434,
+  "spacing_inequalities": 93750,
+  "stale_terms": 2700,
+  "tail_decompositions": 1200
+}

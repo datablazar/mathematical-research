@@ -1,0 +1,150 @@
+{
+  "experiments": [
+    {
+      "k": 2,
+      "brackets": 20,
+      "probabilities": 2
+    },
+    {
+      "k": 2,
+      "brackets": 20,
+      "probabilities": 2
+    },
+    {
+      "k": 3,
+      "brackets": 120,
+      "probabilities": 5
+    },
+    {
+      "k": 3,
+      "brackets": 120,
+      "probabilities": 5
+    },
+    {
+      "k": 4,
+      "brackets": 0,
+      "probabilities": 9
+    },
+    {
+      "k": 4,
+      "brackets": 0,
+      "probabilities": 9
+    },
+    {
+      "k": 5,
+      "brackets": 0,
+      "probabilities": 14
+    },
+    {
+      "k": 5,
+      "brackets": 0,
+      "probabilities": 14
+    },
+    {
+      "k": 6,
+      "brackets": 0,
+      "probabilities": 20
+    },
+    {
+      "k": 6,
+      "brackets": 0,
+      "probabilities": 20
+    },
+    {
+      "k": 7,
+      "brackets": 0,
+      "probabilities": 27
+    },
+    {
+      "k": 7,
+      "brackets": 0,
+      "probabilities": 27
+    },
+    {
+      "k": 8,
+      "brackets": 0,
+      "probabilities": 35
+    },
+    {
+      "k": 8,
+      "brackets": 0,
+      "probabilities": 35
+    },
+    {
+      "k": 9,
+      "brackets": 0,
+      "probabilities": 44
+    },
+    {
+      "k": 9,
+      "brackets": 0,
+      "probabilities": 44
+    },
+    {
+      "k": 10,
+      "brackets": 0,
+      "probabilities": 54
+    },
+    {
+      "k": 10,
+      "brackets": 0,
+      "probabilities": 54
+    }
+  ],
+  "perturbations": [
+    {
+      "k": 2,
+      "gap": "1/512",
+      "max_difference": "2/333217",
+      "same_8dp": false
+    },
+    {
+      "k": 2,
+      "gap": "1/131072",
+      "max_difference": "2/21743640577",
+      "same_8dp": true
+    },
+    {
+      "k": 2,
+      "gap": "1/8589934592",
+      "max_difference": "2/93386641897313796097",
+      "same_8dp": true
+    },
+    {
+      "k": 3,
+      "gap": "1/768",
+      "max_difference": "27/1677718",
+      "same_8dp": false
+    },
+    {
+      "k": 3,
+      "gap": "1/196608",
+      "max_difference": "27/109951162774",
+      "same_8dp": true
+    },
+    {
+      "k": 3,
+      "gap": "1/12884901888",
+      "max_difference": "27/472236648286964521366",
+      "same_8dp": true
+    },
+    {
+      "k": 7,
+      "gap": "1/1792",
+      "max_difference": "9261/134446810",
+      "same_8dp": false
+    },
+    {
+      "k": 7,
+      "gap": "1/458752",
+      "max_difference": "9261/8796151742170",
+      "same_8dp": true
+    },
+    {
+      "k": 7,
+      "gap": "1/30064771072",
+      "max_difference": "9261/37778931866805452406490",
+      "same_8dp": true
+    }
+  ]
+}

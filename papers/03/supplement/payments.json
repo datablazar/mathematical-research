@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "cancel_held": 191,
+    "cancel_waiting": 14,
+    "fail": 201,
+    "forced_excess": 1024,
+    "issue": 416,
+    "prefix_tail_tests": 416,
+    "prepare": 431
+  },
+  "rejected": {
+    "drop top-ups": "unpaid term",
+    "no restraint": "junior budget exceeded",
+    "reset history": "reused allocation code"
+  }
+}

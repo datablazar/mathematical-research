@@ -1,0 +1,8 @@
+{
+  "failures_using_new_sign": 195,
+  "mean_tests": 1023,
+  "most_switches": 5,
+  "nodes": 2047,
+  "off_path_rejections": 20,
+  "switches": 195
+}

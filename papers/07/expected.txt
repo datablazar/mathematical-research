@@ -1,0 +1,2 @@
+Exact word, recovery and integral checks passed.
+Median longest run at 200 sites in 6000 simulations: 6.0
