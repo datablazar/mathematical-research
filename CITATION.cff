@@ -8,3 +8,8 @@ authors:
     given-names: Sohail
     orcid: "https://orcid.org/0009-0001-1404-9484"
     affiliation: "The Open University, United Kingdom"
+doi: "10.5281/zenodo.25794543"
+repository-code: "https://github.com/datablazar/mathematical-research"
+license:
+  - MIT
+  - CC-BY-4.0

@@ -2,7 +2,7 @@
 
 **Sohail Ahmed** · The Open University, United Kingdom · [ORCID](https://orcid.org/0009-0001-1404-9484)
 
-Each guide describes the computations, expected results and limits of the evidence. The seven reserved manuscript DOIs will resolve after publication. The [paper index](papers.json) gives the SHA-256 of each PDF.
+Each guide describes the computations, expected results and limits of the evidence. The [software archive](https://doi.org/10.5281/zenodo.25794543) supplements the seven manuscripts below. DOI links resolve upon registration. The [paper index](papers.json) gives the SHA-256 of each PDF.
 
 ## Reproduce the results
 
@@ -39,6 +39,6 @@ The scripts compile the modules, replay them with leanchecker and compare the re
 
 ## Citation and use
 
-See [CITATION.cff](CITATION.cff) for the software citation. Cite the relevant paper for the mathematics. The preprints are separate works and their licences do not automatically extend to this draft software and data. No additional reuse licence has been granted yet.
+See [CITATION.cff](CITATION.cff) for the software citation. Cite the relevant paper for the mathematics. Code and Lean files use MIT. Original documentation and reference data use CC BY 4.0. See the [licence guide](LICENSE.md).
 
 OpenAI Codex assisted with research, proofs, checks and writing. Claude Science reviewed earlier drafts. The preprints have not been peer reviewed.
