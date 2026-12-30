@@ -1,8 +1,20 @@
-# Computational evidence and selected Lean proofs
+# Mathematical preprints
 
 **Sohail Ahmed** · The Open University, United Kingdom · [ORCID](https://orcid.org/0009-0001-1404-9484)
 
-Each guide describes the computations, expected results and limits of the evidence. The [software archive](https://doi.org/10.5281/zenodo.25794543) supplements the seven manuscripts below. DOI links resolve upon registration. The [paper index](papers.json) gives the SHA-256 of each PDF.
+These seven preprints have not been peer reviewed. Select a title to open the PDF or follow its DOI to Zenodo.
+
+| Paper | Preprint (PDF) | DOI |
+|---|---|---|
+| 01 | [The range of Solovay derivatives at random reals](papers/01/01-Ahmed-Solovay-v1.pdf) | [10.5281/zenodo.25794252](https://doi.org/10.5281/zenodo.25794252) |
+| 02 | [Semicomputable directions and unattained Solovay derivatives](papers/02/02-Ahmed-Directions-v1.pdf) | [10.5281/zenodo.25794264](https://doi.org/10.5281/zenodo.25794264) |
+| 03 | [Strong Solovay reducibility and continuity of the derivative](papers/03/03-Ahmed-Continuity-v1.pdf) | [10.5281/zenodo.25794267](https://doi.org/10.5281/zenodo.25794267) |
+| 04 | [Davis inequalities and sharp moment growth on commuting grids](papers/04/04-Ahmed-Davis-v1.pdf) | [10.5281/zenodo.25794271](https://doi.org/10.5281/zenodo.25794271) |
+| 05 | [The sharp degree bound for the mixed second derivative](papers/05/05-Ahmed-Derivatives-v1.pdf) | [10.5281/zenodo.25794273](https://doi.org/10.5281/zenodo.25794273) |
+| 06 | [Largest roots of polynomials with matching moments](papers/06/06-Ahmed-Largest-roots-v1.pdf) | [10.5281/zenodo.25794275](https://doi.org/10.5281/zenodo.25794275) |
+| 07 | [Random spanning forests and skipped totals in integer optimisation](papers/07/07-Ahmed-Forests-v1.pdf) | [10.5281/zenodo.25794292](https://doi.org/10.5281/zenodo.25794292) |
+
+[Evidence by paper](#evidence-by-paper) · [Reproduce the results](#reproduce-the-results) · [Software archive](https://doi.org/10.5281/zenodo.25794543) · [PDF checksums](papers.json)
 
 ## Reproduce the results
 
@@ -17,15 +29,15 @@ The runner checks the release manifest, then compares results with saved outputs
 
 ## Evidence by paper
 
-| Guide | Scope | Manuscript DOI |
-|---|---|---|
-| [01 · Solovay derivatives](papers/01/EVIDENCE.md) | Finite constructions and controls | [10.5281/zenodo.25794252](https://doi.org/10.5281/zenodo.25794252) |
-| [02 · Semicomputable directions](papers/02/EVIDENCE.md) | Finite schedules and 21 conditional Lean declarations | [10.5281/zenodo.25794264](https://doi.org/10.5281/zenodo.25794264) |
-| [03 · Strong Solovay reducibility](papers/03/EVIDENCE.md) | Finite reports and 25 Lean declarations for a supplied report table | [10.5281/zenodo.25794267](https://doi.org/10.5281/zenodo.25794267) |
-| [04 · Davis inequalities](papers/04/EVIDENCE.md) | Finite inequalities and numerical controls | [10.5281/zenodo.25794271](https://doi.org/10.5281/zenodo.25794271) |
-| [05 · Mixed second derivative](papers/05/EVIDENCE.md) | Exact finite checks | [10.5281/zenodo.25794273](https://doi.org/10.5281/zenodo.25794273) |
-| [06 · Largest roots](papers/06/EVIDENCE.md) | Integer checks and numerical diagnostics | [10.5281/zenodo.25794275](https://doi.org/10.5281/zenodo.25794275) |
-| [07 · Random forests](papers/07/EVIDENCE.md) | Exact checks and a seeded simulation | [10.5281/zenodo.25794292](https://doi.org/10.5281/zenodo.25794292) |
+| Paper | Guide | Scope | Manuscript DOI |
+|---|---|---|---|
+| [01 PDF](papers/01/01-Ahmed-Solovay-v1.pdf) | [Solovay derivatives](papers/01/EVIDENCE.md) | Finite constructions and controls | [10.5281/zenodo.25794252](https://doi.org/10.5281/zenodo.25794252) |
+| [02 PDF](papers/02/02-Ahmed-Directions-v1.pdf) | [Semicomputable directions](papers/02/EVIDENCE.md) | Finite schedules and 21 conditional Lean declarations | [10.5281/zenodo.25794264](https://doi.org/10.5281/zenodo.25794264) |
+| [03 PDF](papers/03/03-Ahmed-Continuity-v1.pdf) | [Strong Solovay reducibility](papers/03/EVIDENCE.md) | Finite reports and 25 Lean declarations for a supplied report table | [10.5281/zenodo.25794267](https://doi.org/10.5281/zenodo.25794267) |
+| [04 PDF](papers/04/04-Ahmed-Davis-v1.pdf) | [Davis inequalities](papers/04/EVIDENCE.md) | Finite inequalities and numerical controls | [10.5281/zenodo.25794271](https://doi.org/10.5281/zenodo.25794271) |
+| [05 PDF](papers/05/05-Ahmed-Derivatives-v1.pdf) | [Mixed second derivative](papers/05/EVIDENCE.md) | Exact finite checks | [10.5281/zenodo.25794273](https://doi.org/10.5281/zenodo.25794273) |
+| [06 PDF](papers/06/06-Ahmed-Largest-roots-v1.pdf) | [Largest roots](papers/06/EVIDENCE.md) | Integer checks and numerical diagnostics | [10.5281/zenodo.25794275](https://doi.org/10.5281/zenodo.25794275) |
+| [07 PDF](papers/07/07-Ahmed-Forests-v1.pdf) | [Random forests](papers/07/EVIDENCE.md) | Exact checks and a seeded simulation | [10.5281/zenodo.25794292](https://doi.org/10.5281/zenodo.25794292) |
 
 ## Check the formal results
 
@@ -41,4 +53,4 @@ The scripts compile the modules, replay them with leanchecker and compare the re
 
 See [CITATION.cff](CITATION.cff) for the software citation. Cite the relevant paper for the mathematics. Code and Lean files use MIT. Original documentation and reference data use CC BY 4.0. See the [licence guide](LICENSE.md).
 
-OpenAI Codex assisted with research, proofs, checks and writing. Claude Science reviewed earlier drafts. The preprints have not been peer reviewed.
+OpenAI Codex assisted with research, proofs, checks and writing. Claude Science reviewed earlier drafts.
