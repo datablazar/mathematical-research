@@ -6,15 +6,15 @@ These seven preprints have not been peer reviewed. Select a title to open the PD
 
 | Preprint (PDF) and DOI | Principal contributions |
 |---|---|
-| 01 · [The range of Solovay derivatives at random reals](papers/01/01-Ahmed-Solovay-v1.pdf)<br>[10.5281/zenodo.25794252](https://doi.org/10.5281/zenodo.25794252) | **Answered Question 2 of Hoyrup, Nava Saucedo and Stull in the negative.** We proved that some Δ⁰₃ real numbers cannot occur as Solovay derivatives, even when the random reference number can vary with the target. We also proved that the attainable values form a real closed field independent of the choice of random reference number approximable from below. |
-| 02 · [Semicomputable directions and unattained Solovay derivatives](papers/02/02-Ahmed-Directions-v1.pdf)<br>[10.5281/zenodo.25794264](https://doi.org/10.5281/zenodo.25794264) | **Resolved two open questions in computability theory.** We solved Hoyrup and Stull’s classification problem by determining exactly which sets of directions allow a point’s projections to be approximated from below. We also answered Question 1 of Hoyrup, Nava Saucedo and Stull by constructing an example where the upper and lower Solovay derivatives agree, yet no computable pair of approximations attains their common value. |
-| 03 · [Strong Solovay reducibility and continuity of the derivative](papers/03/03-Ahmed-Continuity-v1.pdf)<br>[10.5281/zenodo.25794267](https://doi.org/10.5281/zenodo.25794267) | **Answered a question of Kumabe, Miyabe and Suzuki by constructing a counterexample.** Even for two positive real numbers approximable from below, strong Solovay reducibility can hold without any continuously differentiable function witnessing it. We proved that the derivative can nevertheless be made uniformly as small as desired. |
-| 04 · [Davis inequalities and sharp moment growth on commuting grids](papers/04/04-Ahmed-Davis-v1.pdf)<br>[10.5281/zenodo.25794271](https://doi.org/10.5281/zenodo.25794271) | **Proved the discrete two-parameter Davis inequality recorded by Imkeller in 1989.** We extended the result to grids of any finite dimension with commuting filtrations. The expected maximum of a martingale and its expected square function bound each other up to dimension-dependent constants, without additional regularity assumptions. |
-| 05 · [The sharp degree bound for the mixed second derivative](papers/05/05-Ahmed-Derivatives-v1.pdf)<br>[10.5281/zenodo.25794273](https://doi.org/10.5281/zenodo.25794273) | **Closed the gap between the known upper and lower bounds for the mixed second derivative.** For trigonometric polynomials of degree at most <i>N</i>, we proved that the optimal L¹ comparison with the pure second derivatives grows like log <i>N</i> / log log <i>N</i>. This sharpens the exponent conjectured by Kazaniecki and Wojciechowski. The growth exceeds every smaller power of log <i>N</i> yet falls short of log <i>N</i> itself. |
-| 06 · [Largest roots of polynomials with matching moments](papers/06/06-Ahmed-Largest-roots-v1.pdf)<br>[10.5281/zenodo.25794275](https://doi.org/10.5281/zenodo.25794275) | **Gave an unconditional proof of a bound that previously depended on Erdős’s girth conjecture and determined its leading constant.** For degree-<i>n</i> polynomials with nonnegative real roots whose first <i>k</i> power sums agree, we proved that the largest possible ratio of their largest roots grows as <i>n</i><sup>1/k</sup> for each fixed <i>k</i> ≥ 2. |
-| 07 · [Random spanning forests and skipped totals in integer optimisation](papers/07/07-Ahmed-Forests-v1.pdf)<br>[10.5281/zenodo.25794292](https://doi.org/10.5281/zenodo.25794292) | **Derived an exact law for which totals a price can enforce in integer optimisation.** For a class of quadratic network costs, we proved that a random spanning forest determines the entire pattern of gaps. Each tree contributes one attainable total followed by one skipped total per additional vertex. We also determined the minimum number of success probabilities needed to recover the cost up to scale. |
+| 01 · [The range of Solovay derivatives at random reals](papers/01/01-Ahmed-Solovay-v1.pdf)<br>[Theorems](#01-solovay-derivatives-and-algorithmic-randomness) · [10.5281/zenodo.25794252](https://doi.org/10.5281/zenodo.25794252) | **Answered Question 2 of Hoyrup, Nava Saucedo and Stull in the negative.** We proved that some Δ⁰₃ real numbers cannot occur as Solovay derivatives, even when the random reference number can vary with the target. We also proved that the attainable values form a real closed field independent of the choice of random reference number approximable from below. |
+| 02 · [Semicomputable directions and unattained Solovay derivatives](papers/02/02-Ahmed-Directions-v1.pdf)<br>[Theorems](#02-semicomputable-directions-and-unattained-derivatives) · [10.5281/zenodo.25794264](https://doi.org/10.5281/zenodo.25794264) | **Resolved two open questions in computability theory.** We solved Hoyrup and Stull’s classification problem by determining exactly which sets of directions allow a point’s projections to be approximated from below. We also answered Question 1 of Hoyrup, Nava Saucedo and Stull by constructing an example where the upper and lower Solovay derivatives agree, yet no computable pair of approximations attains their common value. |
+| 03 · [Strong Solovay reducibility and continuity of the derivative](papers/03/03-Ahmed-Continuity-v1.pdf)<br>[Theorems](#03-strong-solovay-reducibility-and-continuous-differentiability) · [10.5281/zenodo.25794267](https://doi.org/10.5281/zenodo.25794267) | **Answered a question of Kumabe, Miyabe and Suzuki by constructing a counterexample.** Even for two positive real numbers approximable from below, strong Solovay reducibility can hold without any continuously differentiable function witnessing it. We proved that the derivative can nevertheless be made uniformly as small as desired. |
+| 04 · [Davis inequalities and sharp moment growth on commuting grids](papers/04/04-Ahmed-Davis-v1.pdf)<br>[Theorems](#04-davis-inequalities-for-multiparameter-martingales) · [10.5281/zenodo.25794271](https://doi.org/10.5281/zenodo.25794271) | **Proved the discrete two-parameter Davis inequality recorded by Imkeller in 1989.** We extended the result to grids of any finite dimension with commuting filtrations. The expected maximum of a martingale and its expected square function bound each other up to dimension-dependent constants, without additional regularity assumptions. |
+| 05 · [The sharp degree bound for the mixed second derivative](papers/05/05-Ahmed-Derivatives-v1.pdf)<br>[Theorems](#05-quantitative-ornstein-non-inequalities) · [10.5281/zenodo.25794273](https://doi.org/10.5281/zenodo.25794273) | **Closed the gap between the known upper and lower bounds for the mixed second derivative.** For trigonometric polynomials of degree at most <i>N</i>, we proved that the optimal L¹ comparison with the pure second derivatives grows like log <i>N</i> / log log <i>N</i>. This sharpens the exponent conjectured by Kazaniecki and Wojciechowski. The growth exceeds every smaller power of log <i>N</i> yet falls short of log <i>N</i> itself. |
+| 06 · [Largest roots of polynomials with matching moments](papers/06/06-Ahmed-Largest-roots-v1.pdf)<br>[Theorems](#06-largest-roots-and-matching-moments) · [10.5281/zenodo.25794275](https://doi.org/10.5281/zenodo.25794275) | **Proved the sharp fixed-order bound without assuming Erdős’s girth conjecture and determined its leading constant.** For degree-<i>n</i> polynomials with nonnegative real roots whose first <i>k</i> power sums agree, we proved that the largest possible ratio of their largest roots grows as <i>n</i><sup>1/k</sup> for each fixed <i>k</i> ≥ 2. |
+| 07 · [Random spanning forests and skipped totals in integer optimisation](papers/07/07-Ahmed-Forests-v1.pdf)<br>[Theorems](#07-random-spanning-forests-and-integer-optimisation) · [10.5281/zenodo.25794292](https://doi.org/10.5281/zenodo.25794292) | **Derived an exact law for which totals a price can enforce in integer optimisation.** For a class of quadratic network costs, we proved that a random spanning forest determines the entire pattern of gaps. Each tree contributes one attainable total followed by one skipped total per additional vertex. We also determined the minimum number of success probabilities needed to recover the cost up to scale. |
 
-[Evidence by paper](#evidence-by-paper) · [Reproduce the results](#reproduce-the-results) · [Software archive](https://doi.org/10.5281/zenodo.25794543) · [PDF checksums](papers.json)
+[Theorem guide](#theorem-guide) · [Evidence by paper](#evidence-by-paper) · [Reproduce the results](#reproduce-the-results) · [Software archive](https://doi.org/10.5281/zenodo.25794543) · [PDF checksums](papers.json)
 
 ## Reproduce the results
 
@@ -48,6 +48,74 @@ sh verify.sh lean /absolute/path/to/mathlib4
 ```
 
 The scripts compile the modules, replay them with leanchecker and compare the reported axiom dependencies against saved transcripts. These results require the assumptions described in the guides for 02 and 03. No complete preprint is formally verified. The GitHub workflow runs only the finite checks.
+
+## Theorem guide
+
+Theorem numbers refer to the linked version 1 preprints. Each entry identifies the earlier work, the precise result claimed here and the assumptions that matter for interpreting it.
+
+### 01 Solovay derivatives and algorithmic randomness
+
+[Paper 01 (PDF)](papers/01/01-Ahmed-Solovay-v1.pdf) · [Evidence guide](papers/01/EVIDENCE.md)
+
+**Theorem 1.1 — a number outside every range.** Question 2 of Hoyrup, Nava Saucedo and Stull’s [*Semicomputable geometry*](https://doi.org/10.4230/LIPIcs.ICALP.2018.129) asks whether every Δ⁰₃ real occurs as a Solovay derivative. The theorem constructs a single Δ⁰₃ real in [1/4, 3/4] that no choice of numerator or denominator in the stated classes can realise. The numerator may be a difference of two left-computably enumerable (left-c.e.) reals. The denominator may be any Martin-Löf random left-c.e. real.
+
+**Corollary 2.3 — algebraic structure.** All these denominators give the same real closed field. In particular, the field contains the positive square root of each of its positive elements and a root of every odd-degree polynomial over it. Every omitted real is transcendental over this field.
+
+**Theorem 5.1 — a sharp fluctuation criterion.** Suppose a rational approximation computed with access to the halting problem makes at most *b(k)* fluctuations of size 2<sup>−k</sup> at each scale. For nondecreasing bounds computable with the same access, every such limit belongs to the field exactly when the series ∑ 2<sup>−k</sup>*b(k)* converges. Divergence allows exceptions.
+
+### 02 Semicomputable directions and unattained derivatives
+
+[Paper 02 (PDF)](papers/02/02-Ahmed-Directions-v1.pdf) · [Evidence guide](papers/02/EVIDENCE.md)
+
+**Theorem 1.1 — semicomputability ranges.** Problem 1 of Hoyrup and Stull’s [*Semicomputable points in Euclidean spaces*](https://doi.org/10.4230/LIPIcs.MFCS.2019.48) asks which sets of computable directions can arise from a single point. A direction qualifies when the scalar product with that direction can be approximated from below. The theorem gives two necessary and sufficient conditions. The directions must form a convex cone over the computable reals, and the set of program indices describing them must belong to the arithmetical class Σ⁰₃.
+
+**Theorem 3.1 — equality without attainment.** For finite lower and upper derivatives ℓ ≤ *u*, the theorem characterises the possible pairs by the complexity of two sets of rationals, those below ℓ and those above *u*. Both sets must be Σ⁰₃, and this suffices. Taking equal endpoints yields the counterexample to Question 1 of [*Semicomputable geometry*](https://doi.org/10.4230/LIPIcs.ICALP.2018.129). The bounds coincide even though every computable pair of approximations has an error ratio that fails to converge to that value.
+
+### 03 Strong Solovay reducibility and continuous differentiability
+
+[Paper 03 (PDF)](papers/03/03-Ahmed-Continuity-v1.pdf) · [Evidence guide](papers/03/EVIDENCE.md)
+
+**Theorems 3.1 and 4.1 — separating differentiability from continuous differentiability.** Kumabe, Miyabe and Suzuki asked whether the function witnessing strong Solovay reducibility can always have a continuous derivative. See Remark 5.4 in the preprint numbering of [*Real closed fields via strong Solovay reducibility*](https://doi.org/10.1177/22113568251406825). Theorem 3.1 separates four comparison conditions at a single denominator. Theorem 4.1 identifies the second with strong Solovay reducibility and the third with existence of a continuously differentiable witness for positive left-c.e. reals. The separation holds even if the witness need not be computable.
+
+**Theorem 2.1 — a test for a continuously differentiable witness.** The criterion compares pairs of samples from computable rational approximations to the two numbers. After allowing for the prescribed approximation errors, the slopes between all sufficiently late pairs must tend uniformly to zero. The theorem proves that such approximations suffice to construct a witness.
+
+### 04 Davis inequalities for multiparameter martingales
+
+[Paper 04 (PDF)](papers/04/04-Ahmed-Davis-v1.pdf) · [Evidence guide](papers/04/EVIDENCE.md)
+
+**Theorem 1.1 — the discrete Davis inequality.** In [*On inequalities for two-parameter martingales*](https://doi.org/10.1007/BF01442879) (1989, pp. 329–330), Imkeller recorded the question of comparing the full maximum *M* with the rectangular square function *S*. The theorem proves that each expectation bounds the other up to a constant depending only on the dimension. It covers Hilbert-valued martingales on finite grids of commuting filtrations. The constants are independent of grid lengths, transition probabilities and the Hilbert space.
+
+**Theorem 1.2 — sharp moment growth.** In dimension *d*, the Lᵖ norm of *S* is at most a dimension-dependent constant times *p*<sup>d/2</sup> times the Lᵖ norm of *M* for every *p* ≥ 1. The exponent is optimal even on product grids of fair coin tosses. The theorem also controls positive powers of the ratio *S/M*, with the permitted range depending on how many filtrations lack regularity.
+
+### 05 Quantitative Ornstein non-inequalities
+
+[Paper 05 (PDF)](papers/05/05-Ahmed-Derivatives-v1.pdf) · [Evidence guide](papers/05/EVIDENCE.md)
+
+**Theorem 1.1 — the sharp degree bound.** [Ornstein’s non-inequality](https://doi.org/10.1007/BF00253928) rules out a uniform L¹ bound for the mixed second derivative in terms of the pure second derivatives. For trigonometric polynomials of degree at most *N*, [Kazaniecki and Wojciechowski](https://doi.org/10.4171/RMI/1441) obtained a lower bound of order √(log *N*) and noted an upper bound of order log *N*. Theorem 1.1 gives matching bounds of order **log *N* / log log *N***. Thus one is the supremum of the possible logarithmic lower-bound exponents, but the exponent one itself fails.
+
+**Theorem 1.1 and Corollary 3.4 — two extensions.** For 1 < *p* ≤ 2, the optimal Lᵖ constant has the order of the smaller of log *N* / log log *N* and 1/(*p* − 1). In higher dimensions the same L¹ growth holds for pure derivatives of a common even order compared with a mixed derivative of that order having at least one odd exponent.
+
+### 06 Largest roots and matching moments
+
+[Paper 06 (PDF)](papers/06/06-Ahmed-Largest-roots-v1.pdf) · [Evidence guide](papers/06/EVIDENCE.md)
+
+**Theorem 1.1 — sharp asymptotics for the largest-root ratio.** Problem 1.1 of Anari, Oveis Gharan, Saberi and Srivastava’s [*Approximating the largest root and applications to interlacing families*](https://doi.org/10.1137/1.9781611975031.66) concerns how much the leading coefficients reveal about the largest root. For two monic degree-*n* polynomials with nonnegative real roots, matching the first *k* coefficients after the leading term is equivalent by Newton’s identities to matching the first *k* power sums of the roots.
+
+For fixed *k* ≥ 2, the earlier work obtained the order *n*<sup>1/k</sup> for its lower bound assuming Erdős’s girth conjecture. Theorem 1.1 uses Chebyshev polynomials to establish the following unconditional expansion for the maximum ratio as *n* grows.
+
+> *R*<sub>max</sub> = 4<sup>1/k − 1</sup> *n*<sup>1/k</sup> + 1/2 + O<sub>k</sub>(*n*<sup>−1/k</sup>).
+
+**Theorem 1.2 — classification of local maxima.** Up to permutation, the normalised problem has exactly C(*n* − 2, *k* − 1) local maxima. Here C denotes the binomial coefficient. All maxima are strict. Each corresponds to an ordered decomposition of *n* − 1 into *k* positive integers.
+
+### 07 Random spanning forests and integer optimisation
+
+[Paper 07 (PDF)](papers/07/07-Ahmed-Forests-v1.pdf) · [Evidence guide](papers/07/EVIDENCE.md)
+
+**Theorem 2.1 — the joint law of skipped totals.** For a quadratic cost matrix given by a graph Laplacian plus a constant positive diagonal shift, the paper studies which integer totals minimise cost at some linear price. Under the uniform sampling model of the theorem, a random rooted spanning forest generates the pattern over a full period. Order the trees uniformly, replace each tree of size *s* by one attainable total and *s* − 1 skipped totals, then rotate the sequence uniformly. The ordered weights agree with those in Gabrielov’s [*Abelian avalanches and Tutte polynomials*](https://doi.org/10.1016/0378-4371(93)90267-8).
+
+**Theorem 4.3 — optimal experimental design.** In dimension *k* ≥ 2, exactly *k*(*k* + 1)/2 − 1 success probabilities are needed in the worst case to identify the cost matrix up to scale. The experiments can be fixed in advance using only weights one and two. Even an adaptive strategy cannot lower the worst-case count.
+
+**Theorem 5.1 — recovery from binary observations.** When the probabilities must themselves be estimated from *n* trials, the worst-case error for the normalised inverse matrix has order *n*<sup>−1/4</sup>. Away from degeneracy the rate improves to *n*<sup>−1/2</sup>.
 
 ## Citation and use
 
