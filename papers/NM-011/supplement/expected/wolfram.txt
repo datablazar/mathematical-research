@@ -1,0 +1,15 @@
+division.wls
+Minima by permutation: {2 - Sqrt[3], 1/3, 1/2, 1, 1/2, 1}
+Winning orders: {{1, 2, 3}}  minimum: 2 - Sqrt[3]  first ratios: {-1 + Sqrt[3], -1 + Sqrt[3]}
+Minima by permutation: {7*(-3 + 2*Sqrt[3]), 7, 7, 7, 7, 7}
+Winning orders: {{1, 2, 3}}  minimum: 7*(-3 + 2*Sqrt[3])  first ratios: {-1 + Sqrt[3], -1 + Sqrt[3]}
+Minima by permutation: {1, 3, 1, 3, 3, 3}
+Winning orders: {{1, 2, 3}, {2, 1, 3}}  minimum: 1  first ratios: {1, 0}
+Minima by permutation: {Root[-1 + 5*#1 - 3*#1^2 + #1^3 & , 1, 0], 2 - Sqrt[3], 2 - Sqrt[3], 1/3, 1/3, 1/3, (3 - Sqrt[5])/2, 1/2, 1/2, 1, 1, 1, 1/3, 1/3, 1/2, 1, 1/2, 1, 1/2, 1/2, 1, 1, 1/2, 1}
+Winning orders: {{1, 2, 3, 4}}  minimum: Root[-1 + 5*#1 - 3*#1^2 + #1^3 & , 1, 0]  first ratios: {Root[-2 + 2*#1 + #1^3 & , 1, 0], Root[-2 + 2*#1 + #1^3 & , 1, 0], Root[-2 + 2*#1 + #1^3 & , 1, 0]}
+Details.wls
+Rational construction q=3/4: 343 points and 58653 pairs. Maximum fourth power of quotient 81/32. Omitting B fails at 80 points.
+Interpolation checks 9008. Surviving powers 1000.
+Positive-weight-only feasibility rejects all 18 chambers at the cut endpoints.
+Cutoff endpoint jets k=0 through 5 passed. All lower-order controls rejected.
+Max monotonicity on the stated real domain passed. Irreducible family d=3 through 14.

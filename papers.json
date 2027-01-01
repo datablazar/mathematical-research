@@ -155,5 +155,35 @@
     "project": "Blue Skies",
     "short_name": "Principal Angles",
     "catalogue": "blue-skies/BS-003-Principal-Angles/README.md"
+  },
+  {
+    "number": "NM-011",
+    "title": "Sharp regularity in monomial division",
+    "doi": "10.5281/zenodo.25866248",
+    "pdf_sha256": "0d44883ab33e066e26b2fdfff3d2f8552613fe16f81a8d311204c25823fdb477",
+    "guide": "papers/NM-011/EVIDENCE.md",
+    "scope": "Lean proves the sharp real exponent, a sign obstruction for the least endpoint modulus, the finite cutoff allocation identity, several analytic estimates, the optimal degree bound for the threshold formula in every dimension at least two and the density of its positive irrational values. Python and Wolfram Language check finite examples, scale cuts, symbol supports and optimisation. Real quantifier elimination and the full regularity classification remain outside these formal results.",
+    "software_doi": "10.5281/zenodo.25866250",
+    "software_file": "Ahmed-Division-supplement-1.0.zip",
+    "software_sha256": "fa3e4d47015ddce09101f79da78792ad5574fe9b5124553a6362182557055c54",
+    "manuscript_id": "NM-011",
+    "project": "New Mathematics",
+    "short_name": "Division",
+    "catalogue": "new-mathematics/NM-011-Division/README.md"
+  },
+  {
+    "number": "NM-009",
+    "title": "Anisotropic Ornstein inequalities without a parity assumption",
+    "doi": "10.5281/zenodo.25866252",
+    "pdf_sha256": "3d5e270f111828f58c445dab872e01ce020217f90de6c5d4074d3265999d4ef8",
+    "guide": "papers/NM-009/EVIDENCE.md",
+    "scope": "Lean proves both directions of the scalar comparison on Euclidean space for real and complex test functions, with the stated coefficient bound. It also verifies a separate counterexample to positivity under separate subharmonicity. Wolfram Language and Python check exact examples and projection families. The singular-measure extension, general classification and priority claims remain outside the formal proofs.",
+    "software_doi": "10.5281/zenodo.25866254",
+    "software_file": "Ahmed-Qualitative-supplement-1.0.zip",
+    "software_sha256": "04b86f8c301f76373293f0b293a58be33e681b29104bae5932f0eafda95e4c47",
+    "manuscript_id": "NM-009",
+    "project": "New Mathematics",
+    "short_name": "Ornstein",
+    "catalogue": "new-mathematics/NM-009-Ornstein/README.md"
   }
 ]

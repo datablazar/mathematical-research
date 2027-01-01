@@ -1,4 +1,4 @@
-# Licences for version 2.1
+# Licences for version 2.2
 
 Copyright © 2026–2027 Sohail Ahmed
 

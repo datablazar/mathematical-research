@@ -17,7 +17,7 @@ for path in (root / "papers").rglob("*"):
 aliases = {}
 for item in json.loads((root / 'papers.json').read_text()):
     uid, number = item['manuscript_id'], item['number']
-    if not re.fullmatch(r'(NM|BS)-[0-9]{3,}', uid) or not re.fullmatch(r'[0-9]{2}', number):
+    if not re.fullmatch(r'(NM|BS)-[0-9]{3,}', uid) or (number != uid and not re.fullmatch(r'[0-9]{2}', number)):
         raise SystemExit("Invalid identifier")
     if uid in aliases or number in aliases or item['catalogue'] not in expected:
         raise SystemExit("Duplicate identifier or missing index")

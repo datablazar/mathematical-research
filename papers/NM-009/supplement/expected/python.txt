@@ -1,0 +1,2 @@
+All 32,768 coordinate projection families: order independence and maximal quotient.
+Two plane tests have slack. The witness is -1/16 and the rotated control fails.

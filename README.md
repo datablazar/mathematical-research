@@ -6,9 +6,9 @@
 
 Use the project ID for catalogue searches and the DOI for citation. Bare numbers 01–10 below are historical repository aliases. Each project assigns its own IDs independently of publication order.
 
-Release 2.1 adds papers 08–10 in their first editions. Papers 01–07 retain their version 2 editions. Each paper now has a [standalone software supplement](#evidence-by-paper).
+Release 2.2 adds NM-011 and NM-009 in their first editions. Papers 08–10 retain their first editions. Papers 01–07 retain their version 2 editions. Each paper now has a [standalone software supplement](#evidence-by-paper).
 
-These ten preprints have not been peer reviewed. Select a title to open the PDF or follow its DOI to Zenodo.
+These twelve preprints have not been peer reviewed. Select a title to open the PDF or follow its DOI to Zenodo.
 
 | Preprint (PDF) and DOI | Principal contributions |
 |---|---|
@@ -22,12 +22,14 @@ These ten preprints have not been peer reviewed. Select a title to open the PDF 
 | [BS-001](blue-skies/BS-001-Pearson/) · 08 · [Sharp algebraic degrees for Pearson correlation with interval data](papers/08/08-Ahmed-Correlation-v1.pdf)<br>[Theorems](#08-pearson-correlation-with-interval-data) · [10.5281/zenodo.25860286](https://doi.org/10.5281/zenodo.25860286) | **Determined the sharp algebraic degrees of the extreme correlations.** With rational inputs the maximum degree is six for independent rectangles and four for a common rectangle. Seven and five observations, respectively, suffice and are minimal. |
 | [BS-002](blue-skies/BS-002-Interval-Tables/) · 09 · [Sharp marginal coverage of interval tables under column deletion](papers/09/09-Ahmed-Intervals-v1.pdf)<br>[Theorems](#09-interval-tables-under-column-deletion) · [10.5281/zenodo.25860292](https://doi.org/10.5281/zenodo.25860292) | **Found the sharp probability of satisfying each interval constraint** when every one-column deletion permits an exact fit. Equal lengths within rows improve the guarantee, but arbitrarily small changes can destroy that improvement. |
 | [BS-003](blue-skies/BS-003-Principal-Angles/) · 10 · [Recovering principal angles from the larger of two squared projections](papers/10/10-Ahmed-Angles-v1.pdf)<br>[Theorems](#10-principal-angles-and-observing-calendars) · [10.5281/zenodo.25860296](https://doi.org/10.5281/zenodo.25860296) | **Recovered all principal angles from the distribution of a single maximum.** Two nine-date calendars can have identical spectral windows and unordered adjacent gaps yet give different false-alarm probabilities. |
+| [NM-011](new-mathematics/NM-011-Division/) · [Sharp regularity in monomial division](papers/NM-011/11-Ahmed-Division-v1.pdf)<br>[10.5281/zenodo.25866248](https://doi.org/10.5281/zenodo.25866248) | For xyz = y²zA + x²B + xz²C near the origin in real three-space, the largest attainable common Hölder exponent is 2 − √3. Semialgebraic solutions approach this exponent but do not attain it. A finite criterion determines the sharp regularity for monomial lists. Semialgebraic coefficients attain every smaller positive Hölder order and attain a finite positive endpoint exactly when it is rational. The threshold has optimal degree bound d − 1 in dimension d ≥ 2. Further results concern smooth data and kernels of monomial symbols. |
+| [NM-009](new-mathematics/NM-009-Ornstein/) · [Anisotropic Ornstein inequalities without a parity assumption](papers/NM-009/09-Ahmed-Qualitative-v1.pdf)<br>[10.5281/zenodo.25866252](https://doi.org/10.5281/zenodo.25866252) | For scalar constant-coefficient differential operators of a common positive weighted degree, an L¹ comparison holds exactly when the target is a linear combination of the comparisons with the corresponding coefficient bound. This removes the common parity assumption. A localisation argument allows singular Radon measures. A separate classification of second-order tests yields a counterexample to positivity under separate subharmonicity. A negative answer also follows from earlier work on analytic martingales. |
 
 [Theorem guide](#theorem-guide) · [Evidence by paper](#evidence-by-paper) · [Reproduce the results](#reproduce-the-results) · [Original v1 collection](https://doi.org/10.5281/zenodo.25794543) · [PDF checksums](papers.json)
 
 ## Reproduce the results
 
-Use Python 3.13, a POSIX shell and diff. The finite checks run offline with the standard library. From this directory run all ten suites or select one.
+Use Python 3.13, a POSIX shell and diff. The finite checks run offline with the standard library. From this directory run all twelve suites or select one.
 
 ```sh
 sh verify.sh
@@ -51,6 +53,8 @@ The runner checks the release manifest, then compares results with saved outputs
 | BS-001 · [08 PDF](papers/08/08-Ahmed-Correlation-v1.pdf) | [Pearson correlation with interval data](papers/08/EVIDENCE.md) | Exact endpoint examples, common-rectangle solver and selected Lean proofs | [10.5281/zenodo.25860286](https://doi.org/10.5281/zenodo.25860286) | [10.5281/zenodo.25860290](https://doi.org/10.5281/zenodo.25860290) |
 | BS-002 · [09 PDF](papers/09/09-Ahmed-Intervals-v1.pdf) | [Interval tables under column deletion](papers/09/EVIDENCE.md) | Interval feasibility, sharp coverage bounds and selected Lean proofs | [10.5281/zenodo.25860292](https://doi.org/10.5281/zenodo.25860292) | [10.5281/zenodo.25860294](https://doi.org/10.5281/zenodo.25860294) |
 | BS-003 · [10 PDF](papers/10/10-Ahmed-Angles-v1.pdf) | [Principal angles and observing calendars](papers/10/EVIDENCE.md) | Synthetic calendars, projection laws and selected Lean proofs | [10.5281/zenodo.25860296](https://doi.org/10.5281/zenodo.25860296) | [10.5281/zenodo.25860298](https://doi.org/10.5281/zenodo.25860298) |
+| [NM-011 PDF](papers/NM-011/11-Ahmed-Division-v1.pdf) | [Division](papers/NM-011/EVIDENCE.md) | Python, Mathematica and 20 Lean modules | [10.5281/zenodo.25866248](https://doi.org/10.5281/zenodo.25866248) | [10.5281/zenodo.25866250](https://doi.org/10.5281/zenodo.25866250) |
+| [NM-009 PDF](papers/NM-009/09-Ahmed-Qualitative-v1.pdf) | [Ornstein](papers/NM-009/EVIDENCE.md) | Python, Mathematica and 28 Lean modules | [10.5281/zenodo.25866252](https://doi.org/10.5281/zenodo.25866252) | [10.5281/zenodo.25866254](https://doi.org/10.5281/zenodo.25866254) |
 
 ## Check the formal results
 
@@ -60,7 +64,7 @@ Use Lean 4.37.1 with leanchecker on PATH and built Mathlib at commit `58f6e1abec
 sh verify.sh lean /absolute/path/to/mathlib4
 ```
 
-The scripts compile the modules, replay them with leanchecker and compare the reported axiom dependencies against saved transcripts. These results require the assumptions described in the guides for 02 and 03. For 08–10, use the separate Lean instructions in each evidence guide. No complete preprint is formally verified. The GitHub workflow runs only the finite checks.
+The scripts compile the modules, replay them with leanchecker and compare the reported axiom dependencies against saved transcripts. These results require the assumptions described in the guides for 02 and 03. For 08–10, NM-011 and NM-009, use the separate Lean instructions in each evidence guide. No complete preprint is formally verified. The GitHub workflow runs only the finite checks.
 
 ## Theorem guide
 
@@ -154,10 +158,22 @@ The common-rectangle algorithm uses a linear number of rational arithmetic opera
 
 **Theorem 2.1 and the calendar application.** The comparison uses two fixed floating-mean frequencies under independent Gaussian errors of equal variance. It does not calibrate an adaptive frequency search.
 
+### NM-011 · Sharp regularity in monomial division
+
+For xyz = y²zA + x²B + xz²C near the origin in real three-space, the largest attainable common Hölder exponent is 2 − √3. Semialgebraic solutions approach this exponent but do not attain it. A finite criterion determines the sharp regularity for monomial lists. Semialgebraic coefficients attain every smaller positive Hölder order and attain a finite positive endpoint exactly when it is rational. The threshold has optimal degree bound d − 1 in dimension d ≥ 2. Further results concern smooth data and kernels of monomial symbols.
+
+Lean proves the sharp real exponent, a sign obstruction for the least endpoint modulus, the finite cutoff allocation identity, several analytic estimates, the optimal degree bound for the threshold formula in every dimension at least two and the density of its positive irrational values. Python and Wolfram Language check finite examples, scale cuts, symbol supports and optimisation. Real quantifier elimination and the full regularity classification remain outside these formal results.
+
+[Preprint](https://doi.org/10.5281/zenodo.25866248) · [Software](https://doi.org/10.5281/zenodo.25866250)
+
+### NM-009 · Anisotropic Ornstein inequalities without a parity assumption
+
+For scalar constant-coefficient differential operators of a common positive weighted degree, an L¹ comparison holds exactly when the target is a linear combination of the comparisons with the corresponding coefficient bound. This removes the common parity assumption. A localisation argument allows singular Radon measures. A separate classification of second-order tests yields a counterexample to positivity under separate subharmonicity. A negative answer also follows from earlier work on analytic martingales.
+
+Lean proves both directions of the scalar comparison on Euclidean space for real and complex test functions, with the stated coefficient bound. It also verifies a separate counterexample to positivity under separate subharmonicity. Wolfram Language and Python check exact examples and projection families. The singular-measure extension, general classification and priority claims remain outside the formal proofs.
+
+[Preprint](https://doi.org/10.5281/zenodo.25866252) · [Software](https://doi.org/10.5281/zenodo.25866254)
+
 ## Citation and use
 
 Cite the individual software DOI in [Evidence by paper](#evidence-by-paper) for the checks you use. Each ZIP includes its own CITATION.cff. Cite the relevant paper for the mathematics. Code and Lean files use MIT. Original documentation and reference data use CC BY 4.0. See the [licence guide](LICENSE.md).
-
-Each preprint includes the following declaration.
-
-> GPT-6.3 Astra and Claude Opus 5.6 were extensively used in the development of this paper.

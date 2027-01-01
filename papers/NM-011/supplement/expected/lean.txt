@@ -1,0 +1,510 @@
+def Division.Exponents : Set ℝ :=
+{β |
+  0 < β ∧
+    ∃ r K,
+      0 < r ∧
+        0 ≤ K ∧
+          ∃ A B C,
+            Division.Solves A B C r ∧ Division.OnCube A r K β ∧ Division.OnCube B r K β ∧ Division.OnCube C r K β}
+def Division.Solves : (ℝ → ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ → ℝ) → ℝ → Prop :=
+fun A B C r =>
+  ∀ (x y z : ℝ), |x| < r → |y| < r → |z| < r → x * y * z = y ^ 2 * z * A x y z + x ^ 2 * B x y z + x * z ^ 2 * C x y z
+def Division.OnCube : (ℝ → ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → Prop :=
+fun f r K β =>
+  ∀ (x y z u v w δ : ℝ),
+    |x| < r →
+      |y| < r →
+        |z| < r →
+          |u| < r → |v| < r → |w| < r → |x - u| ≤ δ → |y - v| ≤ δ → |z - w| ≤ δ → |f x y z - f u v w| ≤ K * δ ^ β
+def Division.ReflectX : (ℝ → ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → Prop :=
+fun f r K β => ∀ (x y z : ℝ), 0 < x → x < r → |y| < r → |z| < r → |f x y z - f (-x) y z| ≤ K * x ^ β
+def Division.ReflectY : (ℝ → ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → Prop :=
+fun f r K β => ∀ (x y z : ℝ), |x| < r → 0 < y → y < r → |z| < r → |f x y z - f x (-y) z| ≤ K * y ^ β
+structure Division.Range (q : ℝ) : Prop
+number of parameters: 1
+fields:
+  Division.Range.pos : 0 < q
+  Division.Range.lt : q < 1
+  Division.Range.bal : 2 ≤ q * q + 2 * q
+constructor:
+  Division.Range.mk {q : ℝ} (pos : 0 < q) (lt : q < 1) (bal : 2 ≤ q * q + 2 * q) : Division.Range q
+def Division.radius : ℝ → ℝ → ℝ → ℝ :=
+fun q x y => max (|x| ^ q) |y|
+def Division.ratio : ℝ → ℝ → ℝ → ℝ :=
+fun q x y => y / Division.radius q x y
+def Division.keep : ℝ → ℝ → ℝ → ℝ :=
+fun q x y => 1 - Division.ratio q x y ^ 2
+def Division.coeff : ℝ → ℝ → ℝ → ℝ :=
+fun q x y => x * Division.ratio q x y / Division.radius q x y
+def Division.rest : ℝ → ℝ → ℝ → ℝ :=
+fun q y z => y * z * Division.keep q y z
+def Division.first : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun q x y z => Division.coeff q x y * Division.keep q y z
+def Division.middle : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun q x y z => Division.keep q x y * Division.rest q y z / x
+def Division.last : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun q _x y z => Division.coeff q y z
+def Division.AtScale : (ℝ → ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → Prop :=
+fun f r t b =>
+  ∀ (x y z u v w : ℝ),
+    |x| < r →
+      |y| < r →
+        |z| < r → |u| < r → |v| < r → |w| < r → |x - u| ≤ t → |y - v| ≤ t → |z - w| ≤ t → |f x y z - f u v w| ≤ b
+def Division.PolynomialGraph : (ℝ → ℝ) → Prop :=
+fun W =>
+  ∃ S,
+    S.Nonempty ∧
+      ∃ c, (∀ p ∈ S, c p ≠ 0) ∧ ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), ∑ p ∈ S, c p * t ^ p.1 * W t ^ p.2 = 0
+def Division.atPair : ℝ → ℝ → MvPolynomial Bool ℝ →+* ℝ :=
+fun t w => MvPolynomial.eval fun b => if b = true then w else t
+def Division.SignGraph : (ℝ → ℝ) → Prop :=
+fun W =>
+  ∃ n P rule,
+    ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), ∀ (w : ℝ), (rule fun i => ((Division.atPair t w) (P i)).sign) ↔ w = W t
+def Division.modulusBounds : (ℝ → ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ → ℝ) → ℝ → ℝ → Set ℝ :=
+fun A B C r t => {b | 0 ≤ b ∧ Division.AtScale A r t b ∧ Division.AtScale B r t b ∧ Division.AtScale C r t b}
+def Division.leastModulus : (ℝ → ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ → ℝ) → (ℝ → ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun A B C r t => sInf (Division.modulusBounds A B C r t)
+structure Division.Cutoff (ψ : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  Division.Cutoff.bounds : ∀ (t : ℝ), 0 ≤ t → 0 ≤ ψ t ∧ ψ t ≤ 1
+  Division.Cutoff.plateau : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → ψ t = 1
+  Division.Cutoff.stop : ∀ (t : ℝ), 2 ≤ t → ψ t = 0
+constructor:
+  Division.Cutoff.mk {ψ : ℝ → ℝ} (bounds : ∀ (t : ℝ), 0 ≤ t → 0 ≤ ψ t ∧ ψ t ≤ 1)
+    (plateau : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → ψ t = 1) (stop : ∀ (t : ℝ), 2 ≤ t → ψ t = 0) : Division.Cutoff ψ
+def Division.eta.{u_1} : {ι : Type u_1} → (ℝ → ℝ) → (ι → ℝ) → Finset ι → ι → ℝ :=
+fun {ι} ψ h E b => ∏ c ∈ E, ψ (h b / h c)
+def Division.denominator.{u_1} : {ι : Type u_1} → (ℝ → ℝ) → (ι → ℝ) → Finset ι → ℝ :=
+fun {ι} ψ h E => ∑ b ∈ E, Division.eta ψ h E b
+def Division.theta.{u_1} : {ι : Type u_1} → (ℝ → ℝ) → (ι → ℝ) → Finset ι → ι → ℝ :=
+fun {ι} ψ h E b => Division.eta ψ h E b / Division.denominator ψ h E
+def Division.signedCutoff.{u_1} : {ι : Type u_1} → (ι → ℝ) → Finset ι → ℝ :=
+fun {ι} χ E => (-1) ^ (E.card + 1) * ∏ c ∈ E, χ c
+def Division.piece.{u_1} : {ι : Type u_1} → (ℝ → ℝ) → (ι → ℝ) → (ι → ℝ) → (ι → ℝ) → Finset ι → ι → ℝ :=
+fun {ι} ψ h χ q E b => Division.signedCutoff χ E * Division.theta ψ h E b * q b
+def Division.allocated.{u_1, u_2} : {ι : Type u_1} →
+  [DecidableEq ι] →
+    {γ : Type u_2} → [DecidableEq γ] → (ℝ → ℝ) → (ι → ℝ) → (ι → ℝ) → (ι → ℝ) → Finset ι → (ι → γ) → γ → ℝ :=
+fun {ι} [DecidableEq ι] {γ} [DecidableEq γ] ψ h χ q U tag s =>
+  ∑ E ∈ U.powerset.erase ∅, ∑ b ∈ E with tag b = s, Division.piece ψ h χ q E b
+def Division.First.Admissible : {d : ℕ} → (Fin d → ℤ) → Fin d → Prop :=
+fun {d} a i => ∀ j < i, 0 ≤ a j
+def Division.First.Delta : {d : ℕ} → (Fin d → ℤ) → Fin d → ℝ :=
+fun {d} a i => ∑ j < i, ↑(a j)
+def Division.First.Q : {d : ℕ} → (Fin d → ℤ) → (Fin d → ℝ) → Fin d → ℝ :=
+fun {d} a w i => Division.First.Delta a i + ∑ j ≥ i, ↑(a j) * (w j / w i)
+def Division.First.weighted : {d : ℕ} → (Fin d → ℤ) → (Fin d → ℝ) → ℝ :=
+fun {d} a w => ∑ j, ↑(a j) * w j
+def Division.First.support : {d : ℕ} → (Fin d → ℤ) → Finset (Fin d) :=
+fun {d} a => {j | a j ≠ 0}
+def Division.First.FirstDiff : {d : ℕ} → (Fin d → ℤ) → Fin d → Prop :=
+fun {d} a h => a h ≠ 0 ∧ ∀ j < h, a j = 0
+def Division.First.first : {d : ℕ} → (a : Fin d → ℤ) → (∃ j, a j ≠ 0) → Fin d :=
+fun {d} a ne => (Division.First.support a).min' ⋯
+def Division.Degree.Constraints : ℕ → ℝ → (ℕ → ℝ) → Prop :=
+fun d p w =>
+  (∀ i < d, 0 < w i) ∧
+    (∀ (i : ℕ), i + 1 < d → w i - w (i + 1) ≤ p * max (w i) (w (i + 1))) ∧
+      -w 0 + w 1 + w (d - 1) ≤ p * max (w 0) (max (w 1) (w (d - 1)))
+def Division.Degree.Feasible : ℕ → Set ℝ :=
+fun d => {p | ∃ w, Division.Degree.Constraints d p w}
+def Division.Degree.Root : ℕ → ℝ → Prop :=
+fun d q => 0 < q ∧ q < 1 ∧ q ^ (d - 1) + 2 * q - 2 = 0
+def Division.Degree.equation : ℕ → Polynomial ℤ :=
+fun d => Polynomial.X ^ (d - 1) + Polynomial.C 2 * Polynomial.X - Polynomial.C 2
+def Division.Minors.SignDetermined : Set ℝ → Finset (Polynomial ℚ) → Prop :=
+fun S P => ∀ (x y : ℝ), (∀ p ∈ P, ((Polynomial.aeval x) p).sign = ((Polynomial.aeval y) p).sign) → (x ∈ S ↔ y ∈ S)
+def Division.Minors.bordered.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {n : Type u_2} → {R : Type u_3} → Matrix ι n R → (ι → R) → (n → ι) → ι → Matrix (n ⊕ Unit) (n ⊕ Unit) R :=
+fun {ι} {n} {R} A b σ i =>
+  Matrix.fromBlocks (A.submatrix σ id) (Matrix.replicateCol Unit (b ∘ σ)) (Matrix.replicateRow Unit (A i))
+    (Matrix.of fun x x_1 => b i)
+def Division.Parameter.ordered.{u_1} : {n : ℕ} → {κ : Type u_1} → (κ → Fin (n + 1) → ℤ) → Set ℝ :=
+fun {n} {κ} a =>
+  {t |
+    ∃ w,
+      Antitone w ∧
+        (∀ (i : Fin (n + 1)), 0 < w i) ∧
+          ∀ (k : κ) (i : Fin (n + 1)), Division.First.Admissible (a k) i → Division.First.Q (a k) w i ≤ t}
+def Division.Parameter.reorder.{u_1} : {n : ℕ} →
+  {κ : Type u_1} → (κ → Fin (n + 1) → ℤ) → Equiv.Perm (Fin (n + 1)) → κ → Fin (n + 1) → ℤ :=
+fun {n} {κ} a σ k j => a k (σ j)
+def Division.Parameter.feasible.{u_1} : {n : ℕ} → {κ : Type u_1} → (κ → Fin (n + 1) → ℤ) → Set ℝ :=
+fun {n} {κ} a => {t | ∃ σ, t ∈ Division.Parameter.ordered (Division.Parameter.reorder a σ)}
+def Division.Parameter.scales.{u_1} : {n : ℕ} →
+  {κ : Type u_1} → [Fintype κ] → (κ → Fin (n + 1) → ℤ) → Finset (κ × Fin (n + 1)) :=
+fun {n} {κ} [Fintype κ] a => {ki | Division.First.Admissible (a ki.1) ki.2}
+def Division.Parameter.cost.{u_1} : {n : ℕ} →
+  {κ : Type u_1} → [Fintype κ] → [Nonempty κ] → (κ → Fin (n + 1) → ℤ) → (Fin (n + 1) → ℝ) → ℝ :=
+fun {n} {κ} [Fintype κ] [Nonempty κ] a w =>
+  (Division.Parameter.scales a).sup' ⋯ fun ki => Division.First.Q (a ki.1) w ki.2
+def Division.Parameter.values.{u_1} : {n : ℕ} →
+  {κ : Type u_1} → [Fintype κ] → [Nonempty κ] → (κ → Fin (n + 1) → ℤ) → Set ℝ :=
+fun {n} {κ} [Fintype κ] [Nonempty κ] a =>
+  {z |
+    ∃ σ w, Antitone w ∧ (∀ (i : Fin (n + 1)), 0 < w i) ∧ Division.Parameter.cost (Division.Parameter.reorder a σ) w = z}
+def Division.Parameter.tau.{u_1} : {n : ℕ} → {κ : Type u_1} → [Fintype κ] → [Nonempty κ] → (κ → Fin (n + 1) → ℤ) → ℝ :=
+fun {n} {κ} [Fintype κ] [Nonempty κ] a => sInf (Division.Parameter.values a)
+def Division.Parameter.reduced.{u_1} : {n : ℕ} →
+  {κ : Type u_1} → (a : κ → Fin (n + 1) → ℤ) → (∀ (k : κ), ∃ j, a k j ≠ 0) → Set ℝ :=
+fun {n} {κ} a ne =>
+  {p |
+    ∃ w,
+      (∀ (j : Fin (n + 1)), 0 < w j) ∧
+        ∀ (k : κ), Division.First.weighted (a k) w ≤ p * (Division.First.support (a k)).sup' ⋯ w}
+def Division.Degree.family : (n : ℕ) → Option (Fin (n + 2)) → Fin (n + 3) → ℤ :=
+fun n x x_1 =>
+  match x, x_1 with
+  | some i, j => if j = i.castSucc then 1 else if j = i.succ then -1 else 0
+  | none, j => if j = 0 then -1 else if j = 1 ∨ j = Fin.last (n + 2) then 1 else 0
+def Division.Degree.generator : (n : ℕ) → Option (Fin (n + 2)) → Fin (n + 3) → ℕ :=
+fun n k j => (1 - Division.Degree.family n k j).toNat
+def Division.Degree.pair_generator : Bool → Fin 2 → ℕ :=
+fun x x_1 =>
+  match x, x_1 with
+  | false, j => if j = 0 then 3 else 0
+  | true, j => if j = 0 then 0 else 4
+def Division.Degree.pair : Bool → Fin 2 → ℤ :=
+fun k j => 2 - ↑(Division.Degree.pair_generator k j)
+balance (q : ℝ) (hq : 0 ≤ q) : min (1 - q) (q + q ^ 2 - 1) ≤ 2 - √3 ∧ 2 - √3 ≤ max (1 - q) (q + q ^ 2 - 1)
+'balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+attained :
+  have q := √3 - 1;
+  0 < q ∧ q < 1 ∧ 1 - q = 2 - √3 ∧ q + q ^ 2 - 1 = 2 - √3
+'attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.identity {q : ℝ} (hq : Division.Range q) (x y z : ℝ) :
+  x * y * z = y ^ 2 * z * Division.first q x y z + x ^ 2 * Division.middle q x y z + x * z ^ 2 * Division.last q x y z
+'Division.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.construction {q : ℝ} (hq : Division.Range q) :
+  Division.OnCube (Division.first q) 1 11 (1 - q) ∧
+    Division.OnCube (Division.middle q) 1 11 (1 - q) ∧ Division.OnCube (Division.last q) 1 11 (1 - q)
+'Division.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.cancellation {A B C : ℝ → ℝ → ℝ → ℝ} {r K β : ℝ} (h : Division.Solves A B C r) (ha : Division.ReflectX A r K β)
+  (hb : Division.ReflectX B r K β) (hc : Division.ReflectY C r K β) {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+  (xr : x < r) (yr : y < r) (zr : z < r) : 2 * (x * y * z) ≤ K * (y ^ 2 * z * x ^ β + x ^ 2 * x ^ β + x * z ^ 2 * y ^ β)
+'Division.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.exponent_bound {A B C : ℝ → ℝ → ℝ → ℝ} {r K β : ℝ} (hr : 0 < r) (h : Division.Solves A B C r)
+  (ha : Division.ReflectX A r K β) (hb : Division.ReflectX B r K β) (hc : Division.ReflectY C r K β) : β ≤ 2 - √3
+'Division.exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.sharp : IsGreatest Division.Exponents (2 - √3)
+'Division.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.improve_modulus {α K : ℝ} {W : ℝ → ℝ} (hα : Irrational α) (ha : α < 1) (graph : Division.PolynomialGraph W)
+  (bound : ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), 0 ≤ W t ∧ W t ≤ K * t ^ α) :
+  ∃ β, α < β ∧ β < 1 ∧ ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), W t < t ^ β
+'Division.improve_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.no_polynomial_modulus {A B C : ℝ → ℝ → ℝ → ℝ} {r K : ℝ} {W : ℝ → ℝ} (hr : 0 < r) (s : Division.Solves A B C r)
+  (graph : Division.PolynomialGraph W)
+  (bound : ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), 0 ≤ W t ∧ W t ≤ K * t ^ (2 - √3))
+  (controls :
+    ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      Division.AtScale A r t (W t) ∧ Division.AtScale B r t (W t) ∧ Division.AtScale C r t (W t)) :
+  False
+'Division.no_polynomial_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.taylor_edge (k D w S : ℝ) (hw : 0 < w) (score : D + S / w ≤ k) (e : ℝ → ℝ)
+  (he : Filter.Tendsto e (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) :
+  Filter.Tendsto (fun t => e t * t ^ ((k - D) * w) / t ^ S) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+'Division.taylor_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.taylor_strict (p D w S C : ℝ) (hw : 0 < w) (score : D + S / w < p) (e : ℝ → ℝ)
+  (he : ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), |e t| ≤ C) :
+  Filter.Tendsto (fun t => e t * t ^ ((p - D) * w) / t ^ S) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+'Division.taylor_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.face_derivative.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F} {x : E} {p K : ℝ} (hp : 1 < p) (zero : f x = 0)
+  (bound : ∀ᶠ (y : E) in nhds x, ‖f y‖ ≤ K * ‖y - x‖ ^ p) : HasFDerivAt f 0 x
+'Division.face_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.holder_from_scale.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] {s : Set E} (hs : Convex ℝ s) {h : E → ℝ} (hn : ∀ z ∈ s, 0 ≤ h z)
+  (hl : ∀ z ∈ s, ∀ w ∈ s, h z - h w ≤ ‖z - w‖) {f : E → F} {K a : ℝ} (hk : 0 ≤ K) (ha : 0 < a) (ha1 : a ≤ 1)
+  (size : ∀ z ∈ s, ‖f z‖ ≤ K * h z ^ a)
+  (der : ∀ z ∈ s, 0 < h z → DifferentiableAt ℝ f z ∧ ‖fderiv ℝ f z‖ ≤ K * h z ^ (a - 1)) {x y : E} (hx : x ∈ s)
+  (hy : y ∈ s) : ‖f y - f x‖ ≤ (K + 2 * K * 3 ^ a) * ‖y - x‖ ^ a
+'Division.holder_from_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.sign_fibre {n : ℕ} {P : Fin n → MvPolynomial Bool ℝ} {rule : (Fin n → ℝ) → Prop} {t y : ℝ}
+  (graph : ∀ (w : ℝ), (rule fun i => ((Division.atPair t w) (P i)).sign) ↔ w = y) :
+  ∃ i, P i ≠ 0 ∧ (Division.atPair t y) (P i) = 0
+'Division.sign_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.polynomialGraph_of_mv {W : ℝ → ℝ} {P : MvPolynomial Bool ℝ} (hp : P ≠ 0)
+  (vanish : ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), (Division.atPair t (W t)) P = 0) : Division.PolynomialGraph W
+'Division.polynomialGraph_of_mv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.sign_polynomial {W : ℝ → ℝ} (graph : Division.SignGraph W) : Division.PolynomialGraph W
+'Division.sign_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.no_sign_modulus {A B C : ℝ → ℝ → ℝ → ℝ} {r K : ℝ} {W : ℝ → ℝ} (hr : 0 < r) (s : Division.Solves A B C r)
+  (graph : Division.SignGraph W) (bound : ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), 0 ≤ W t ∧ W t ≤ K * t ^ (2 - √3))
+  (controls :
+    ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      Division.AtScale A r t (W t) ∧ Division.AtScale B r t (W t) ∧ Division.AtScale C r t (W t)) :
+  False
+'Division.no_sign_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.leastModulus_spec {A B C : ℝ → ℝ → ℝ → ℝ} {r t : ℝ} (h : (Division.modulusBounds A B C r t).Nonempty) :
+  IsLeast (Division.modulusBounds A B C r t) (Division.leastModulus A B C r t)
+'Division.leastModulus_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.leastModulus_iff {A B C : ℝ → ℝ → ℝ → ℝ} {r t w : ℝ} (h : (Division.modulusBounds A B C r t).Nonempty) :
+  w = Division.leastModulus A B C r t ↔
+    w ∈ Division.modulusBounds A B C r t ∧ ∀ b ∈ Division.modulusBounds A B C r t, w ≤ b
+'Division.leastModulus_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.no_sign_least_modulus {A B C : ℝ → ℝ → ℝ → ℝ} {r K : ℝ} (hr : 0 < r) (hk : 0 ≤ K) (s : Division.Solves A B C r)
+  (ha : Division.OnCube A r K (2 - √3)) (hb : Division.OnCube B r K (2 - √3)) (hc : Division.OnCube C r K (2 - √3)) :
+  ¬Division.SignGraph (Division.leastModulus A B C r)
+'Division.no_sign_least_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.one_le_denominator.{u_1} {ι : Type u_1} {ψ : ℝ → ℝ} {h : ι → ℝ} {E : Finset ι} (hp : Division.Cutoff ψ)
+  (hh : ∀ c ∈ E, 0 < h c) (hne : E.Nonempty) : 1 ≤ Division.denominator ψ h E
+'Division.one_le_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.sum_theta.{u_1} {ι : Type u_1} {ψ : ℝ → ℝ} {h : ι → ℝ} {E : Finset ι} (hp : Division.Cutoff ψ)
+  (hh : ∀ c ∈ E, 0 < h c) (hne : E.Nonempty) : ∑ b ∈ E, Division.theta ψ h E b = 1
+'Division.sum_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.theta_active.{u_1} {ι : Type u_1} {ψ : ℝ → ℝ} {h : ι → ℝ} {E : Finset ι} (hp : Division.Cutoff ψ)
+  (hh : ∀ c ∈ E, 0 < h c) {b : ι} (active : Division.theta ψ h E b ≠ 0) (c : ι) (hc : c ∈ E) : h b < 2 * h c
+'Division.theta_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.theta_support.{u_1, u_2} {ι : Type u_1} {ψ : ℝ → ℝ} {E : Finset ι} {X : Type u_2} [TopologicalSpace X]
+  {H : X → ι → ℝ} (hp : Division.Cutoff ψ) (cont : ∀ (i : ι), Continuous fun x => H x i) {b : ι} {x : X}
+  (hx : x ∈ closure {y | (∀ c ∈ E, 0 < H y c) ∧ Division.theta ψ (H y) E b ≠ 0}) (c : ι) (hc : c ∈ E) :
+  H x b ≤ 2 * H x c
+'Division.theta_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.product_cost.{u_1} {ι : Type u_1} {h : ι → ℝ} {E : Finset ι} {b : ι} (hb : 0 < h b)
+  (support : ∀ c ∈ E, h b ≤ 2 * h c) (ν : ι → ℕ) (K u : ι → ℝ) (hk : ∀ c ∈ E, 0 ≤ K c)
+  (localBound : ∀ c ∈ E, |u c| ≤ K c * (1 / h c) ^ ν c) : |∏ c ∈ E, u c| ≤ (∏ c ∈ E, K c) * (2 / h b) ^ ∑ c ∈ E, ν c
+'Division.product_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.piece_bound.{u_1} {ι : Type u_1} {ψ : ℝ → ℝ} {h : ι → ℝ} {E : Finset ι} (hp : Division.Cutoff ψ)
+  (hh : ∀ c ∈ E, 0 < h c) {b : ι} (hb : b ∈ E) {χ : ι → ℝ} (hχ : ∀ c ∈ E, |χ c| ≤ 1) (q : ι → ℝ) :
+  |Division.piece ψ h χ q E b| ≤ |q b|
+'Division.piece_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.inclusion_exclusion.{u_1} {ι : Type u_1} [DecidableEq ι] {U : Finset ι} {χ : ι → ℝ}
+  (cover : ∃ b ∈ U, χ b = 1) : ∑ E ∈ U.powerset.erase ∅, Division.signedCutoff χ E = 1
+'Division.inclusion_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.partition_identity.{u_1, u_2} {ι : Type u_1} {ψ : ℝ → ℝ} {h : ι → ℝ} [DecidableEq ι] {U : Finset ι} {χ : ι → ℝ}
+  {γ : Type u_2} [DecidableEq γ] (hp : Division.Cutoff ψ) (hh : ∀ c ∈ U, 0 < h c) (cover : ∃ b ∈ U, χ b = 1)
+  (S : Finset γ) (tag : ι → γ) (gen : γ → ℝ) (q : ι → ℝ) (target : ℝ) (labels : ∀ b ∈ U, tag b ∈ S)
+  (identity : ∀ b ∈ U, gen (tag b) * q b = target) : ∑ s ∈ S, gen s * Division.allocated ψ h χ q U tag s = target
+'Division.partition_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.First.increment {d : ℕ} {a : Fin (d + 1) → ℤ} {w : Fin (d + 1) → ℝ} (hw : ∀ (i : Fin (d + 1)), 0 < w i) (p : ℝ)
+  (i : Fin d) :
+  w i.succ * (Division.First.Q a w i.succ - p) - w i.castSucc * (Division.First.Q a w i.castSucc - p) =
+    (p - Division.First.Delta a i.succ) * (w i.castSucc - w i.succ)
+'Division.First.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.First.first_reduction {d : ℕ} {a : Fin d → ℤ} {w : Fin d → ℝ} {p : ℝ} {h : Fin d} (hw : ∀ (i : Fin d), 0 < w i)
+  (ord : Antitone w) (hp : 0 < p) (h1 : p < 1) (hh : Division.First.FirstDiff a h) :
+  (∀ (i : Fin d), Division.First.Admissible a i → Division.First.Q a w i ≤ p) ↔ Division.First.weighted a w ≤ p * w h
+'Division.First.first_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.First.maximum_is_first {d : ℕ} {a : Fin d → ℤ} {w : Fin d → ℝ} (ord : Antitone w) (ne : ∃ j, a j ≠ 0) :
+  (Division.First.support a).sup' ⋯ w = w (Division.First.first a ne)
+'Division.First.maximum_is_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.First.max_reduction {d : ℕ} {a : Fin d → ℤ} {w : Fin d → ℝ} {p : ℝ} (hw : ∀ (i : Fin d), 0 < w i)
+  (ord : Antitone w) (hp : 0 < p) (h1 : p < 1) (ne : ∃ j, a j ≠ 0) :
+  (∀ (i : Fin d), Division.First.Admissible a i → Division.First.Q a w i ≤ p) ↔
+    Division.First.weighted a w ≤ p * (Division.First.support a).sup' ⋯ w
+'Division.First.max_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.unique_root {d : ℕ} (hd : 3 ≤ d) : ∃! q, Division.Degree.Root d q
+'Division.Degree.unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.witness {d : ℕ} {q : ℝ} (h : Division.Degree.Root d q) :
+  Division.Degree.Constraints d (1 - q) fun i => q ^ i
+'Division.Degree.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.least {d : ℕ} {q : ℝ} (hd : 3 ≤ d) (h : Division.Degree.Root d q) :
+  IsLeast (Division.Degree.Feasible d) (1 - q)
+'Division.Degree.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.irreducible {d : ℕ} (hd : 3 ≤ d) : Irreducible (Division.Degree.equation d)
+'Division.Degree.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.root_minpoly {d : ℕ} {q : ℝ} (hd : 3 ≤ d) (h : Division.Degree.Root d q) :
+  minpoly ℚ q = Polynomial.map (Int.castRingHom ℚ) (Division.Degree.equation d)
+'Division.Degree.root_minpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.optimum_degree {d : ℕ} {q : ℝ} (hd : 3 ≤ d) (h : Division.Degree.Root d q) :
+  (minpoly ℚ (1 - q)).natDegree = d - 1
+'Division.Degree.optimum_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.sharp_family {d : ℕ} (hd : 3 ≤ d) :
+  ∃ q,
+    Division.Degree.Root d q ∧
+      (Division.Degree.Constraints d (1 - q) fun i => q ^ i) ∧
+        IsLeast (Division.Degree.Feasible d) (1 - q) ∧ (minpoly ℚ (1 - q)).natDegree = d - 1
+'Division.Degree.sharp_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Minors.determinant_degree.{u_1} {n : Type u_1} [Fintype n] [DecidableEq n] {d : ℕ}
+  (A : Matrix n n (Polynomial ℚ)) (cols : Finset n) (hc : cols.card ≤ d - 1)
+  (affine : ∀ (i j : n), j ∈ cols → (A i j).natDegree ≤ 1) (constant : ∀ (i j : n), j ∉ cols → (A i j).natDegree = 0) :
+  A.det.natDegree ≤ d - 1
+'Division.Minors.determinant_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Minors.infimum_root {S : Set ℝ} {P : Finset (Polynomial ℚ)} (ne : S.Nonempty) (bd : BddBelow S)
+  (test : Division.Minors.SignDetermined S P) : ∃ p ∈ P, p ≠ 0 ∧ (Polynomial.aeval (sInf S)) p = 0
+'Division.Minors.infimum_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Minors.infimum_degree {S : Set ℝ} {P : Finset (Polynomial ℚ)} {N : ℕ} (ne : S.Nonempty) (bd : BddBelow S)
+  (test : Division.Minors.SignDetermined S P) (bound : ∀ p ∈ P, p.natDegree ≤ N) :
+  IsAlgebraic ℚ (sInf S) ∧ (minpoly ℚ (sInf S)).natDegree ≤ N
+'Division.Minors.infimum_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.vertex.{u_1, u_2} {ι : Type u_1} {n : Type u_2} [Fintype ι] [Fintype n] [DecidableEq n] (A : Matrix ι n ℝ)
+  (b : ι → ℝ) (feasible : ∃ x, ∀ (i : ι), A i ⬝ᵥ x ≤ b i)
+  (lower : ∀ (x : n → ℝ), (∀ (i : ι), A i ⬝ᵥ x ≤ b i) → ∀ (j : n), 1 ≤ x j) :
+  ∃ x, (∀ (i : ι), A i ⬝ᵥ x ≤ b i) ∧ ∃ σ, (A.submatrix σ id).det ≠ 0 ∧ ∀ (j : n), A (σ j) ⬝ᵥ x = b (σ j)
+'Division.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Minors.bordered_slack.{u_1, u_2} {ι : Type u_1} {n : Type u_2} [Fintype n] [DecidableEq n] (A : Matrix ι n ℝ)
+  (b : ι → ℝ) (σ : n → ι) {x : n → ℝ} (active : ∀ (j : n), A (σ j) ⬝ᵥ x = b (σ j)) (i : ι) :
+  (Division.Minors.bordered A b σ i).det = (A.submatrix σ id).det * (b i - A i ⬝ᵥ x)
+'Division.Minors.bordered_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Minors.bordered_degree.{u_1, u_2} {ι : Type u_1} {n : Type u_2} [Fintype n] [DecidableEq n]
+  (A : Matrix ι n (Polynomial ℚ)) (b : ι → Polynomial ℚ) (ha : ∀ (i : ι) (j : n), (A i j).natDegree ≤ 1)
+  (hb : ∀ (i : ι), (b i).natDegree = 0) (σ : n → ι) (i : ι) :
+  (Division.Minors.bordered A b σ i).det.natDegree ≤ Fintype.card n
+'Division.Minors.bordered_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Minors.transfer_active.{u_1, u_2} {ι : Type u_1} {n : Type u_2} [Fintype n] [DecidableEq n]
+  {M N : Matrix ι n ℝ} {u v : ι → ℝ} (σ : n → ι) (hd : (M.submatrix σ id).det.sign = (N.submatrix σ id).det.sign)
+  (hb : ∀ (i : ι), (Division.Minors.bordered M u σ i).det.sign = (Division.Minors.bordered N v σ i).det.sign)
+  {x : n → ℝ} (feas : ∀ (i : ι), M i ⬝ᵥ x ≤ u i) (nz : (M.submatrix σ id).det ≠ 0)
+  (act : ∀ (j : n), M (σ j) ⬝ᵥ x = u (σ j)) :
+  ∃ y, (∀ (i : ι), N i ⬝ᵥ y ≤ v i) ∧ (N.submatrix σ id).det ≠ 0 ∧ ∀ (j : n), N (σ j) ⬝ᵥ y = v (σ j)
+'Division.Minors.transfer_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Minors.cramer_signs.{u_1, u_2} {ι : Type u_1} {n : Type u_2} [Fintype n] [DecidableEq n]
+  (A : Matrix ι n (Polynomial ℚ)) (b : ι → Polynomial ℚ) [Fintype ι] (ha : ∀ (i : ι) (j : n), (A i j).natDegree ≤ 1)
+  (hb : ∀ (i : ι), (b i).natDegree = 0) :
+  ∃ P,
+    (∀ p ∈ P, p.natDegree ≤ Fintype.card n) ∧
+      Division.Minors.SignDetermined
+        {t |
+          ∃ x,
+            (∀ (i : ι), A.map (⇑(Polynomial.aeval t)) i ⬝ᵥ x ≤ (Polynomial.aeval t) (b i)) ∧
+              ∃ σ,
+                ((A.map ⇑(Polynomial.aeval t)).submatrix σ id).det ≠ 0 ∧
+                  ∀ (j : n), A.map (⇑(Polynomial.aeval t)) (σ j) ⬝ᵥ x = (Polynomial.aeval t) (b (σ j))}
+        P
+'Division.Minors.cramer_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.normalise.{u_1} {n : ℕ} {κ : Type u_1} [Fintype κ] (a : κ → Fin (n + 1) → ℤ) :
+  ∃ A b L,
+    (∀ (i : Division.Rows n κ) (j : Fin n), (A i j).natDegree ≤ 1) ∧
+      (∀ (i : Division.Rows n κ), (b i).natDegree = 0) ∧
+        (∀ p ∈ L, p.natDegree ≤ 1) ∧
+          (∀ (t : ℝ) (x : Fin n → ℝ),
+              (∀ (i : Division.Rows n κ), A.map (⇑(Polynomial.aeval t)) i ⬝ᵥ x ≤ (Polynomial.aeval t) (b i)) →
+                ∀ (j : Fin n), 1 ≤ x j) ∧
+            ∀ (t : ℝ),
+              (∃ w,
+                  Antitone w ∧
+                    (∀ (i : Fin (n + 1)), 0 < w i) ∧
+                      ∀ (k : κ) (i : Fin (n + 1)), Division.First.Admissible (a k) i → Division.First.Q (a k) w i ≤ t) ↔
+                (∀ p ∈ L, (Polynomial.aeval t) p ≤ 0) ∧
+                  ∃ x, ∀ (i : Division.Rows n κ), A.map (⇑(Polynomial.aeval t)) i ⬝ᵥ x ≤ (Polynomial.aeval t) (b i)
+'Division.normalise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.ordered_signs.{u_1} {n : ℕ} {κ : Type u_1} [Fintype κ] (hn : 1 ≤ n) (a : κ → Fin (n + 1) → ℤ) :
+  ∃ P, (∀ p ∈ P, p.natDegree ≤ n) ∧ Division.Minors.SignDetermined (Division.Parameter.ordered a) P
+'Division.Parameter.ordered_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.finite_signs.{u_1} {n : ℕ} {κ : Type u_1} [Fintype κ] (hn : 1 ≤ n) (a : κ → Fin (n + 1) → ℤ) :
+  ∃ P, (∀ p ∈ P, p.natDegree ≤ n) ∧ Division.Minors.SignDetermined (Division.Parameter.feasible a) P
+'Division.Parameter.finite_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.cost_le.{u_1} {n : ℕ} {κ : Type u_1} [Fintype κ] [Nonempty κ] {a : κ → Fin (n + 1) → ℤ}
+  {w : Fin (n + 1) → ℝ} {t : ℝ} :
+  Division.Parameter.cost a w ≤ t ↔
+    ∀ (k : κ) (i : Fin (n + 1)), Division.First.Admissible (a k) i → Division.First.Q (a k) w i ≤ t
+'Division.Parameter.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.feasible_iff.{u_1} {n : ℕ} {κ : Type u_1} [Fintype κ] [Nonempty κ] {a : κ → Fin (n + 1) → ℤ}
+  {t : ℝ} : t ∈ Division.Parameter.feasible a ↔ ∃ z ∈ Division.Parameter.values a, z ≤ t
+'Division.Parameter.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.bounded.{u_1} {n : ℕ} {κ : Type u_1} [Fintype κ] [Nonempty κ] (a : κ → Fin (n + 1) → ℤ) :
+  BddBelow (Division.Parameter.feasible a)
+'Division.Parameter.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.threshold_inf.{u_1} {n : ℕ} {κ : Type u_1} [Fintype κ] [Nonempty κ] (a : κ → Fin (n + 1) → ℤ) :
+  Division.Parameter.tau a = sInf (Division.Parameter.feasible a)
+'Division.Parameter.threshold_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.degree.{u_1} {n : ℕ} {κ : Type u_1} [Fintype κ] [Nonempty κ] (hn : 1 ≤ n) (a : κ → Fin (n + 1) → ℤ) :
+  IsAlgebraic ℚ (Division.Parameter.tau a) ∧ (minpoly ℚ (Division.Parameter.tau a)).natDegree ≤ n
+'Division.Parameter.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.reduce_iff.{u_1} {n : ℕ} {κ : Type u_1} {a : κ → Fin (n + 1) → ℤ} (ne : ∀ (k : κ), ∃ j, a k j ≠ 0)
+  {p : ℝ} (hp : 0 < p) (h1 : p < 1) : p ∈ Division.Parameter.feasible a ↔ p ∈ Division.Parameter.reduced a ne
+'Division.Parameter.reduce_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.of_reduced_least.{u_1} {n : ℕ} {κ : Type u_1} {a : κ → Fin (n + 1) → ℤ} [Fintype κ] [Nonempty κ]
+  (ne : ∀ (k : κ), ∃ j, a k j ≠ 0) {t : ℝ} (hp : 0 < t) (h1 : t < 1)
+  (least : IsLeast (Division.Parameter.reduced a ne) t) : Division.Parameter.tau a = t
+'Division.Parameter.of_reduced_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.family_bounds (n : ℕ) (k : Option (Fin (n + 2))) (j : Fin (n + 3)) :
+  -1 ≤ Division.Degree.family n k j ∧ Division.Degree.family n k j ≤ 1
+'Division.Degree.family_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.generator_difference (n : ℕ) (k : Option (Fin (n + 2))) (j : Fin (n + 3)) :
+  1 - ↑(Division.Degree.generator n k j) = Division.Degree.family n k j
+'Division.Degree.generator_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.generator_bound (n : ℕ) (k : Option (Fin (n + 2))) (j : Fin (n + 3)) :
+  Division.Degree.generator n k j ≤ 2
+'Division.Degree.generator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.no_divisor (n : ℕ) (k : Option (Fin (n + 2))) :
+  ¬∀ (j : Fin (n + 3)), Division.Degree.generator n k j ≤ 1
+'Division.Degree.no_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.chain_support {n : ℕ} (i : Fin (n + 2)) :
+  Division.First.support (Division.Degree.family n (some i)) = {i.castSucc, i.succ}
+'Division.Degree.chain_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.last_support (n : ℕ) : Division.First.support (Division.Degree.family n none) = {0, 1, Fin.last (n + 2)}
+'Division.Degree.last_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.family_iff (n : ℕ) (p : ℝ) :
+  (∃ w,
+      (∀ (j : Fin (n + 3)), 0 < w j) ∧
+        ∀ (k : Option (Fin (n + 2))),
+          Division.First.weighted (Division.Degree.family n k) w ≤
+            p * (Division.First.support (Division.Degree.family n k)).sup' ⋯ w) ↔
+    p ∈ Division.Degree.Feasible (n + 3)
+'Division.Degree.family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.pair_no_divisor (k : Bool) : ¬∀ (j : Fin 2), Division.Degree.pair_generator k j ≤ 2
+'Division.Degree.pair_no_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.pair_support (k : Bool) : Division.First.support (Division.Degree.pair k) = {0, 1}
+'Division.Degree.pair_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.pair_least :
+  IsLeast
+    {p |
+      ∃ w,
+        (∀ (j : Fin 2), 0 < w j) ∧
+          ∀ (k : Bool),
+            Division.First.weighted (Division.Degree.pair k) w ≤
+              p * (Division.First.support (Division.Degree.pair k)).sup' ⋯ w}
+    (1 / 2)
+'Division.Degree.pair_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.pair_optimal_ratio (w : Fin 2 → ℝ) (pos : ∀ (j : Fin 2), 0 < w j)
+  (h :
+    ∀ (k : Bool),
+      Division.First.weighted (Division.Degree.pair k) w ≤
+        1 / 2 * (Division.First.support (Division.Degree.pair k)).sup' ⋯ w) :
+  w 1 / w 0 = 3 / 4
+'Division.Degree.pair_optimal_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Degree.pair_degree : (minpoly ℚ (1 / 2)).natDegree = 1
+'Division.Degree.pair_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.planar :
+  Division.Parameter.tau Division.Degree.pair = 1 / 2 ∧
+    (minpoly ℚ (Division.Parameter.tau Division.Degree.pair)).natDegree = 1
+'Division.Parameter.planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.family_threshold (n : ℕ) :
+  ∃ q,
+    Division.Degree.Root (n + 3) q ∧
+      Division.Parameter.tau (Division.Degree.family n) = 1 - q ∧
+        (minpoly ℚ (Division.Parameter.tau (Division.Degree.family n))).natDegree = n + 2
+'Division.Parameter.family_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.sharp_examples (n : ℕ) :
+  have a := fun k j => 1 - ↑(Division.Degree.generator n k j);
+  (∀ (k : Option (Fin (n + 2))) (j : Fin (n + 3)), Division.Degree.generator n k j ≤ 2) ∧
+    (∀ (k : Option (Fin (n + 2))), ¬∀ (j : Fin (n + 3)), Division.Degree.generator n k j ≤ 1) ∧
+      0 < Division.Parameter.tau a ∧
+        Division.Parameter.tau a < 1 ∧
+          IsAlgebraic ℚ (Division.Parameter.tau a) ∧ (minpoly ℚ (Division.Parameter.tau a)).natDegree = n + 2
+'Division.Parameter.sharp_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.irrational_step (n : ℕ) : Irrational (Division.Parameter.tau (Division.Degree.family n))
+'Division.Parameter.irrational_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.small_step {ε : ℝ} (pos : 0 < ε) :
+  ∃ n, 0 < Division.Parameter.tau (Division.Degree.family n) ∧ Division.Parameter.tau (Division.Degree.family n) < ε
+'Division.Parameter.small_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.admissible_scale {d : ℕ} (a : Fin d → ℤ) {m : ℕ} (hm : 0 < m) (i : Fin d) :
+  Division.First.Admissible (fun j => ↑m * a j) i ↔ Division.First.Admissible a i
+'Division.Parameter.admissible_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.Q_scale {d : ℕ} (a : Fin d → ℤ) (m : ℕ) (w : Fin d → ℝ) (i : Fin d) :
+  Division.First.Q (fun j => ↑m * a j) w i = ↑m * Division.First.Q a w i
+'Division.Parameter.Q_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.feasible_scale.{u_1} {κ : Type u_1} {n : ℕ} (a : κ → Fin (n + 1) → ℤ) {m : ℕ} (hm : 0 < m) (t : ℝ) :
+  (↑m * t ∈ Division.Parameter.feasible fun k j => ↑m * a k j) ↔ t ∈ Division.Parameter.feasible a
+'Division.Parameter.feasible_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.no_divisor_scale.{u_1} {κ : Type u_1} {d : ℕ} (r : Fin d → ℕ) (s : κ → Fin d → ℕ) {m : ℕ}
+  (hm : 0 < m) : (∀ (k : κ), ¬∀ (j : Fin d), m * s k j ≤ m * r j) ↔ ∀ (k : κ), ¬∀ (j : Fin d), s k j ≤ r j
+'Division.Parameter.no_divisor_scale' depends on axioms: [propext, Quot.sound]
+Division.Parameter.tau_scale.{u_1} {κ : Type u_1} [Fintype κ] [Nonempty κ] {n : ℕ} (a : κ → Fin (n + 1) → ℤ) {m : ℕ}
+  (hm : 0 < m) : (Division.Parameter.tau fun k j => ↑m * a k j) = ↑m * Division.Parameter.tau a
+'Division.Parameter.tau_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.tau_scale_exponents.{u_1} {κ : Type u_1} [Fintype κ] [Nonempty κ] {n : ℕ} (r : Fin (n + 1) → ℕ)
+  (s : κ → Fin (n + 1) → ℕ) {m : ℕ} (hm : 0 < m) :
+  (Division.Parameter.tau fun k j => ↑(m * r j) - ↑(m * s k j)) =
+    ↑m * Division.Parameter.tau fun k j => ↑(r j) - ↑(s k j)
+'Division.Parameter.tau_scale_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.Parameter.dense {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) :
+  ∃ n m,
+    0 < m ∧
+      (∀ (k : Option (Fin (n + 2))), ¬∀ (j : Fin (n + 3)), m * Division.Degree.generator n k j ≤ m) ∧
+        have a := fun k j => ↑m - ↑(m * Division.Degree.generator n k j);
+        u < Division.Parameter.tau a ∧ Division.Parameter.tau a < v ∧ Irrational (Division.Parameter.tau a)
+'Division.Parameter.dense' depends on axioms: [propext, Classical.choice, Quot.sound]

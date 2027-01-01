@@ -1,0 +1,17 @@
+planes.wls
+Plane {1, 3} exact Laplacian and sum of squares passed
+Plane {2, 4} exact Laplacian and sum of squares passed
+Witness value -1/16. No assertion about distributional extension.
+Details.wls
+Degree six. Four projected limits, four wrong entries if phase signs are lost.
+Four cosine limits, equal-score control, barrier integral and periodic error bound.
+Cutoff calculation. 26 nonprincipal product terms lose at least one power.
+Vector target. Pointwise constant one. Least squared coefficient radius 4/3.
+Comparisons.wls
+Wolfram Language 15.
+KSW Example 5. Level 12. Ordinary orders {2, 6, 4, 4, 3}. Ranks 3 and 4.
+KSW (12). Level 4. Target outside span. At (1,1) the comparison covariance is -1/2. Dropping signs loses cancellation.
+Level 8. Target (4,2). No strict second position in 24 permutations, no parity separation in 4 choices. Both positive controls pass.
+Map (z,w) to (z+w,z-w). Directions (+,+) and (+,-). Diagonal (2z,0).
+Explicit example. Slice Laplacian strictly positive off the diagonal. F(1,1) = -Sqrt[2]/8.
+PASS exact checks

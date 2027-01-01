@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite the supplement for the checks and the paper for the mathematical results."
+title: "Software supplement to Sharp regularity in monomial division"
+type: software
+version: "1.0"
+authors:
+  - family-names: Ahmed
+    given-names: Sohail
+    orcid: "https://orcid.org/0009-0001-1404-9484"
+    affiliation: "The Open University, United Kingdom"
+license:
+  - MIT
+  - CC-BY-4.0

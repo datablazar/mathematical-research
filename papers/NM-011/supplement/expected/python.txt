@@ -1,0 +1,41 @@
+Sharp regularity in monomial division | exact finite checks
+1,000 mixed strict/weak LPs: gap substitution matches explicit ordering
+Controls: strict inequalities, divisors, negative and integral thresholds, unequal convex weights and a common factor passed
+Negative control: forbidding scale cuts misses all 3 endpoints (0, 1, 3)
+d=2 exhaustive nondivisor lists, |a_j| <= 2, 1 to 4 rows: 2516, continuous 448, obstructed 2068
+  planar envelope: 10064 exact strict/weak comparisons
+d=3 exhaustive nondivisor lists, |a_j| <= 1, 1 to 3 rows: 1159, continuous 16, obstructed 1143
+d=4 seeded lists: 100, continuous 22, obstructed 78
+  tau > 0, successive positive-weight groups and convex vertices agree
+xyz / (y^2 z, x^2, x z^2): 324 rational comparisons with 2-sqrt(3)
+degree family d=3: 4495441/16777216 < tau < 2247721/8388608 (26 LP tests)
+degree family d=4: 3843375/16777216 < tau < 240211/1048576 (26 LP tests)
+degree family d=5: 424415/2097152 < tau < 3395321/16777216 (26 LP tests)
+degree family d=6: 382791/2097152 < tau < 3062329/16777216 (26 LP tests)
+degree family d=7: 700539/4194304 < tau < 2802157/16777216 (26 LP tests)
+alternate triple, scale 1: 249162657/536870912 < tau < 498325315/1073741824 (32 LP tests)
+alternate triple, scale 7: 1744138599/536870912 < tau < 3488277205/1073741824 (32 LP tests)
+Symbol test: 15 supports, 1 mixed, 13 ordinary divisors, 1 critical axis. Both deletion controls passed.
+seven symbols, last axis: 294613252731/1099511627776 < tau < 73653313183/274877906944 (42 LP tests)
+PASS: all finite checks agree. The analytic implications require proof.
+Sharp regularity in monomial division | exact trace and support tests
+d=2 sampled 2000, retained 754 nondivisible cases
+d=3 sampled 2000, retained 1062 nondivisible cases
+d=4 sampled 320, retained 205 nondivisible cases
+Trace comparisons 14147, retained traces 5669, full trace omitted in 1465 cases
+  p=1/100000  tau >= p in 20 cases, tau < p in 2001
+  p=1/4  tau >= p in 20 cases, tau < p in 2001
+  p=1/2  tau >= p in 11 cases, tau < p in 2010
+  p=1  tau >= p in 6 cases, tau < p in 2015
+  p=3/2  tau >= p in 1 cases, tau < p in 2020
+  p=2  tau >= p in 1 cases, tau < p in 2020
+  p=3  tau >= p in 0 cases, tau < p in 2021
+Compact tau > 0 and convex test agree in 2021 cases, 20 positive
+Exact boundary tests at tau=1 and tau=0 passed in 540 and 460 cases
+Negative control without scale cuts missed 460 of 460 zero contacts
+Fixed proper-trace comparisons 98, both outcomes at every p for >= and >
+Negative control using only singleton traces missed the mixed obstruction at p=3
+Seven symbols at p=26794919/100000000, supports checked 15, failing none
+Seven symbols at p=669873/2500000, supports checked 15, failing u-axis
+Seven symbols at p=1, supports checked 15, failing u-axis
+PASS finite tests only. General regularity and kernel claims require proof.

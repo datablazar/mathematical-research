@@ -1,0 +1,799 @@
+def Reduction.gap.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → (E → ℝ) → E → E → ℝ :=
+fun {E} [NormedAddCommGroup E] f x v => f (x + v) + f (x - v) - 2 * f x
+structure Reduction.Regular.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : E → ℝ) (K : ℝ) : Prop
+number of parameters: 5
+fields:
+  Reduction.Regular.lip : ∀ (x y : E), |f x - f y| ≤ K * ‖x - y‖
+  Reduction.Regular.hom : ∀ (s : ℝ), 0 ≤ s → ∀ (x : E), f (s • x) = s * f x
+constructor:
+  Reduction.Regular.mk.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {K : ℝ}
+    (lip : ∀ (x y : E), |f x - f y| ≤ K * ‖x - y‖) (hom : ∀ (s : ℝ), 0 ≤ s → ∀ (x : E), f (s • x) = s * f x) :
+    Reduction.Regular f K
+def Reduction.Flat.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E → ℝ) → Submodule ℝ E → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] f P => ∀ v ∈ P, ∀ (x : E), f (x + v) = f x + f v
+def Reduction.Line.{u_1} : {E : Type u_1} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (E → ℝ) → E → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] f e => ∀ (x : E) (t : ℝ), 0 ≤ Reduction.gap f x (t • e)
+def Reduction.slide.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (E → ℝ) → E → ℝ → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] f e t x => f (x + t • e) - t * f e
+def Reduction.reduce.{u_1} : {E : Type u_1} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (E → ℝ) → E → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] f e x => ⨅ t, Reduction.slide f e t x
+def Reduction.Pass.{u_1, u_2} : {E : Type u_1} →
+  [NormedAddCommGroup E] →
+    {Ω : Type u_2} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → Set (Ω → E) → (E → ℝ) → Prop :=
+fun {E} [NormedAddCommGroup E] {Ω} [MeasurableSpace Ω] μ W f =>
+  ∀ u ∈ W,
+    ∀ (x : E), MeasureTheory.Integrable (fun ω => Reduction.gap f x (u ω)) μ ∧ 0 ≤ ∫ (ω : Ω), Reduction.gap f x (u ω) ∂μ
+def Reduction.axis.{u_1} : {ι : Type u_1} → [DecidableEq ι] → ι → ι → ℝ :=
+fun {ι} [DecidableEq ι] i j => if j = i then 1 else 0
+def Reduction.removed.{u_1} : {ι : Type u_1} → Finset ι → Submodule ℝ (ι → ℝ) :=
+fun {ι} S => { carrier := {x | ∀ j ∈ S, x j = 0}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def Reduction.packet.{u_1, u_2} : {ι : Type u_1} →
+  {J : Type u_2} → [DecidableEq J] → (ι → J) → (ι → ℕ) → (ι → ℝ) → ι → ℝ → ℝ → ℝ → ι → ℝ :=
+fun {ι} {J} [DecidableEq J] row d φ i t a θ j =>
+  if row j = row i then a ^ d j / a ^ d i * (t * Real.cos (θ + (φ j - φ i))) else 0
+def Reduction.packets.{u_1, u_2} : {ι : Type u_1} →
+  {J : Type u_2} → [DecidableEq J] → (ι → J) → (ι → ℕ) → (ι → ℝ) → Set (ℝ → ι → ℝ) :=
+fun {ι} {J} [DecidableEq J] row d φ => {u | ∃ i t a, 1 ≤ a ∧ u = Reduction.packet row d φ i t a}
+def Reduction.period : MeasureTheory.Measure ℝ :=
+MeasureTheory.volume.restrict (Set.Ioc 0 (2 * Real.pi))
+def Reduction.Rotations.{u_1, u_2} : {ι : Type u_1} →
+  {J : Type u_2} → [Fintype ι] → [DecidableEq J] → (ι → J) → (ι → ℕ) → (ι → ℝ) → ((ι → ℝ) → ℝ) → Prop :=
+fun {ι} {J} [Fintype ι] [DecidableEq J] row d φ f =>
+  ∀ (i : ι) (t a : ℝ),
+    1 ≤ a → ∀ (x : ι → ℝ), 0 ≤ ∫ (θ : ℝ) in 0..2 * Real.pi, Reduction.gap f x (Reduction.packet row d φ i t a θ)
+def Reduction.monomial.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {κ : Type u_2} →
+    {J : Type u_3} →
+      [Fintype κ] → (ι → κ → ℕ) → [DecidableEq J] → (ι → J) → (ι → ℝ) → J → ℝ → (κ → ℝ) → ℝ → ℝ → ι → ℝ :=
+fun {ι} {κ} {J} [Fintype κ] α [DecidableEq J] row φ r a ξ δ θ j =>
+  if row j = r then (a * ∏ k, ξ k ^ α j k) * Real.cos (θ + δ + φ j) else 0
+def Reduction.Circles.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {κ : Type u_2} →
+    {J : Type u_3} →
+      [Fintype ι] → [Fintype κ] → (ι → κ → ℕ) → [DecidableEq J] → (ι → J) → (ι → ℝ) → ((ι → ℝ) → ℝ) → Prop :=
+fun {ι} {κ} {J} [Fintype ι] [Fintype κ] α [DecidableEq J] row φ f =>
+  ∀ (r : J) (a : ℝ) (ξ : κ → ℝ) (δ : ℝ) (x : ι → ℝ),
+    0 ≤ ∫ (θ : ℝ) in 0..2 * Real.pi, Reduction.gap f x (Reduction.monomial α row φ r a ξ δ θ)
+structure Reduction.EnvelopeData.{u_1, u_2} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] (μ : MeasureTheory.Measure Ω) (T : Set (Ω → E)) (V : E → ℝ) (K : ℝ) : Prop
+number of parameters: 9
+fields:
+  Reduction.EnvelopeData.zero : 0 ∈ T
+  Reduction.EnvelopeData.integrable : ∀ u ∈ T, MeasureTheory.Integrable u μ
+  Reduction.EnvelopeData.smul : ∀ (s : ℝ), 0 ≤ s → ∀ u ∈ T, s • u ∈ T
+  Reduction.EnvelopeData.nonneg : 0 ≤ K
+  Reduction.EnvelopeData.regular : Reduction.Regular V K
+  Reduction.EnvelopeData.mean : ∀ u ∈ T, 0 ≤ ∫ (ω : Ω), V (u ω) ∂μ
+constructor:
+  Reduction.EnvelopeData.mk.{u_1, u_2} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → E)} {V : E → ℝ} {K : ℝ} (zero : 0 ∈ T)
+    (integrable : ∀ u ∈ T, MeasureTheory.Integrable u μ) (smul : ∀ (s : ℝ), 0 ≤ s → ∀ u ∈ T, s • u ∈ T) (nonneg : 0 ≤ K)
+    (regular : Reduction.Regular V K) (mean : ∀ u ∈ T, 0 ≤ ∫ (ω : Ω), V (u ω) ∂μ) : Reduction.EnvelopeData μ T V K
+def Reduction.envelope.{u_1, u_2} : {Ω : Type u_1} →
+  {E : Type u_2} →
+    [inst : MeasurableSpace Ω] → [NormedAddCommGroup E] → MeasureTheory.Measure Ω → Set (Ω → E) → (E → ℝ) → E → ℝ :=
+fun {Ω} {E} [MeasurableSpace Ω] [NormedAddCommGroup E] μ T V x => ⨅ u, ∫ (ω : Ω), V (x + ↑u ω) ∂μ
+def Reduction.LipBound.{u_2} : {E : Type u_2} → [NormedAddCommGroup E] → (E → ℝ) → ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] F K => ∀ (y z : E), |F y - F z| ≤ K * ‖y - z‖
+def Reduction.BoxApproximation.{u_1, u_2} : {Ω : Type u_1} →
+  {E : Type u_2} →
+    [inst : MeasurableSpace Ω] → [NormedAddCommGroup E] → MeasureTheory.Measure Ω → Set (Ω → E) → ℝ → (Ω → E) → Prop :=
+fun {Ω} {E} [MeasurableSpace Ω] [NormedAddCommGroup E] μ T K g =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ n a m,
+        (∀ (i : Fin n), 0 ≤ m i) ∧
+          ∑ i, m i ≤ 1 ∧
+            (∀ (u : Fin n → ↑T),
+                ∃ v,
+                  ∀ (F : E → ℝ),
+                    Reduction.LipBound F K →
+                      |∫ (ω : Ω), F (↑v ω) ∂μ - ∑ i, m i * ∫ (ω : Ω), F (a i + ↑(u i) ω) ∂μ| ≤ ε * (K + |F 0|)) ∧
+              ∀ (F : E → ℝ), Reduction.LipBound F K → |∫ (ω : Ω), F (g ω) ∂μ - ∑ i, m i * F (a i)| ≤ ε * (K + |F 0|)
+def Reduction.WaveApproximation.{u_1, u_2, u_3, u_4} : {ι : Type u_1} →
+  {κ : Type u_2} →
+    {J : Type u_3} →
+      {Ω : Type u_4} →
+        [Fintype ι] →
+          [Fintype κ] →
+            [DecidableEq J] →
+              [inst : MeasurableSpace Ω] →
+                MeasureTheory.Measure Ω → Set (Ω → ι → ℝ) → ℝ → (ι → κ → ℕ) → (ι → J) → (ι → ℝ) → Prop :=
+fun {ι} {κ} {J} {Ω} [Fintype ι] [Fintype κ] [DecidableEq J] [MeasurableSpace Ω] μ T K α row φ =>
+  ∀ (r : J) (a : ℝ) (ξ : κ → ℝ) (δ : ℝ) (F : (ι → ℝ) → ℝ),
+    (∀ (x y : ι → ℝ), |F x - F y| ≤ K * ‖x - y‖) →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ g,
+            |∫ (ω : Ω), F (↑g ω) ∂μ -
+                  (2 * Real.pi)⁻¹ * ∫ (θ : ℝ) in 0..2 * Real.pi, F (Reduction.monomial α row φ r a ξ δ θ)| ≤
+              ε
+def Comparison.difference.{u_1, u_3, u_4, u_5} : {ι : Type u_1} →
+  {I : Type u_3} →
+    {𝕜 : Type u_4} →
+      {E : Type u_5} →
+        [Fintype I] →
+          [inst : RCLike 𝕜] →
+            [inst_1 : AddCommGroup E] →
+              [inst_2 : Module 𝕜 E] →
+                [inst_3 : Module ℝ E] → (E →ₗ[𝕜] I → 𝕜) → (E →ₗ[𝕜] 𝕜) → ℝ → ((ι → ℝ) ≃ₗ[ℝ] E) → (ι → ℝ) → ℝ :=
+fun {ι} {I} {𝕜} {E} [Fintype I] [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Module ℝ E] A b C e x =>
+  C * ∑ j, ‖A (e x) j‖ - ‖b (e x)‖
+structure Comparison.JetTests.{u_1, u_2, u_6, u_7} {ι : Type u_1} {κ : Type u_2} [Fintype ι] {Ω : Type u_6}
+  {J : Type u_7} [MeasurableSpace Ω] [Fintype κ] [DecidableEq J] (μ : MeasureTheory.Measure Ω) (T : Set (Ω → ι → ℝ))
+  (α : ι → κ → ℕ) (row : ι → J) (φ : ι → ℝ) : Prop
+number of parameters: 13
+fields:
+  Comparison.JetTests.distinct : Function.Injective fun i => (row i, α i)
+  Comparison.JetTests.zero : 0 ∈ T
+  Comparison.JetTests.integrable : ∀ u ∈ T, MeasureTheory.Integrable u μ
+  Comparison.JetTests.smul : ∀ (s : ℝ), 0 ≤ s → ∀ u ∈ T, s • u ∈ T
+  Comparison.JetTests.boxes : ∀ (K : ℝ), 0 ≤ K → ∀ (g : ↑T), Reduction.BoxApproximation μ T K ↑g
+  Comparison.JetTests.waves : ∀ (K : ℝ), 0 ≤ K → Reduction.WaveApproximation μ T K α row φ
+constructor:
+  Comparison.JetTests.mk.{u_1, u_2, u_6, u_7} {ι : Type u_1} {κ : Type u_2} [Fintype ι] {Ω : Type u_6} {J : Type u_7}
+    [MeasurableSpace Ω] [Fintype κ] [DecidableEq J] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → ι → ℝ)} {α : ι → κ → ℕ}
+    {row : ι → J} {φ : ι → ℝ} (distinct : Function.Injective fun i => (row i, α i)) (zero : 0 ∈ T)
+    (integrable : ∀ u ∈ T, MeasureTheory.Integrable u μ) (smul : ∀ (s : ℝ), 0 ≤ s → ∀ u ∈ T, s • u ∈ T)
+    (boxes : ∀ (K : ℝ), 0 ≤ K → ∀ (g : ↑T), Reduction.BoxApproximation μ T K ↑g)
+    (waves : ∀ (K : ℝ), 0 ≤ K → Reduction.WaveApproximation μ T K α row φ) : Comparison.JetTests μ T α row φ
+def Separate.Submean : (ℂ → ℝ) → Prop :=
+fun f => Continuous f ∧ ∀ (z : ℂ) (r : ℝ), 0 < r → f z ≤ Real.circleAverage f z r
+def Separate.size : ℂ → ℂ → ℝ :=
+fun z w => √(‖z‖ ^ 2 + ‖w‖ ^ 2)
+def Separate.witness : ℂ → ℂ → ℝ :=
+fun z w => ‖z - w‖ - Separate.size z w / 8
+def Reduction.unitAxis : MeasureTheory.Measure ℝ :=
+MeasureTheory.volume.restrict (Set.Ioc 0 1)
+def Reduction.ProductPhase.{u_1, u_2} : {Ω : Type u_1} →
+  {Y : Type u_2} →
+    [inst : MeasurableSpace Ω] →
+      [inst_1 : MeasurableSpace Y] → MeasureTheory.Measure Ω → MeasureTheory.Measure Y → (ℕ → Ω → ℝ) → Prop :=
+fun {Ω} {Y} [MeasurableSpace Ω] [MeasurableSpace Y] μ ν θ =>
+  (∀ (n : ℕ), Measurable (θ n)) ∧
+    ∃ p,
+      MeasureTheory.MeasurePreserving p (Reduction.unitAxis.prod ν) μ ∧
+        ∃ L,
+          Filter.Tendsto (fun n => |L n|) Filter.atTop Filter.atTop ∧
+            ∃ d,
+              (∀ (n : ℕ), Measurable (d n)) ∧
+                ∀ (n : ℕ), ∀ᵐ (z : ℝ × Y) ∂Reduction.unitAxis.prod ν, θ n (p z) = L n * z.1 + d n z.2
+def Reduction.CutoffJets.{u_1, u_3} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] →
+    {E : Type u_3} →
+      [inst_1 : NormedAddCommGroup E] →
+        [NormedSpace ℝ E] → MeasureTheory.Measure Ω → Set (Ω → E) → (ℕ → Ω → E) → Prop :=
+fun {Ω} [MeasurableSpace Ω] {E} [NormedAddCommGroup E] [NormedSpace ℝ E] μ T w =>
+  ∀ (ρ : ℝ),
+    0 < ρ →
+      ∃ S χ,
+        MeasurableSet S ∧
+          μ.real S ≤ ρ ∧
+            ∀ (τ : ℝ),
+              0 < τ →
+                ∀ᶠ (n : ℕ) in Filter.atTop,
+                  ∃ g,
+                    MeasureTheory.Integrable (↑g) μ ∧
+                      ∀ᵐ (x : Ω) ∂μ, 0 ≤ χ x ∧ χ x ≤ 1 ∧ (x ∉ S → χ x = 1) ∧ ‖↑g x - χ x • w n x‖ ≤ τ
+def Reduction.waveCube : (d : ℕ) → MeasureTheory.Measure (Fin d → ℝ) :=
+fun d => MeasureTheory.volume.restrict (Set.univ.pi fun x => Set.Ioo 0 1)
+def Reduction.cubePhase : {d : ℕ} → (Fin d → ℝ) → (Fin d → ℝ) → ℕ → (Fin d → ℝ) → ℝ :=
+fun {d} lam ξ n x => ∑ k, ↑n ^ lam k * ξ k * x k
+def Reduction.SmoothResidual.{u_3} : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → {d : ℕ} → Set ((Fin d → ℝ) → E) → (ℕ → (Fin d → ℝ) → E) → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {d} T w =>
+  ∀ (χ : (Fin d → ℝ) → ℝ),
+    ContDiff ℝ (↑⊤) χ →
+      HasCompactSupport χ →
+        (tsupport χ ⊆ Set.univ.pi fun x => Set.Ioo 0 1) →
+          (∀ (x : Fin d → ℝ), χ x ∈ Set.Icc 0 1) →
+            ∃ C s,
+              0 < s ∧
+                ∀ᶠ (n : ℕ) in Filter.atTop, ∃ g, Continuous ↑g ∧ ∀ (x : Fin d → ℝ), ‖↑g x - χ x • w n x‖ ≤ C / ↑n ^ s
+def Reduction.Grid.cube.{u_2} : (κ : Type u_2) → Set (κ → ℝ) :=
+fun κ => Set.univ.pi fun x => Set.Ico 0 1
+def Reduction.Grid.law.{u_2} : (κ : Type u_2) → [Fintype κ] → MeasureTheory.Measure (κ → ℝ) :=
+fun κ [Fintype κ] => MeasureTheory.volume.restrict (Reduction.Grid.cube κ)
+def Reduction.Grid.cell.{u_1} : {κ : Type u_1} → (n : κ → ℕ) → Reduction.Grid.Keys n → (κ → ℝ) → κ → ℝ :=
+fun {κ} n a x i => (↑↑(a i) + x i) / (↑(n i) + 1)
+def Reduction.Grid.tile.{u_1} : {κ : Type u_1} → (n : κ → ℕ) → Reduction.Grid.Keys n → Set (κ → ℝ) :=
+fun {κ} n a => {x | ∀ (i : κ), ↑↑(a i) ≤ x i * (↑(n i) + 1) ∧ x i * (↑(n i) + 1) < ↑↑(a i) + 1}
+def Reduction.Grid.mass.{u_1} : {κ : Type u_1} → (κ → ℕ) → ℝ :=
+fun {κ} n => |(Reduction.Grid.scale n).det|
+def Reduction.Grid.Paste.{u_1, u_2} : {κ : Type u_1} →
+  {E : Type u_2} → [NormedAddCommGroup E] → Set ((κ → ℝ) → E) → ((κ → ℝ) → E) → Prop :=
+fun {κ} {E} [NormedAddCommGroup E] T g =>
+  ∀ (b : ℕ),
+    ∃ n,
+      (∀ (i : κ), b ≤ n i) ∧
+        ∀ (u : Reduction.Grid.Keys n → ↑T),
+          ∃ v,
+            ∀ (a : Reduction.Grid.Keys n),
+              ∀ x ∈ Reduction.Grid.cube κ, ↑v (Reduction.Grid.cell n a x) = g (Reduction.Grid.cell n a x) + ↑(u a) x
+def Reduction.Grid.copy.{u_1, u_2} : {κ : Type u_1} →
+  {E : Type u_2} → [NormedAddCommGroup E] → (n : κ → ℕ) → Reduction.Grid.Keys n → ((κ → ℝ) → E) → (κ → ℝ) → E :=
+fun {κ} {E} [NormedAddCommGroup E] n a u x =>
+  (Reduction.Grid.tile n a).indicator (fun y => u fun i => y i * (↑(n i) + 1) - ↑↑(a i)) x
+def Reduction.Grid.mesh.{u_1} : {κ : Type u_1} → (κ → ℕ) → ℕ → κ → ℕ :=
+fun {κ} w b i => (b + 1) ^ w i - 1
+def Reduction.Jets.part.{u_1} : {κ : Type u_1} → [DecidableEq κ] → κ → ((κ → ℝ) → ℝ) → (κ → ℝ) → ℝ :=
+fun {κ} [DecidableEq κ] i f x => (fderiv ℝ f x) (Pi.single i 1)
+def Reduction.Jets.jet.{u_1} : {κ : Type u_1} → [DecidableEq κ] → List κ → ((κ → ℝ) → ℝ) → (κ → ℝ) → ℝ :=
+fun {κ} [DecidableEq κ] x x_1 =>
+  List.brecOn (motive := fun x => ((κ → ℝ) → ℝ) → (κ → ℝ) → ℝ) x Reduction.Jets.jet._f x_1
+def Reduction.Jets.multi.{u_1} : {κ : Type u_1} → [DecidableEq κ] → List κ → κ → ℕ :=
+fun {κ} [DecidableEq κ] l i => List.count i l
+def Reduction.Jets.deg.{u_1} : {κ : Type u_1} → [Fintype κ] → [DecidableEq κ] → (κ → ℕ) → List κ → ℕ :=
+fun {κ} [Fintype κ] [DecidableEq κ] w l => ∑ i, w i * Reduction.Jets.multi l i
+def Reduction.Jets.smoothTest.{u_1} : {κ : Type u_1} → [Fintype κ] → ((κ → ℝ) → ℝ) → Prop :=
+fun {κ} [Fintype κ] f => ContDiff ℝ (↑⊤) f ∧ HasCompactSupport f ∧ tsupport f ⊆ Set.univ.pi fun x => Set.Ioo 0 1
+def Reduction.Jets.array.{u_1, u_2, u_3} : {κ : Type u_1} →
+  [DecidableEq κ] → {ι : Type u_2} → {J : Type u_3} → (ι → List κ) → (ι → J) → (J → (κ → ℝ) → ℝ) → (κ → ℝ) → ι → ℝ :=
+fun {κ} [DecidableEq κ] {ι} {J} l row u x i => Reduction.Jets.jet (l i) (u (row i)) x
+def Reduction.Jets.family.{u_1, u_2, u_3} : {κ : Type u_1} →
+  [Fintype κ] → [DecidableEq κ] → {ι : Type u_2} → {J : Type u_3} → (ι → List κ) → (ι → J) → Set ((κ → ℝ) → ι → ℝ) :=
+fun {κ} [Fintype κ] [DecidableEq κ] {ι} {J} l row =>
+  {v | ∃ u, (∀ (r : J), Reduction.Jets.smoothTest (u r)) ∧ v = Reduction.Jets.array l row u}
+def Reduction.Jets.zoom.{u_1} : {κ : Type u_1} → (n : κ → ℕ) → Reduction.Grid.Keys n → (κ → ℝ) → κ → ℝ :=
+fun {κ} n a x i => x i * (↑(n i) + 1) - ↑↑(a i)
+def Reduction.Jets.phase.{u_1} : {κ : Type u_1} → [Fintype κ] → (κ → ℕ) → (κ → ℝ) → ℕ → (κ → ℝ) → ℝ :=
+fun {κ} [Fintype κ] w ξ n x => ∑ i, ↑n ^ w i * ξ i * x i
+def Reduction.Jets.angle.{u_1} : {ι : Type u_1} → {d : ℕ} → (ι → List (Fin (d + 1))) → ι → ℝ :=
+fun {ι} {d} l i => ↑(l i).length * Real.pi / 2
+def Reduction.Jets.complexRows.{u_1} : (ι : Type u_1) → (ι × Bool → ℝ) ≃ₗ[ℝ] ι → ℂ :=
+fun ι =>
+  { toFun := fun v i => { re := v (i, false), im := v (i, true) }, map_add' := ⋯, map_smul' := ⋯,
+    invFun := fun z p => if p.2 = true then (z p.1).im else (z p.1).re, left_inv := ⋯, right_inv := ⋯ }
+def Reduction.Jets.cPart.{u_1} : {κ : Type u_1} → [DecidableEq κ] → κ → ((κ → ℝ) → ℂ) → (κ → ℝ) → ℂ :=
+fun {κ} [DecidableEq κ] i f x => (fderiv ℝ f x) (Pi.single i 1)
+def Reduction.Jets.cJet.{u_1} : {κ : Type u_1} → [DecidableEq κ] → List κ → ((κ → ℝ) → ℂ) → (κ → ℝ) → ℂ :=
+fun {κ} [DecidableEq κ] x x_1 =>
+  List.brecOn (motive := fun x => ((κ → ℝ) → ℂ) → (κ → ℝ) → ℂ) x Reduction.Jets.cJet._f x_1
+def Reduction.Jets.complexArray.{u_1, u_2} : {κ : Type u_1} →
+  {ι : Type u_2} → [DecidableEq κ] → (ι → List κ) → ((κ → ℝ) → ℂ) → (κ → ℝ) → ι → ℂ :=
+fun {κ} {ι} [DecidableEq κ] l f x i => Reduction.Jets.cJet (l i) f x
+def Reduction.Jets.realRows.{u_1} : {κ : Type u_1} → ((κ → ℝ) → ℂ) → Bool → (κ → ℝ) → ℝ :=
+fun {κ} f x =>
+  match (motive := Bool → (κ → ℝ) → ℝ) x with
+  | false => ⇑Complex.reCLM ∘ f
+  | true => ⇑Complex.imCLM ∘ f
+def Reduction.Jets.combineRows.{u_1} : {κ : Type u_1} → (Bool → (κ → ℝ) → ℝ) → (κ → ℝ) → ℂ :=
+fun {κ} u x => { re := u false x, im := u true x }
+def Ornstein.realArray.{u_1} : {ι : Type u_1} →
+  {d : ℕ} → (ι → List (Fin (d + 1))) → ((Fin (d + 1) → ℝ) → ℝ) → (Fin (d + 1) → ℝ) → ι → ℝ :=
+fun {ι} {d} l f x i => Reduction.Jets.jet (l i) f x
+def Ornstein.Heat.words : Bool → List (Fin 2) :=
+fun x =>
+  match x with
+  | false => [0, 0]
+  | true => [1]
+def Ornstein.Heat.weights : Fin 2 → ℝ :=
+![1, 2]
+def Ornstein.Heat.time : (Bool → ℝ) →ₗ[ℝ] ℝ :=
+LinearMap.proj true
+def Ornstein.Heat.xx : (Bool → ℝ) →ₗ[ℝ] ℝ :=
+LinearMap.proj false
+Reduction.approach.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {K : ℝ} {e : E}
+  (hf : Reduction.Regular f K) (he : Reduction.Line f e) (x : E) :
+  Filter.Tendsto (fun t => Reduction.slide f e t x) Filter.atTop (nhds (Reduction.reduce f e x))
+'Reduction.approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.flat_reduce.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {K : ℝ} {e : E}
+  {P : Submodule ℝ E} (hf : Reduction.Regular f K) (he : Reduction.Line f e) (hp : Reduction.Flat f P) :
+  Reduction.Flat (Reduction.reduce f e) (P ⊔ ℝ ∙ e)
+'Reduction.flat_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.gap_flat.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {K : ℝ} {P : Submodule ℝ E}
+  (hf : Reduction.Regular f K) (hp : Reduction.Flat f P) (x v p : E) (h : p ∈ P) :
+  Reduction.gap f x v = Reduction.gap f x (v - p)
+'Reduction.gap_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.gap_lip.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {K : ℝ}
+  (hf : Reduction.Regular f K) (x v w : E) : |Reduction.gap f x v - Reduction.gap f x w| ≤ 2 * K * ‖v - w‖
+'Reduction.gap_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.pass_reduce.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Type u_2}
+  [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {W : Set (Ω → E)} {f : E → ℝ} {K : ℝ} {e : E}
+  (hi : ∀ u ∈ W, MeasureTheory.Integrable u μ) (hf : Reduction.Regular f K) (hw : Reduction.Pass μ W f)
+  (he : Reduction.Line f e) : Reduction.Pass μ W (Reduction.reduce f e)
+'Reduction.pass_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.flat_linear.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : ℝ} {g : E → ℝ}
+  (hg : Reduction.Regular g K) (flat : Reduction.Flat g ⊤) : ∃ ℓ, ∀ (x : E), ℓ x = g x
+'Reduction.flat_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.cosine_line.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {e : E}
+  (hf : Continuous f)
+  (ha : ∀ (x : E) (t : ℝ), 0 ≤ ∫ (θ : ℝ) in 0..2 * Real.pi, Reduction.gap f x ((t * Real.cos θ) • e)) :
+  Reduction.Line f e
+'Reduction.cosine_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.packet_line.{u_1, u_2} {ι : Type u_1} {J : Type u_2} [Fintype ι] [DecidableEq ι] [DecidableEq J] {row : ι → J}
+  {d : ι → ℕ} {φ : ι → ℝ} {K : ℝ} {f : (ι → ℝ) → ℝ} (hd : Function.Injective fun i => (row i, d i)) (hK : 0 ≤ K)
+  (hf : Reduction.Regular f K) (hw : Reduction.Rotations row d φ f) (S : Finset ι)
+  (hp : Reduction.Flat f (Reduction.removed S)) (i : ι) (hi : i ∈ S) (top : ∀ j ∈ S, d j ≤ d i) :
+  Reduction.Line f (Reduction.axis i)
+'Reduction.packet_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.rotation_minorant.{u_1, u_2} {ι : Type u_1} {J : Type u_2} [Fintype ι] [DecidableEq J] {row : ι → J}
+  {d : ι → ℕ} {φ : ι → ℝ} {K : ℝ} {f : (ι → ℝ) → ℝ} (hd : Function.Injective fun i => (row i, d i)) (hK : 0 ≤ K)
+  (hf : Reduction.Regular f K) (hw : Reduction.Rotations row d φ f) : ∃ ℓ, ∀ (x : ι → ℝ), ℓ x ≤ f x
+'Reduction.rotation_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.separating_weights.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (α : ι → κ → ℕ) :
+  ∃ w, (∀ (k : κ), 0 < w k) ∧ ∀ (i j : ι), ∑ k, w k * α i k = ∑ k, w k * α j k → α i = α j
+'Reduction.separating_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.circle_minorant.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {J : Type u_3} [Fintype ι] [Fintype κ]
+  {α : ι → κ → ℕ} [DecidableEq J] {row : ι → J} {φ : ι → ℝ} {K : ℝ} {f : (ι → ℝ) → ℝ}
+  (distinct : Function.Injective fun i => (row i, α i)) (hK : 0 ≤ K) (hf : Reduction.Regular f K)
+  (hw : Reduction.Circles α row φ f) : ∃ ℓ, ∀ (x : ι → ℝ), ℓ x ≤ f x
+'Reduction.circle_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.circle_positivity.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {J : Type u_3} [Fintype ι] [Fintype κ]
+  {α : ι → κ → ℕ} [DecidableEq J] {row : ι → J} {φ : ι → ℝ} {K : ℝ} {f V : (ι → ℝ) → ℝ}
+  (distinct : Function.Injective fun i => (row i, α i)) (hK : 0 ≤ K) (hf : Reduction.Regular f K)
+  (hw : Reduction.Circles α row φ f) (below : ∀ (x : ι → ℝ), f x ≤ V x) (even : ∀ (x : ι → ℝ), V (-x) = V x)
+  (x : ι → ℝ) : 0 ≤ V x
+'Reduction.circle_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.LipBound.integrable_shift.{u_1, u_2} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup E]
+  {μ : MeasureTheory.Measure Ω} {V : E → ℝ} {K : ℝ} [MeasureTheory.IsFiniteMeasure μ] (h : Reduction.LipBound V K)
+  (hk : 0 ≤ K) {u : Ω → E} (hu : MeasureTheory.Integrable u μ) (x : E) :
+  MeasureTheory.Integrable (fun ω => V (x + u ω)) μ
+'Reduction.LipBound.integrable_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.envelope_lower.{u_1, u_2} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → E)} {V : E → ℝ} {K : ℝ}
+  [MeasureTheory.IsProbabilityMeasure μ] (h : Reduction.EnvelopeData μ T V K) (x : E) :
+  -(K * ‖x‖) ≤ Reduction.envelope μ T V x
+'Reduction.envelope_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.envelope_minorant.{u_1, u_2} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → E)} {V : E → ℝ} {K : ℝ}
+  [MeasureTheory.IsProbabilityMeasure μ] (h : Reduction.EnvelopeData μ T V K) (x : E) : Reduction.envelope μ T V x ≤ V x
+'Reduction.envelope_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.envelope_zero.{u_1, u_2} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → E)} {V : E → ℝ} {K : ℝ}
+  [MeasureTheory.IsProbabilityMeasure μ] (h : Reduction.EnvelopeData μ T V K) : Reduction.envelope μ T V 0 = 0
+'Reduction.envelope_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.near_competitor.{u_1, u_2} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → E)} {V : E → ℝ} {K : ℝ}
+  (h : Reduction.EnvelopeData μ T V K) (x : E) {ε : ℝ} (hε : 0 < ε) :
+  ∃ u, ∫ (ω : Ω), V (x + ↑u ω) ∂μ < Reduction.envelope μ T V x + ε
+'Reduction.near_competitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.regular_envelope.{u_1, u_2} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → E)} {V : E → ℝ} {K : ℝ}
+  [MeasureTheory.IsProbabilityMeasure μ] (h : Reduction.EnvelopeData μ T V K) :
+  Reduction.Regular (Reduction.envelope μ T V) K
+'Reduction.regular_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.integrable_envelope.{u_1, u_2} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → E)} {V : E → ℝ} {K : ℝ}
+  [MeasureTheory.IsProbabilityMeasure μ] (h : Reduction.EnvelopeData μ T V K) (g : ↑T) (x : E) :
+  MeasureTheory.Integrable (fun ω => Reduction.envelope μ T V (x + ↑g ω)) μ
+'Reduction.integrable_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.envelope_gluing_estimate.{u_1, u_2} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → E)} {V : E → ℝ} {K : ℝ}
+  [MeasureTheory.IsProbabilityMeasure μ] (h : Reduction.EnvelopeData μ T V K) (g : ↑T)
+  (boxes : Reduction.BoxApproximation μ T K ↑g) (x : E) {ε : ℝ} (hε : 0 < ε) :
+  Reduction.envelope μ T V x ≤
+    ∫ (ω : Ω), Reduction.envelope μ T V (x + ↑g ω) ∂μ + ε * (1 + (K + |V x|) + (K + |Reduction.envelope μ T V x|))
+'Reduction.envelope_gluing_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.envelope_gluing.{u_1, u_2} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → E)} {V : E → ℝ} {K : ℝ}
+  [MeasureTheory.IsProbabilityMeasure μ] (h : Reduction.EnvelopeData μ T V K) (g : ↑T)
+  (boxes : Reduction.BoxApproximation μ T K ↑g) (x : E) :
+  Reduction.envelope μ T V x ≤ ∫ (ω : Ω), Reduction.envelope μ T V (x + ↑g ω) ∂μ
+'Reduction.envelope_gluing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.period_remainder {F : ℝ → ℝ} {M T : ℝ} (cont : Continuous F) (per : Function.Periodic F T) (pos : 0 < T)
+  (bd : ∀ (x : ℝ), |F x| ≤ M) (u v : ℝ) : |(∫ (x : ℝ) in u..v, F x) - (v - u) / T * ∫ (x : ℝ) in 0..T, F x| ≤ T * M / 2
+'Reduction.period_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.periodic_error {F : ℝ → ℝ} {M : ℝ} (cont : Continuous F) (per : Function.Periodic F (2 * Real.pi))
+  (bd : ∀ (x : ℝ), |F x| ≤ M) (a b δ : ℝ) {L : ℝ} (hL : L ≠ 0) :
+  |(∫ (x : ℝ) in a..b, F (L * x + δ)) - (b - a) / (2 * Real.pi) * ∫ (x : ℝ) in 0..2 * Real.pi, F x| ≤ Real.pi * M / |L|
+'Reduction.periodic_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.periodic_limit.{u_1} {F : ℝ → ℝ} {M : ℝ} (cont : Continuous F) (per : Function.Periodic F (2 * Real.pi))
+  (bd : ∀ (x : ℝ), |F x| ≤ M) (a b : ℝ) {α : Type u_1} {l : Filter α} (L δ : α → ℝ)
+  (freq : Filter.Tendsto (fun i => |L i|) l Filter.atTop) :
+  Filter.Tendsto (fun i => ∫ (x : ℝ) in a..b, F (L i * x + δ i)) l
+    (nhds ((b - a) / (2 * Real.pi) * ∫ (x : ℝ) in 0..2 * Real.pi, F x))
+'Reduction.periodic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.circle_average.{u_1, u_2, u_3, u_4} {ι : Type u_1} {κ : Type u_2} {J : Type u_3} {Ω : Type u_4} [Fintype ι]
+  [Fintype κ] [DecidableEq J] [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → ι → ℝ)} {K : ℝ}
+  {α : ι → κ → ℕ} {row : ι → J} {φ : ι → ℝ} {B : (ι → ℝ) → ℝ} (hb : Reduction.Regular B K)
+  (glue : ∀ (g : ↑T) (x : ι → ℝ), B x ≤ ∫ (ω : Ω), B (x + ↑g ω) ∂μ) (waves : Reduction.WaveApproximation μ T K α row φ)
+  (r : J) (a : ℝ) (ξ : κ → ℝ) (δ : ℝ) (x : ι → ℝ) :
+  2 * Real.pi * B x ≤ ∫ (θ : ℝ) in 0..2 * Real.pi, B (x + Reduction.monomial α row φ r a ξ δ θ)
+'Reduction.circle_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.circles_of_laws.{u_1, u_2, u_3, u_4} {ι : Type u_1} {κ : Type u_2} {J : Type u_3} {Ω : Type u_4} [Fintype ι]
+  [Fintype κ] [DecidableEq J] [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {T : Set (Ω → ι → ℝ)} {K : ℝ}
+  {α : ι → κ → ℕ} {row : ι → J} {φ : ι → ℝ} {B : (ι → ℝ) → ℝ} (hK : 0 ≤ K) (hb : Reduction.Regular B K)
+  (glue : ∀ (g : ↑T) (x : ι → ℝ), B x ≤ ∫ (ω : Ω), B (x + ↑g ω) ∂μ)
+  (waves : Reduction.WaveApproximation μ T K α row φ) : Reduction.Circles α row φ B
+'Reduction.circles_of_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comparison.factor.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {I : Type u_3} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E]
+  [Fintype I] (A : E →ₗ[𝕜] I → 𝕜) (b : E →ₗ[𝕜] 𝕜) (C : ℝ) (hC : 0 ≤ C) :
+  (∀ (x : E), ‖b x‖ ≤ C * ∑ j, ‖A x j‖) ↔ ∃ c, (∀ (j : I), ‖c j‖ ≤ C) ∧ ∀ (x : E), b x = ∑ j, c j * A x j
+'Comparison.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comparison.regular_difference.{u_1, u_3, u_4, u_5} {ι : Type u_1} {I : Type u_3} {𝕜 : Type u_4} {E : Type u_5}
+  [Fintype ι] [Fintype I] [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E]
+  (A : E →ₗ[𝕜] I → 𝕜) (b : E →ₗ[𝕜] 𝕜) (C : ℝ) (e : (ι → ℝ) ≃ₗ[ℝ] E) :
+  ∃ K, 0 ≤ K ∧ Reduction.Regular (Comparison.difference A b C e) K
+'Comparison.regular_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comparison.from_jets.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {ι : Type u_1} {κ : Type u_2} {I : Type u_3} {𝕜 : Type u_4}
+  {E : Type u_5} [Fintype ι] [Fintype I] [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E]
+  (A : E →ₗ[𝕜] I → 𝕜) (b : E →ₗ[𝕜] 𝕜) (C : ℝ) (e : (ι → ℝ) ≃ₗ[ℝ] E) {Ω : Type u_6} {J : Type u_7} [MeasurableSpace Ω]
+  [Fintype κ] [DecidableEq J] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {T : Set (Ω → ι → ℝ)}
+  {α : ι → κ → ℕ} {row : ι → J} {φ : ι → ℝ} (hC : 0 ≤ C) (jets : Comparison.JetTests μ T α row φ) :
+  (∀ u ∈ T, 0 ≤ ∫ (ω : Ω), Comparison.difference A b C e (u ω) ∂μ) ↔
+    ∃ c, (∀ (j : I), ‖c j‖ ≤ C) ∧ ∀ (x : E), b x = ∑ j, c j * A x j
+'Comparison.from_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separate.four (z w h : ℂ) :
+  4 * Separate.witness z w ≤
+    Separate.witness (z + h) w + Separate.witness (z - h) w + Separate.witness (z + Complex.I * h) w +
+      Separate.witness (z - Complex.I * h) w
+'Separate.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separate.means (w : ℂ) : Separate.Submean fun z => Separate.witness z w
+'Separate.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separate.homogeneous (z w : ℂ) (t : ℝ) : Separate.witness (t • z) (t • w) = |t| * Separate.witness z w
+'Separate.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separate.lip (z w u v : ℂ) : |Separate.witness z w - Separate.witness u v| ≤ 9 / 8 * (‖z - u‖ + ‖w - v‖)
+'Separate.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separate.counterexample :
+  ∃ F,
+    (∀ (z w u v : ℂ), |F z w - F u v| ≤ 9 / 8 * (‖z - u‖ + ‖w - v‖)) ∧
+      (∀ (z w : ℂ) (t : ℝ), F (t • z) (t • w) = |t| * F z w) ∧
+        (∀ (w : ℂ), Separate.Submean fun z => F z w) ∧ (∀ (z : ℂ), Separate.Submean fun w => F z w) ∧ F 1 1 < 0
+'Separate.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+plane_bound (a b c d : ℝ) : (a + 257 * b) ^ 2 + 2 * (257 * c) ^ 2 ≤ 2 * 257 * (a ^ 2 + 257 * (b ^ 2 + c ^ 2 + d ^ 2))
+'plane_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+plane_slack (R S : ℝ) (hr : 0 < R) (hs : 0 < S) (h : 256 * S ^ 2 ≤ 257 * R ^ 2) : 2 / R / 8 < 129 / 256 / S
+'plane_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.integer_weights.{u_1} {κ : Type u_1} [Fintype κ] (lam : κ → ℝ) (hlam : ∀ (k : κ), 0 < lam k) :
+  ∃ w,
+    (∀ (k : κ), 0 < w k) ∧ ∀ (a b : κ → ℕ), ∑ k, lam k * ↑(a k) = ∑ k, lam k * ↑(b k) → ∑ k, w k * a k = ∑ k, w k * b k
+'Reduction.integer_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.product_periodic_error.{u_2} {Y : Type u_2} [MeasurableSpace Y] (ν : MeasureTheory.Measure Y)
+  [MeasureTheory.IsProbabilityMeasure ν] {F : ℝ → ℝ} {M L : ℝ} (cont : Continuous F)
+  (per : Function.Periodic F (2 * Real.pi)) (bd : ∀ (x : ℝ), |F x| ≤ M) (hL : L ≠ 0) {d : Y → ℝ} (hd : Measurable d) :
+  |∫ (p : ℝ × Y), F (L * p.1 + d p.2) ∂Reduction.unitAxis.prod ν - (2 * Real.pi)⁻¹ * ∫ (θ : ℝ) in 0..2 * Real.pi, F θ| ≤
+    Real.pi * M / |L|
+'Reduction.product_periodic_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.ProductPhase.average.{u_1, u_2} {Ω : Type u_1} {Y : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Y]
+  {ν : MeasureTheory.Measure Y} [MeasureTheory.IsProbabilityMeasure ν] {μ : MeasureTheory.Measure Ω} {θ : ℕ → Ω → ℝ}
+  (phase : Reduction.ProductPhase μ ν θ) {F : ℝ → ℝ} (hc : Continuous F) (hp : Function.Periodic F (2 * Real.pi)) :
+  Filter.Tendsto (fun n => ∫ (x : Ω), F (θ n x) ∂μ) Filter.atTop
+    (nhds ((2 * Real.pi)⁻¹ * ∫ (t : ℝ) in 0..2 * Real.pi, F t))
+'Reduction.ProductPhase.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.cutoff_error.{u_1, u_3} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {E : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasureTheory.IsProbabilityMeasure μ] {u w : Ω → E} {χ : Ω → ℝ} {S : Set Ω}
+  {F : E → ℝ} {K τ B : ℝ} (hk : 0 ≤ K) (lip : Reduction.LipBound F K) (hu : MeasureTheory.Integrable u μ)
+  (hw : MeasureTheory.Integrable w μ) (bd : ∀ (x : Ω), ‖w x‖ ≤ B) (hs : MeasurableSet S)
+  (good : ∀ᵐ (x : Ω) ∂μ, 0 ≤ χ x ∧ χ x ≤ 1 ∧ (x ∉ S → χ x = 1) ∧ ‖u x - χ x • w x‖ ≤ τ) :
+  |∫ (x : Ω), F (u x) ∂μ - ∫ (x : Ω), F (w x) ∂μ| ≤ K * (τ + μ.real S * B)
+'Reduction.cutoff_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.cutoff_observable.{u_1, u_2, u_3} {Ω : Type u_1} {Y : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Y]
+  {ν : MeasureTheory.Measure Y} [MeasureTheory.IsProbabilityMeasure ν] {μ : MeasureTheory.Measure Ω} {E : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasureTheory.IsProbabilityMeasure μ] {θ : ℕ → Ω → ℝ} {W : ℝ → E}
+  {T : Set (Ω → E)} (phase : Reduction.ProductPhase μ ν θ) (cont : Continuous W)
+  (per : Function.Periodic W (2 * Real.pi)) (jets : Reduction.CutoffJets μ T fun n x => W (θ n x)) {K ε : ℝ}
+  (hk : 0 ≤ K) {F : E → ℝ} (lip : Reduction.LipBound F K) (he : 0 < ε) :
+  ∃ g, |∫ (x : Ω), F (↑g x) ∂μ - (2 * Real.pi)⁻¹ * ∫ (t : ℝ) in 0..2 * Real.pi, F (W t)| ≤ ε
+'Reduction.cutoff_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.waves_of_cutoffs.{u_1, u_2, u_4, u_5, u_6} {Ω : Type u_1} {Y : Type u_2} [MeasurableSpace Ω]
+  [MeasurableSpace Y] {ν : MeasureTheory.Measure Y} [MeasureTheory.IsProbabilityMeasure ν] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {ι : Type u_4} {κ : Type u_5} {J : Type u_6} [Fintype ι] [Fintype κ]
+  [DecidableEq J] {α : ι → κ → ℕ} {row : ι → J} {φ : ι → ℝ} {T : Set (Ω → ι → ℝ)} {K : ℝ} (hk : 0 ≤ K) (zero : 0 ∈ T)
+  (pos : ∀ (i : ι), ∃ k, 0 < α i k)
+  (data :
+    ∀ (r : J) (a : ℝ) (ξ : κ → ℝ) (δ : ℝ),
+      a ≠ 0 →
+        ξ ≠ 0 →
+          ∃ θ,
+            Reduction.ProductPhase μ ν θ ∧
+              Reduction.CutoffJets μ T fun n x => Reduction.monomial α row φ r a ξ δ (θ n x)) :
+  Reduction.WaveApproximation μ T K α row φ
+'Reduction.waves_of_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.waveCube_pi (d : ℕ) : Reduction.waveCube d = MeasureTheory.Measure.pi fun x => Reduction.unitAxis
+'Reduction.waveCube_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.cube_product_phase {d : ℕ} {lam ξ : Fin (d + 1) → ℝ} (hlam : ∀ (k : Fin (d + 1)), 0 < lam k) (hξ : ξ ≠ 0) :
+  Reduction.ProductPhase (Reduction.waveCube (d + 1)) (Reduction.waveCube d) (Reduction.cubePhase lam ξ)
+'Reduction.cube_product_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.cube_wave_approximation.{u_4, u_6} {ι : Type u_4} {J : Type u_6} [Fintype ι] [DecidableEq J] {row : ι → J}
+  {φ : ι → ℝ} {d : ℕ} {lam : Fin (d + 1) → ℝ} {α : ι → Fin (d + 1) → ℕ} {T : Set ((Fin (d + 1) → ℝ) → ι → ℝ)} {K : ℝ}
+  (hk : 0 ≤ K) (hlam : ∀ (k : Fin (d + 1)), 0 < lam k) (zero : 0 ∈ T) (pos : ∀ (i : ι), ∃ k, 0 < α i k)
+  (jets :
+    ∀ (r : J) (a : ℝ) (ξ : Fin (d + 1) → ℝ) (δ : ℝ),
+      a ≠ 0 →
+        ξ ≠ 0 →
+          Reduction.CutoffJets (Reduction.waveCube (d + 1)) T fun n x =>
+            Reduction.monomial α row φ r a ξ δ (Reduction.cubePhase lam ξ n x)) :
+  Reduction.WaveApproximation (Reduction.waveCube (d + 1)) T K α row φ
+'Reduction.cube_wave_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.smooth_cube_cutoff (d : ℕ) {ρ : ℝ} (hr : 0 < ρ) :
+  ∃ χ,
+    ContDiff ℝ (↑⊤) χ ∧
+      HasCompactSupport χ ∧
+        (tsupport χ ⊆ Set.univ.pi fun x => Set.Ioo 0 1) ∧
+          (∀ (x : Fin d → ℝ), χ x ∈ Set.Icc 0 1) ∧
+            ∃ S,
+              MeasurableSet S ∧
+                (Reduction.waveCube d).real S ≤ ρ ∧ ∀ᵐ (x : Fin d → ℝ) ∂Reduction.waveCube d, x ∉ S → χ x = 1
+'Reduction.smooth_cube_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.SmoothResidual.cutoffs.{u_3} {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] {d : ℕ}
+  {T : Set ((Fin d → ℝ) → E)} {w : ℕ → (Fin d → ℝ) → E} (h : Reduction.SmoothResidual T w) :
+  Reduction.CutoffJets (Reduction.waveCube d) T w
+'Reduction.SmoothResidual.cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Grid.cover.{u_1} {κ : Type u_1} (n : κ → ℕ) : ⋃ a, Reduction.Grid.tile n a = Reduction.Grid.cube κ
+'Reduction.Grid.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Grid.distinct.{u_1} {κ : Type u_1} (n : κ → ℕ) : Pairwise (Function.onFun Disjoint (Reduction.Grid.tile n))
+'Reduction.Grid.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Grid.decompose.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] (n : κ → ℕ) (F : (κ → ℝ) → ℝ)
+  (hf : MeasureTheory.Integrable F (Reduction.Grid.law κ)) :
+  ∫ (x : κ → ℝ), F x ∂Reduction.Grid.law κ =
+    ∑ a, Reduction.Grid.mass n * ∫ (y : κ → ℝ), F (Reduction.Grid.cell n a y) ∂Reduction.Grid.law κ
+'Reduction.Grid.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Grid.masses.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] (n : κ → ℕ) : ∑ x, Reduction.Grid.mass n = 1
+'Reduction.Grid.masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Grid.estimate.{u_1, u_2} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {E : Type u_2} [NormedAddCommGroup E]
+  (n : κ → ℕ) (g : (κ → ℝ) → E) (hg : Continuous g) (u : Reduction.Grid.Keys n → (κ → ℝ) → E)
+  (hu : ∀ (a : Reduction.Grid.Keys n), Continuous (u a)) {ε K : ℝ} (he : 0 < ε) (hk : 0 ≤ K) {F : E → ℝ}
+  (hf : Reduction.LipBound F K)
+  (approx : ∀ (a : Reduction.Grid.Keys n), ∀ x ∈ Reduction.Grid.cube κ, ‖g (Reduction.Grid.cell n a x) - u a x‖ ≤ ε) :
+  |∫ (x : κ → ℝ), F (g x) ∂Reduction.Grid.law κ -
+        ∑ a, Reduction.Grid.mass n * ∫ (x : κ → ℝ), F (u a x) ∂Reduction.Grid.law κ| ≤
+    ε * (K + |F 0|)
+'Reduction.Grid.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Grid.boxes.{u_1, u_2} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {E : Type u_2} [NormedAddCommGroup E]
+  {T : Set ((κ → ℝ) → E)} (ht : ∀ f ∈ T, Continuous f) {g : (κ → ℝ) → E} (hg : g ∈ T) (hp : Reduction.Grid.Paste T g)
+  {K : ℝ} (hk : 0 ≤ K) : Reduction.BoxApproximation (Reduction.Grid.law κ) T K g
+'Reduction.Grid.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Grid.copy_cell.{u_1, u_2} {κ : Type u_1} {E : Type u_2} [NormedAddCommGroup E] (n : κ → ℕ)
+  (a : Reduction.Grid.Keys n) (u : (κ → ℝ) → E) (x : κ → ℝ) (hx : x ∈ Reduction.Grid.cube κ) :
+  Reduction.Grid.copy n a u (Reduction.Grid.cell n a x) = u x
+'Reduction.Grid.copy_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Grid.paste_of_copy.{u_1, u_2} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {E : Type u_2} [NormedAddCommGroup E]
+  {T : Set ((κ → ℝ) → E)} (zero : 0 ∈ T) (add : ∀ u ∈ T, ∀ v ∈ T, u + v ∈ T) (w : κ → ℕ) (hw : ∀ (i : κ), 0 < w i)
+  (lift :
+    ∀ (b : ℕ) (a : Reduction.Grid.Keys (Reduction.Grid.mesh w b)),
+      ∀ u ∈ T, Reduction.Grid.copy (Reduction.Grid.mesh w b) a u ∈ T)
+  {g : (κ → ℝ) → E} (hg : g ∈ T) : Reduction.Grid.Paste T g
+'Reduction.Grid.paste_of_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Grid.from_copies.{u_1, u_2} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {E : Type u_2} [NormedAddCommGroup E]
+  {T : Set ((κ → ℝ) → E)} (ht : ∀ f ∈ T, Continuous f) (zero : 0 ∈ T) (add : ∀ u ∈ T, ∀ v ∈ T, u + v ∈ T) (w : κ → ℕ)
+  (hw : ∀ (i : κ), 0 < w i)
+  (lift :
+    ∀ (b : ℕ) (a : Reduction.Grid.Keys (Reduction.Grid.mesh w b)),
+      ∀ u ∈ T, Reduction.Grid.copy (Reduction.Grid.mesh w b) a u ∈ T)
+  {K : ℝ} (hk : 0 ≤ K) (g : ↑T) : Reduction.BoxApproximation (Reduction.Grid.law κ) T K ↑g
+'Reduction.Grid.from_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.smooth_jet.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {f : (κ → ℝ) → ℝ} (l : List κ)
+  (hf : ContDiff ℝ (↑⊤) f) : ContDiff ℝ (↑⊤) (Reduction.Jets.jet l f)
+'Reduction.Jets.smooth_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.jet_add.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {f g : (κ → ℝ) → ℝ} (l : List κ)
+  (hf : ContDiff ℝ (↑⊤) f) (hg : ContDiff ℝ (↑⊤) g) :
+  (Reduction.Jets.jet l fun x => f x + g x) = fun x => Reduction.Jets.jet l f x + Reduction.Jets.jet l g x
+'Reduction.Jets.jet_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.jet_const_mul.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {f : (κ → ℝ) → ℝ} (l : List κ) (c : ℝ)
+  (hf : ContDiff ℝ (↑⊤) f) : (Reduction.Jets.jet l fun x => c * f x) = fun x => c * Reduction.Jets.jet l f x
+'Reduction.Jets.jet_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.deg_cons.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] (w : κ → ℕ) (i : κ) (l : List κ) :
+  Reduction.Jets.deg w (i :: l) = w i + Reduction.Jets.deg w l
+'Reduction.Jets.deg_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.tsupport_jet.{u_1} {κ : Type u_1} [DecidableEq κ] (l : List κ) (f : (κ → ℝ) → ℝ) :
+  tsupport (Reduction.Jets.jet l f) ⊆ tsupport f
+'Reduction.Jets.tsupport_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.part_zoom.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {f : (κ → ℝ) → ℝ} (n : κ → ℕ)
+  (a : Reduction.Grid.Keys n) (i : κ) (hf : ContDiff ℝ (↑⊤) f) :
+  Reduction.Jets.part i (f ∘ Reduction.Jets.zoom n a) = fun x =>
+    (↑(n i) + 1) * Reduction.Jets.part i f (Reduction.Jets.zoom n a x)
+'Reduction.Jets.part_zoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.jet_zoom.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {f : (κ → ℝ) → ℝ} (w : κ → ℕ) (b : ℕ)
+  (a : Reduction.Grid.Keys (Reduction.Grid.mesh w b)) (l : List κ) (hf : ContDiff ℝ (↑⊤) f) :
+  Reduction.Jets.jet l (f ∘ Reduction.Jets.zoom (Reduction.Grid.mesh w b) a) = fun x =>
+    (↑b + 1) ^ Reduction.Jets.deg w l * Reduction.Jets.jet l f (Reduction.Jets.zoom (Reduction.Grid.mesh w b) a x)
+'Reduction.Jets.jet_zoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.copy_family.{u_1, u_2, u_3} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {ι : Type u_2} {J : Type u_3}
+  (l : ι → List κ) (row : ι → J) [Fintype ι] (w : κ → ℕ) (D : J → ℕ)
+  (degree : ∀ (i : ι), Reduction.Jets.deg w (l i) = D (row i)) (b : ℕ)
+  (a : Reduction.Grid.Keys (Reduction.Grid.mesh w b)) (u : (κ → ℝ) → ι → ℝ) :
+  u ∈ Reduction.Jets.family l row → Reduction.Grid.copy (Reduction.Grid.mesh w b) a u ∈ Reduction.Jets.family l row
+'Reduction.Jets.copy_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.jet_boxes.{u_1, u_2, u_3} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {ι : Type u_2} {J : Type u_3}
+  (l : ι → List κ) (row : ι → J) [Fintype ι] (w : κ → ℕ) (hw : ∀ (k : κ), 0 < w k) (D : J → ℕ)
+  (degree : ∀ (i : ι), Reduction.Jets.deg w (l i) = D (row i)) {K : ℝ} (hk : 0 ≤ K)
+  (g : ↑(Reduction.Jets.family l row)) :
+  Reduction.BoxApproximation (Reduction.Grid.law κ) (Reduction.Jets.family l row) K ↑g
+'Reduction.Jets.jet_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.derivative_wave_uniform.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] (w : κ → ℕ)
+  (hw : ∀ (i : κ), 0 < w i) (ξ : κ → ℝ) (l : List κ) (χ : (κ → ℝ) → ℝ) (hχ : ContDiff ℝ (↑⊤) χ)
+  (hc : HasCompactSupport χ) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ (δ : ℝ) (n : ℕ),
+        1 ≤ n →
+          ∀ (x : κ → ℝ),
+            |Reduction.Jets.jet l
+                    (fun y => (↑n ^ Reduction.Jets.deg w l)⁻¹ * (χ y * Real.cos (Reduction.Jets.phase w ξ n y + δ))) x -
+                  χ x *
+                    ((∏ j, ξ j ^ Reduction.Jets.multi l j) *
+                      Real.cos (Reduction.Jets.phase w ξ n x + δ + ↑l.length * Real.pi / 2))| ≤
+              B / ↑n
+'Reduction.Jets.derivative_wave_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.derivative_wave.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] (w : κ → ℕ) (hw : ∀ (i : κ), 0 < w i)
+  (ξ : κ → ℝ) (δ : ℝ) (l : List κ) (χ : (κ → ℝ) → ℝ) (hχ : ContDiff ℝ (↑⊤) χ) (hc : HasCompactSupport χ) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ (n : ℕ),
+        1 ≤ n →
+          ∀ (x : κ → ℝ),
+            |Reduction.Jets.jet l
+                    (fun y => (↑n ^ Reduction.Jets.deg w l)⁻¹ * (χ y * Real.cos (Reduction.Jets.phase w ξ n y + δ))) x -
+                  χ x *
+                    ((∏ j, ξ j ^ Reduction.Jets.multi l j) *
+                      Real.cos (Reduction.Jets.phase w ξ n x + δ + ↑l.length * Real.pi / 2))| ≤
+              B / ↑n
+'Reduction.Jets.derivative_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.law_eq (m : ℕ) : Reduction.Grid.law (Fin m) = Reduction.waveCube m
+'Reduction.Jets.law_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.wave_residual.{u_1, u_2} {ι : Type u_1} {J : Type u_2} [Fintype ι] {d : ℕ} (l : ι → List (Fin (d + 1)))
+  (row : ι → J) [DecidableEq J] (w : Fin (d + 1) → ℕ) (hw : ∀ (i : Fin (d + 1)), 0 < w i) (D : J → ℕ)
+  (hD : ∀ (i : ι), Reduction.Jets.deg w (l i) = D (row i)) (r : J) (a : ℝ) (ξ : Fin (d + 1) → ℝ) (δ : ℝ) :
+  Reduction.SmoothResidual (Reduction.Jets.family l row) fun n x =>
+    Reduction.monomial (fun i => Reduction.Jets.multi (l i)) row (Reduction.Jets.angle l) r a ξ δ
+      (Reduction.cubePhase (fun k => ↑(w k)) ξ n x)
+'Reduction.Jets.wave_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.jets.{u_1, u_2} {ι : Type u_1} {J : Type u_2} [Fintype ι] {d : ℕ} (l : ι → List (Fin (d + 1)))
+  (row : ι → J) [DecidableEq J] (lam : Fin (d + 1) → ℝ) (hlam : ∀ (k : Fin (d + 1)), 0 < lam k)
+  (pos : ∀ (i : ι), 0 < ∑ k, lam k * ↑(Reduction.Jets.multi (l i) k))
+  (levels :
+    ∀ (i j : ι),
+      row i = row j → ∑ k, lam k * ↑(Reduction.Jets.multi (l i) k) = ∑ k, lam k * ↑(Reduction.Jets.multi (l j) k))
+  (distinct : Function.Injective fun i => (row i, Reduction.Jets.multi (l i))) :
+  Comparison.JetTests (Reduction.waveCube (d + 1)) (Reduction.Jets.family l row) (fun i => Reduction.Jets.multi (l i))
+    row (Reduction.Jets.angle l)
+'Reduction.Jets.jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.jet_projection.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {f : (κ → ℝ) → ℂ} (P : ℂ →L[ℝ] ℝ)
+  (l : List κ) (hf : ContDiff ℝ (↑⊤) f) : Reduction.Jets.jet l (⇑P ∘ f) = ⇑P ∘ Reduction.Jets.cJet l f
+'Reduction.Jets.jet_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.complexArray_parts.{u_1, u_2} {κ : Type u_1} {ι : Type u_2} [Fintype κ] [DecidableEq κ] {f : (κ → ℝ) → ℂ}
+  (l : ι → List κ) (hf : ContDiff ℝ (↑⊤) f) (x : κ → ℝ) :
+  (Reduction.Jets.complexRows ι) (Reduction.Jets.array (fun i => l i.1) Prod.snd (Reduction.Jets.realRows f) x) =
+    Reduction.Jets.complexArray l f x
+'Reduction.Jets.complexArray_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.realRows_test.{u_1} {κ : Type u_1} [Fintype κ] {f : (κ → ℝ) → ℂ} (hf : ContDiff ℝ (↑⊤) f)
+  (hc : HasCompactSupport f) (r : Bool) :
+  ContDiff ℝ (↑⊤) (Reduction.Jets.realRows f r) ∧ HasCompactSupport (Reduction.Jets.realRows f r)
+'Reduction.Jets.realRows_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.combineRows_test.{u_1} {κ : Type u_1} [Fintype κ] {u : Bool → (κ → ℝ) → ℝ}
+  (hu : ∀ (r : Bool), ContDiff ℝ (↑⊤) (u r) ∧ HasCompactSupport (u r)) :
+  ContDiff ℝ (↑⊤) (Reduction.Jets.combineRows u) ∧ HasCompactSupport (Reduction.Jets.combineRows u)
+'Reduction.Jets.combineRows_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.integrable_complex_row.{u_1, u_2} {κ : Type u_1} {ι : Type u_2} [Fintype κ] [DecidableEq κ]
+  {f : (κ → ℝ) → ℂ} [Fintype ι] (l : ι → List κ) (B : (ι → ℂ) →ₗ[ℂ] ℂ) (hf : ContDiff ℝ (↑⊤) f)
+  (hc : HasCompactSupport f) :
+  MeasureTheory.Integrable (fun x => ‖B (Reduction.Jets.complexArray l f x)‖) MeasureTheory.volume
+'Reduction.Jets.integrable_complex_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.Jets.complex_rows_iff.{u_2, u_3} {ι : Type u_2} {I : Type u_3} [Fintype I] {d : ℕ}
+  (l : ι → List (Fin (d + 1))) (A : (ι → ℂ) →ₗ[ℂ] I → ℂ) (b : (ι → ℂ) →ₗ[ℂ] ℂ) (C : ℝ) :
+  (∀ (u : Bool → (Fin (d + 1) → ℝ) → ℝ),
+      (∀ (r : Bool), ContDiff ℝ (↑⊤) (u r) ∧ HasCompactSupport (u r)) →
+        ∫ (x : Fin (d + 1) → ℝ),
+            ‖b ((Reduction.Jets.complexRows ι) (Reduction.Jets.array (fun i => l i.1) Prod.snd u x))‖ ≤
+          C *
+            ∑ j,
+              ∫ (x : Fin (d + 1) → ℝ),
+                ‖A ((Reduction.Jets.complexRows ι) (Reduction.Jets.array (fun i => l i.1) Prod.snd u x)) j‖) ↔
+    ∀ (f : (Fin (d + 1) → ℝ) → ℂ),
+      ContDiff ℝ (↑⊤) f →
+        HasCompactSupport f →
+          ∫ (x : Fin (d + 1) → ℝ), ‖b (Reduction.Jets.complexArray l f x)‖ ≤
+            C * ∑ j, ∫ (x : Fin (d + 1) → ℝ), ‖A (Reduction.Jets.complexArray l f x) j‖
+'Reduction.Jets.complex_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comparison.array_compact.{u_1, u_3} {ι : Type u_1} {J : Type u_3} [Fintype ι] {d : ℕ} (l : ι → List (Fin d))
+  (row : ι → J) {u : J → (Fin d → ℝ) → ℝ} (hu : ∀ (r : J), HasCompactSupport (u r)) :
+  HasCompactSupport (Reduction.Jets.array l row u)
+'Comparison.array_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comparison.integral_difference.{u_1, u_2, u_3, u_4, u_5} {ι : Type u_1} {I : Type u_2} {J : Type u_3} {𝕜 : Type u_4}
+  {E : Type u_5} [Fintype ι] [Fintype I] [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E]
+  {d : ℕ} (A : E →ₗ[𝕜] I → 𝕜) (b : E →ₗ[𝕜] 𝕜) (C : ℝ) (e : (ι → ℝ) ≃ₗ[ℝ] E) {l : ι → List (Fin d)} {row : ι → J}
+  {u : J → (Fin d → ℝ) → ℝ} (hu : ∀ (r : J), ContDiff ℝ (↑⊤) (u r) ∧ HasCompactSupport (u r)) :
+  0 ≤ ∫ (x : Fin d → ℝ), Comparison.difference A b C e (Reduction.Jets.array l row u x) ↔
+    ∫ (x : Fin d → ℝ), ‖b (e (Reduction.Jets.array l row u x))‖ ≤
+      C * ∑ j, ∫ (x : Fin d → ℝ), ‖A (e (Reduction.Jets.array l row u x)) j‖
+'Comparison.integral_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Comparison.on_space.{u_1, u_2, u_3, u_4, u_5} {ι : Type u_1} {I : Type u_2} {J : Type u_3} {𝕜 : Type u_4} {E : Type u_5}
+  [Fintype ι] [Fintype I] [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E] {d : ℕ}
+  (A : E →ₗ[𝕜] I → 𝕜) (b : E →ₗ[𝕜] 𝕜) (C : ℝ) (e : (ι → ℝ) ≃ₗ[ℝ] E) {l : ι → List (Fin (d + 1))} {row : ι → J}
+  (hC : 0 ≤ C)
+  (h :
+    (∀ v ∈ Reduction.Jets.family l row,
+        0 ≤ ∫ (x : Fin (d + 1) → ℝ), Comparison.difference A b C e (v x) ∂Reduction.waveCube (d + 1)) ↔
+      ∃ c, (∀ (j : I), ‖c j‖ ≤ C) ∧ ∀ (x : E), b x = ∑ j, c j * A x j) :
+  (∀ (u : J → (Fin (d + 1) → ℝ) → ℝ),
+      (∀ (r : J), ContDiff ℝ (↑⊤) (u r) ∧ HasCompactSupport (u r)) →
+        ∫ (x : Fin (d + 1) → ℝ), ‖b (e (Reduction.Jets.array l row u x))‖ ≤
+          C * ∑ j, ∫ (x : Fin (d + 1) → ℝ), ‖A (e (Reduction.Jets.array l row u x)) j‖) ↔
+    ∃ c, (∀ (j : I), ‖c j‖ ≤ C) ∧ ∀ (x : E), b x = ∑ j, c j * A x j
+'Comparison.on_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ornstein.from_components.{u_1, u_2, u_3, u_4, u_5} {ι : Type u_1} {I : Type u_2} {J : Type u_3} [Fintype ι] [Fintype I]
+  {d : ℕ} {𝕜 : Type u_4} {E : Type u_5} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E]
+  (A : E →ₗ[𝕜] I → 𝕜) (b : E →ₗ[𝕜] 𝕜) (C : ℝ) (e : (ι → ℝ) ≃ₗ[ℝ] E) (hC : 0 ≤ C) (l : ι → List (Fin (d + 1)))
+  (row : ι → J) (lam : Fin (d + 1) → ℝ) (hlam : ∀ (k : Fin (d + 1)), 0 < lam k)
+  (pos : ∀ (i : ι), 0 < ∑ k, lam k * ↑(Reduction.Jets.multi (l i) k))
+  (levels :
+    ∀ (i j : ι),
+      row i = row j → ∑ k, lam k * ↑(Reduction.Jets.multi (l i) k) = ∑ k, lam k * ↑(Reduction.Jets.multi (l j) k))
+  (distinct : Function.Injective fun i => (row i, Reduction.Jets.multi (l i))) :
+  (∀ (u : J → (Fin (d + 1) → ℝ) → ℝ),
+      (∀ (r : J), ContDiff ℝ (↑⊤) (u r) ∧ HasCompactSupport (u r)) →
+        ∫ (x : Fin (d + 1) → ℝ), ‖b (e (Reduction.Jets.array l row u x))‖ ≤
+          C * ∑ j, ∫ (x : Fin (d + 1) → ℝ), ‖A (e (Reduction.Jets.array l row u x)) j‖) ↔
+    ∃ c, (∀ (j : I), ‖c j‖ ≤ C) ∧ ∀ (x : E), b x = ∑ j, c j * A x j
+'Ornstein.from_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ornstein.real.{u_1, u_2} {ι : Type u_1} {I : Type u_2} [Fintype ι] [Fintype I] {d : ℕ} (l : ι → List (Fin (d + 1)))
+  (lam : Fin (d + 1) → ℝ) (D C : ℝ) (A : (ι → ℝ) →ₗ[ℝ] I → ℝ) (b : (ι → ℝ) →ₗ[ℝ] ℝ)
+  (hlam : ∀ (k : Fin (d + 1)), 0 < lam k) (hD : 0 < D) (hC : 0 ≤ C)
+  (degree : ∀ (i : ι), ∑ k, lam k * ↑(Reduction.Jets.multi (l i) k) = D)
+  (distinct : Function.Injective fun i => Reduction.Jets.multi (l i)) :
+  (∀ (f : (Fin (d + 1) → ℝ) → ℝ),
+      ContDiff ℝ (↑⊤) f →
+        HasCompactSupport f →
+          ∫ (x : Fin (d + 1) → ℝ), ‖b (Ornstein.realArray l f x)‖ ≤
+            C * ∑ j, ∫ (x : Fin (d + 1) → ℝ), ‖A (Ornstein.realArray l f x) j‖) ↔
+    ∃ c, (∀ (j : I), ‖c j‖ ≤ C) ∧ ∀ (x : ι → ℝ), b x = ∑ j, c j * A x j
+'Ornstein.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ornstein.complex.{u_1, u_2} {ι : Type u_1} {I : Type u_2} [Fintype ι] [Fintype I] {d : ℕ} (l : ι → List (Fin (d + 1)))
+  (lam : Fin (d + 1) → ℝ) (D C : ℝ) (A : (ι → ℂ) →ₗ[ℂ] I → ℂ) (b : (ι → ℂ) →ₗ[ℂ] ℂ)
+  (hlam : ∀ (k : Fin (d + 1)), 0 < lam k) (hD : 0 < D) (hC : 0 ≤ C)
+  (degree : ∀ (i : ι), ∑ k, lam k * ↑(Reduction.Jets.multi (l i) k) = D)
+  (distinct : Function.Injective fun i => Reduction.Jets.multi (l i)) :
+  (∀ (f : (Fin (d + 1) → ℝ) → ℂ),
+      ContDiff ℝ (↑⊤) f →
+        HasCompactSupport f →
+          ∫ (x : Fin (d + 1) → ℝ), ‖b (Reduction.Jets.complexArray l f x)‖ ≤
+            C * ∑ j, ∫ (x : Fin (d + 1) → ℝ), ‖A (Reduction.Jets.complexArray l f x) j‖) ↔
+    ∃ c, (∀ (j : I), ‖c j‖ ≤ C) ∧ ∀ (x : ι → ℂ), b x = ∑ j, c j * A x j
+'Ornstein.complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ornstein.Heat.heat_fails (C : ℝ) (hc : 0 ≤ C) :
+  ∃ f,
+    ContDiff ℝ (↑⊤) f ∧
+      HasCompactSupport f ∧
+        C * ∫ (x : Fin 2 → ℝ), |Reduction.Jets.jet [1] f x - Reduction.Jets.jet [0, 0] f x| <
+          ∫ (x : Fin 2 → ℝ), |Reduction.Jets.jet [0, 0] f x|
+'Ornstein.Heat.heat_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ornstein.Heat.heat_pair (C : ℝ) (hc : 0 ≤ C) :
+  (∀ (f : (Fin 2 → ℝ) → ℝ),
+      ContDiff ℝ (↑⊤) f →
+        HasCompactSupport f →
+          ∫ (x : Fin 2 → ℝ), |Reduction.Jets.jet [0, 0] f x| ≤
+            C *
+              ((∫ (x : Fin 2 → ℝ), |Reduction.Jets.jet [1] f x - Reduction.Jets.jet [0, 0] f x|) +
+                ∫ (x : Fin 2 → ℝ), |Reduction.Jets.jet [1] f x|)) ↔
+    1 ≤ C
+'Ornstein.Heat.heat_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduction.erase.{u_1} {ι : Type u_1} [DecidableEq ι] (S : Finset ι) (i : ι) :
+  Reduction.removed (S.erase i) = Reduction.removed S ⊔ ℝ ∙ Reduction.axis i
+'Reduction.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+OriginalExample.fails (C : ℝ) (hc : 0 ≤ C) :
+  ∃ f,
+    ContDiff ℝ (↑⊤) f ∧
+      HasCompactSupport f ∧
+        C *
+            ((∫ (x : Fin 3 → ℝ), |Reduction.Jets.jet [0, 0, 0, 0] f x|) +
+              ((∫ (x : Fin 3 → ℝ), |Reduction.Jets.jet [1, 1, 1, 1, 1, 1] f x|) +
+                ∫ (x : Fin 3 → ℝ), |Reduction.Jets.jet [2, 2] f x|)) <
+          ∫ (x : Fin 3 → ℝ), |Reduction.Jets.jet [0, 0, 2] f x - Reduction.Jets.jet [1, 1, 1, 2] f x|
+'OriginalExample.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiveMonomials.fails (C : ℝ) (hc : 0 ≤ C) :
+  ∃ f,
+    ContDiff ℝ (↑⊤) f ∧
+      HasCompactSupport f ∧
+        C *
+            ((∫ (x : Fin 2 → ℝ), |Reduction.Jets.jet [0, 0, 0, 0, 0, 0, 0, 0] f x|) +
+              ((∫ (x : Fin 2 → ℝ), |Reduction.Jets.jet [0, 0, 0, 0, 0, 0, 1] f x|) +
+                ((∫ (x : Fin 2 → ℝ), |Reduction.Jets.jet [0, 0, 1, 1, 1] f x|) +
+                  ∫ (x : Fin 2 → ℝ), |Reduction.Jets.jet [1, 1, 1, 1] f x|))) <
+          ∫ (x : Fin 2 → ℝ), |Reduction.Jets.jet [0, 0, 0, 0, 1, 1] f x|
+'FiveMonomials.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+EarlierImplication.result.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {T : Set (Ω → EarlierImplication.Pair)} {C : ℝ} (hC : 0 ≤ C) (zero : 0 ∈ T)
+  (integ : ∀ u ∈ T, MeasureTheory.Integrable u μ) (scale : ∀ (s : ℝ), ∀ u ∈ T, s • u ∈ T)
+  (bound : ∀ u ∈ T, 0 ≤ ∫ (ω : Ω), EarlierImplication.obstacle C (u ω) ∂μ)
+  (plus : ∀ (x y : ℂ), Separate.Submean fun t => Reduction.envelope μ T (EarlierImplication.obstacle C) (x + t, y + t))
+  (minus :
+    ∀ (x y : ℂ), Separate.Submean fun t => Reduction.envelope μ T (EarlierImplication.obstacle C) (x + t, y - t)) :
+  (∀ (z w u v : ℂ), |EarlierImplication.G μ T C z w - EarlierImplication.G μ T C u v| ≤ (1 + C) * (‖z - u‖ + ‖w - v‖)) ∧
+    (∀ (z w : ℂ) (t : ℝ), EarlierImplication.G μ T C (t • z) (t • w) = |t| * EarlierImplication.G μ T C z w) ∧
+      (∀ (w : ℂ), Separate.Submean fun z => EarlierImplication.G μ T C z w) ∧
+        (∀ (z : ℂ), Separate.Submean fun w => EarlierImplication.G μ T C z w) ∧
+          (∀ (z : ℂ), EarlierImplication.G μ T C z z = -2 * ‖z‖) ∧ EarlierImplication.G μ T C 1 1 < 0
+'EarlierImplication.result' depends on axioms: [propext, Classical.choice, Quot.sound]
