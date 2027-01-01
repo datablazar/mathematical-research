@@ -2,7 +2,7 @@
 
 **Sohail Ahmed** · The Open University, United Kingdom · [ORCID](https://orcid.org/0009-0001-1404-9484)
 
-Twelve preprints in two research programmes. GPT-6.3 Astra was used for development, computation, proof-writing, and drafting, Claude Opus 5.6 was used for review, and lean, mathematica, and python were used for verification.
+Twelve preprints in two research programmes. GPT-6.3 Astra was used for development, computation, proof-writing, and drafting; Claude Opus 5.6 was used for successive reviews; and lean, mathematica, and python were used for verification.
 
 **Select a title to open the PDF.** Use *Paper DOI* to cite the mathematics and *Software DOI* for the corresponding code and verification files.
 
