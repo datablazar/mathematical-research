@@ -13,7 +13,7 @@ case "${1-all}" in
     exit ;;
 esac
 for p do
-  case "$p" in 0[1-9]|10) ;; *) echo "Unknown paper $p" >&2; exit 2;; esac
+  p=$(python3 -I -B integrity.py "$p")
   echo "Checking paper $p"
   (cd "papers/$p" && sh verify.sh)
 done

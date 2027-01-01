@@ -9,7 +9,11 @@
     "previous_doi": "10.5281/zenodo.25794252",
     "software_doi": "10.5281/zenodo.25860168",
     "software_file": "Ahmed-Solovay-supplement-1.0.zip",
-    "software_sha256": "e66b2a325b45411468c3a4f530c46d991cb7be6d3030f5724a056c63d375efc9"
+    "software_sha256": "e66b2a325b45411468c3a4f530c46d991cb7be6d3030f5724a056c63d375efc9",
+    "manuscript_id": "NM-001",
+    "project": "New Mathematics",
+    "short_name": "Solovay",
+    "catalogue": "new-mathematics/NM-001-Solovay/README.md"
   },
   {
     "number": "02",
@@ -21,7 +25,11 @@
     "previous_doi": "10.5281/zenodo.25794264",
     "software_doi": "10.5281/zenodo.25860171",
     "software_file": "Ahmed-Directions-supplement-1.0.zip",
-    "software_sha256": "7476d63b175a1a15ed4475a4c9165b66e8061906cc1d5e554240c522e0ef7ebd"
+    "software_sha256": "7476d63b175a1a15ed4475a4c9165b66e8061906cc1d5e554240c522e0ef7ebd",
+    "manuscript_id": "NM-002",
+    "project": "New Mathematics",
+    "short_name": "Directions",
+    "catalogue": "new-mathematics/NM-002-Directions/README.md"
   },
   {
     "number": "03",
@@ -33,7 +41,11 @@
     "previous_doi": "10.5281/zenodo.25794267",
     "software_doi": "10.5281/zenodo.25860174",
     "software_file": "Ahmed-Continuity-supplement-1.0.zip",
-    "software_sha256": "e4c19b771f7c5ea974ede009bb760467a12d3ecc5eba5ed123de63aaa64075f3"
+    "software_sha256": "e4c19b771f7c5ea974ede009bb760467a12d3ecc5eba5ed123de63aaa64075f3",
+    "manuscript_id": "NM-003",
+    "project": "New Mathematics",
+    "short_name": "Continuity",
+    "catalogue": "new-mathematics/NM-003-Continuity/README.md"
   },
   {
     "number": "04",
@@ -45,7 +57,11 @@
     "previous_doi": "10.5281/zenodo.25794271",
     "software_doi": "10.5281/zenodo.25860177",
     "software_file": "Ahmed-Davis-supplement-1.0.zip",
-    "software_sha256": "dc1734a443a2958ae781eed1aeb024de9bcdb01da9fd1d0b76d682110df35b8f"
+    "software_sha256": "dc1734a443a2958ae781eed1aeb024de9bcdb01da9fd1d0b76d682110df35b8f",
+    "manuscript_id": "NM-004",
+    "project": "New Mathematics",
+    "short_name": "Davis",
+    "catalogue": "new-mathematics/NM-004-Davis/README.md"
   },
   {
     "number": "05",
@@ -57,7 +73,11 @@
     "previous_doi": "10.5281/zenodo.25794273",
     "software_doi": "10.5281/zenodo.25860180",
     "software_file": "Ahmed-Derivatives-supplement-1.0.zip",
-    "software_sha256": "9d8a9808e3de8483e4f42a695a2c689270e1a279488e7be72e86884c890f2bed"
+    "software_sha256": "9d8a9808e3de8483e4f42a695a2c689270e1a279488e7be72e86884c890f2bed",
+    "manuscript_id": "NM-005",
+    "project": "New Mathematics",
+    "short_name": "Derivatives",
+    "catalogue": "new-mathematics/NM-005-Derivatives/README.md"
   },
   {
     "number": "06",
@@ -69,7 +89,11 @@
     "previous_doi": "10.5281/zenodo.25794275",
     "software_doi": "10.5281/zenodo.25860185",
     "software_file": "Ahmed-Largest-roots-supplement-1.0.zip",
-    "software_sha256": "e8637e22769dc1617beb7eeeff38ecb6690dcd0d923a2728745695e5268e7db1"
+    "software_sha256": "e8637e22769dc1617beb7eeeff38ecb6690dcd0d923a2728745695e5268e7db1",
+    "manuscript_id": "NM-006",
+    "project": "New Mathematics",
+    "short_name": "Largest Roots",
+    "catalogue": "new-mathematics/NM-006-Largest-Roots/README.md"
   },
   {
     "number": "07",
@@ -81,7 +105,11 @@
     "previous_doi": "10.5281/zenodo.25794292",
     "software_doi": "10.5281/zenodo.25860190",
     "software_file": "Ahmed-Forests-supplement-1.0.zip",
-    "software_sha256": "1870e6f7bac6708eb86360e28c6621509c16ee16e094eb39069b303ce3036776"
+    "software_sha256": "1870e6f7bac6708eb86360e28c6621509c16ee16e094eb39069b303ce3036776",
+    "manuscript_id": "NM-007",
+    "project": "New Mathematics",
+    "short_name": "Forests",
+    "catalogue": "new-mathematics/NM-007-Forests/README.md"
   },
   {
     "number": "08",
@@ -92,7 +120,11 @@
     "scope": "Exact endpoint examples, common-rectangle solver and selected Lean proofs",
     "software_doi": "10.5281/zenodo.25860290",
     "software_file": "Ahmed-Correlation-supplement-1.0.zip",
-    "software_sha256": "d5a260f6d6b279bd137bd9a9d6a0c7cdbe9edb606c8aea96226b14814d6a1f33"
+    "software_sha256": "d5a260f6d6b279bd137bd9a9d6a0c7cdbe9edb606c8aea96226b14814d6a1f33",
+    "manuscript_id": "BS-001",
+    "project": "Blue Skies",
+    "short_name": "Pearson",
+    "catalogue": "blue-skies/BS-001-Pearson/README.md"
   },
   {
     "number": "09",
@@ -103,7 +135,11 @@
     "scope": "Interval feasibility, sharp coverage bounds and selected Lean proofs",
     "software_doi": "10.5281/zenodo.25860294",
     "software_file": "Ahmed-Intervals-supplement-1.0.zip",
-    "software_sha256": "6de37c96cc0a969635c70af809ec31b981117933c83c790c94e99d01dfeb131b"
+    "software_sha256": "6de37c96cc0a969635c70af809ec31b981117933c83c790c94e99d01dfeb131b",
+    "manuscript_id": "BS-002",
+    "project": "Blue Skies",
+    "short_name": "Interval Tables",
+    "catalogue": "blue-skies/BS-002-Interval-Tables/README.md"
   },
   {
     "number": "10",
@@ -114,6 +150,10 @@
     "scope": "Synthetic calendars, projection laws and selected Lean proofs",
     "software_doi": "10.5281/zenodo.25860298",
     "software_file": "Ahmed-Angles-supplement-1.0.zip",
-    "software_sha256": "8f2c97dd8b0f395a89d47e2d899a7f90e570c83a40a1d69bebec84b1d1f5deb8"
+    "software_sha256": "8f2c97dd8b0f395a89d47e2d899a7f90e570c83a40a1d69bebec84b1d1f5deb8",
+    "manuscript_id": "BS-003",
+    "project": "Blue Skies",
+    "short_name": "Principal Angles",
+    "catalogue": "blue-skies/BS-003-Principal-Angles/README.md"
   }
 ]
