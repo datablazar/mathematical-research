@@ -2,57 +2,85 @@
   {
     "number": "01",
     "title": "The range of Solovay derivatives at random reals",
-    "doi": "10.5281/zenodo.25794252",
-    "pdf_sha256": "ee869216aa07f31236a3f598eae821c7f789eacb95d70a0267cb7587dd6072d8",
+    "doi": "10.5281/zenodo.25860166",
+    "pdf_sha256": "fd12d11094cb1daadbff992bd0441c1d7bffa6eab0c2f4e74871e555a4681154",
     "guide": "papers/01/EVIDENCE.md",
-    "scope": "Finite constructions and controls"
+    "scope": "Finite constructions and controls",
+    "previous_doi": "10.5281/zenodo.25794252",
+    "software_doi": "10.5281/zenodo.25860168",
+    "software_file": "Ahmed-Solovay-supplement-1.0.zip",
+    "software_sha256": "e66b2a325b45411468c3a4f530c46d991cb7be6d3030f5724a056c63d375efc9"
   },
   {
     "number": "02",
     "title": "Semicomputable directions and unattained Solovay derivatives",
-    "doi": "10.5281/zenodo.25794264",
-    "pdf_sha256": "1e4b10c944f49e4a2b95c05c2dffc2484024bc7698b5750d93399639e48b74ba",
+    "doi": "10.5281/zenodo.25860169",
+    "pdf_sha256": "bbe657e5bfbda143999f93262b499cbeb424e96c61f18d6cc69422efcdf3ef36",
     "guide": "papers/02/EVIDENCE.md",
-    "scope": "Finite schedules and 21 conditional Lean declarations"
+    "scope": "Finite schedules and 21 conditional Lean declarations",
+    "previous_doi": "10.5281/zenodo.25794264",
+    "software_doi": "10.5281/zenodo.25860171",
+    "software_file": "Ahmed-Directions-supplement-1.0.zip",
+    "software_sha256": "7476d63b175a1a15ed4475a4c9165b66e8061906cc1d5e554240c522e0ef7ebd"
   },
   {
     "number": "03",
     "title": "Strong Solovay reducibility and continuity of the derivative",
-    "doi": "10.5281/zenodo.25794267",
-    "pdf_sha256": "f0ac22dcf93da055dea8b5295e4d29fd577c297843ceb48438535e6648e5a8aa",
+    "doi": "10.5281/zenodo.25860172",
+    "pdf_sha256": "1b4473c12395786fb85c44170b38bb8f74b2c1cb4bd8265f18d59f65f66d5f92",
     "guide": "papers/03/EVIDENCE.md",
-    "scope": "Finite reports and 25 Lean declarations for a supplied report table"
+    "scope": "Finite reports and 25 Lean declarations for a supplied report table",
+    "previous_doi": "10.5281/zenodo.25794267",
+    "software_doi": "10.5281/zenodo.25860174",
+    "software_file": "Ahmed-Continuity-supplement-1.0.zip",
+    "software_sha256": "e4c19b771f7c5ea974ede009bb760467a12d3ecc5eba5ed123de63aaa64075f3"
   },
   {
     "number": "04",
     "title": "Davis inequalities and sharp moment growth on commuting grids",
-    "doi": "10.5281/zenodo.25794271",
-    "pdf_sha256": "ad47a3684b69942129934ead6cf2b64ef0973a9d9b767109f3942e313ddd320b",
+    "doi": "10.5281/zenodo.25860175",
+    "pdf_sha256": "93edc41137ba8d9726e7cf26146dae183bd9bd45a84f12c12b4d4216c8207257",
     "guide": "papers/04/EVIDENCE.md",
-    "scope": "Finite inequalities and numerical controls"
+    "scope": "Finite inequalities and numerical controls",
+    "previous_doi": "10.5281/zenodo.25794271",
+    "software_doi": "10.5281/zenodo.25860177",
+    "software_file": "Ahmed-Davis-supplement-1.0.zip",
+    "software_sha256": "dc1734a443a2958ae781eed1aeb024de9bcdb01da9fd1d0b76d682110df35b8f"
   },
   {
     "number": "05",
     "title": "The sharp degree bound for the mixed second derivative",
-    "doi": "10.5281/zenodo.25794273",
-    "pdf_sha256": "c2e51334158c270844b6f769c1a9a1173a6da4809055ee01c6cc54e0a54473c6",
+    "doi": "10.5281/zenodo.25860178",
+    "pdf_sha256": "57781c772c184c21621acf47bf7a465195c1330bc25eff55e2ca28c6df093833",
     "guide": "papers/05/EVIDENCE.md",
-    "scope": "Exact finite checks"
+    "scope": "Exact finite checks",
+    "previous_doi": "10.5281/zenodo.25794273",
+    "software_doi": "10.5281/zenodo.25860180",
+    "software_file": "Ahmed-Derivatives-supplement-1.0.zip",
+    "software_sha256": "9d8a9808e3de8483e4f42a695a2c689270e1a279488e7be72e86884c890f2bed"
   },
   {
     "number": "06",
     "title": "Largest roots of polynomials with matching moments",
-    "doi": "10.5281/zenodo.25794275",
-    "pdf_sha256": "09ce4e43051ffec054c7a8e76b9681d7667b009be65b25d510a1745d5327f497",
+    "doi": "10.5281/zenodo.25860181",
+    "pdf_sha256": "19148200d1125b68a703c9c51842cd868bce847f014d4107f2afbaad28cb463b",
     "guide": "papers/06/EVIDENCE.md",
-    "scope": "Integer checks and numerical diagnostics"
+    "scope": "Integer checks and numerical diagnostics",
+    "previous_doi": "10.5281/zenodo.25794275",
+    "software_doi": "10.5281/zenodo.25860185",
+    "software_file": "Ahmed-Largest-roots-supplement-1.0.zip",
+    "software_sha256": "e8637e22769dc1617beb7eeeff38ecb6690dcd0d923a2728745695e5268e7db1"
   },
   {
     "number": "07",
     "title": "Random spanning forests and skipped totals in integer optimisation",
-    "doi": "10.5281/zenodo.25794292",
-    "pdf_sha256": "0d2b18fd31a49f486e7838125dba211a35ba5c11a5a3c33e3c6eb0495bdb193b",
+    "doi": "10.5281/zenodo.25860186",
+    "pdf_sha256": "a59bab55cab55c1da435a0046fa264391f00ac342241850c452c68e7892483c4",
     "guide": "papers/07/EVIDENCE.md",
-    "scope": "Exact checks and a seeded simulation"
+    "scope": "Exact checks and a seeded simulation",
+    "previous_doi": "10.5281/zenodo.25794292",
+    "software_doi": "10.5281/zenodo.25860190",
+    "software_file": "Ahmed-Forests-supplement-1.0.zip",
+    "software_sha256": "1870e6f7bac6708eb86360e28c6621509c16ee16e094eb39069b303ce3036776"
   }
 ]

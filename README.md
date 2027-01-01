@@ -2,19 +2,21 @@
 
 **Sohail Ahmed** · The Open University, United Kingdom · [ORCID](https://orcid.org/0009-0001-1404-9484)
 
+Version 2 revises the AI declaration. The mathematics is unchanged. Each paper now has a [standalone software supplement](#evidence-by-paper).
+
 These seven preprints have not been peer reviewed. Select a title to open the PDF or follow its DOI to Zenodo.
 
 | Preprint (PDF) and DOI | Principal contributions |
 |---|---|
-| 01 · [The range of Solovay derivatives at random reals](papers/01/01-Ahmed-Solovay-v1.pdf)<br>[Theorems](#01-solovay-derivatives-and-algorithmic-randomness) · [10.5281/zenodo.25794252](https://doi.org/10.5281/zenodo.25794252) | **Answered Question 2 of Hoyrup, Nava Saucedo and Stull in the negative.** We proved that some Δ⁰₃ real numbers cannot occur as Solovay derivatives, even when the random reference number can vary with the target. We also proved that the attainable values form a real closed field independent of the choice of random reference number approximable from below. |
-| 02 · [Semicomputable directions and unattained Solovay derivatives](papers/02/02-Ahmed-Directions-v1.pdf)<br>[Theorems](#02-semicomputable-directions-and-unattained-derivatives) · [10.5281/zenodo.25794264](https://doi.org/10.5281/zenodo.25794264) | **Resolved two open questions in computability theory.** We solved Hoyrup and Stull’s classification problem by determining exactly which sets of directions allow a point’s projections to be approximated from below. We also answered Question 1 of Hoyrup, Nava Saucedo and Stull by constructing an example where the upper and lower Solovay derivatives agree, yet no computable pair of approximations attains their common value. |
-| 03 · [Strong Solovay reducibility and continuity of the derivative](papers/03/03-Ahmed-Continuity-v1.pdf)<br>[Theorems](#03-strong-solovay-reducibility-and-continuous-differentiability) · [10.5281/zenodo.25794267](https://doi.org/10.5281/zenodo.25794267) | **Answered a question of Kumabe, Miyabe and Suzuki by constructing a counterexample.** Even for two positive real numbers approximable from below, strong Solovay reducibility can hold without any continuously differentiable function witnessing it. We proved that the derivative can nevertheless be made uniformly as small as desired. |
-| 04 · [Davis inequalities and sharp moment growth on commuting grids](papers/04/04-Ahmed-Davis-v1.pdf)<br>[Theorems](#04-davis-inequalities-for-multiparameter-martingales) · [10.5281/zenodo.25794271](https://doi.org/10.5281/zenodo.25794271) | **Proved the discrete two-parameter Davis inequality recorded by Imkeller in 1989.** We extended the result to grids of any finite dimension with commuting filtrations. The expected maximum of a martingale and its expected square function bound each other up to dimension-dependent constants, without additional regularity assumptions. |
-| 05 · [The sharp degree bound for the mixed second derivative](papers/05/05-Ahmed-Derivatives-v1.pdf)<br>[Theorems](#05-quantitative-ornstein-non-inequalities) · [10.5281/zenodo.25794273](https://doi.org/10.5281/zenodo.25794273) | **Closed the gap between the known upper and lower bounds for the mixed second derivative.** For trigonometric polynomials of degree at most <i>N</i>, we proved that the optimal L¹ comparison with the pure second derivatives grows like log <i>N</i> / log log <i>N</i>. This sharpens the exponent conjectured by Kazaniecki and Wojciechowski. The growth exceeds every smaller power of log <i>N</i> yet falls short of log <i>N</i> itself. |
-| 06 · [Largest roots of polynomials with matching moments](papers/06/06-Ahmed-Largest-roots-v1.pdf)<br>[Theorems](#06-largest-roots-and-matching-moments) · [10.5281/zenodo.25794275](https://doi.org/10.5281/zenodo.25794275) | **Proved the sharp fixed-order bound without assuming Erdős’s girth conjecture and determined its leading constant.** For degree-<i>n</i> polynomials with nonnegative real roots whose first <i>k</i> power sums agree, we proved that the largest possible ratio of their largest roots grows as <i>n</i><sup>1/k</sup> for each fixed <i>k</i> ≥ 2. |
-| 07 · [Random spanning forests and skipped totals in integer optimisation](papers/07/07-Ahmed-Forests-v1.pdf)<br>[Theorems](#07-random-spanning-forests-and-integer-optimisation) · [10.5281/zenodo.25794292](https://doi.org/10.5281/zenodo.25794292) | **Derived an exact law for which totals a price can enforce in integer optimisation.** For a class of quadratic network costs, we proved that a random spanning forest determines the entire pattern of gaps. Each tree contributes one attainable total followed by one skipped total per additional vertex. We also determined the minimum number of success probabilities needed to recover the cost up to scale. |
+| 01 · [The range of Solovay derivatives at random reals](papers/01/01-Ahmed-Solovay-v2.pdf)<br>[Theorems](#01-solovay-derivatives-and-algorithmic-randomness) · [10.5281/zenodo.25860166](https://doi.org/10.5281/zenodo.25860166) | **Answered Question 2 of Hoyrup, Nava Saucedo and Stull in the negative.** We proved that some Δ⁰₃ real numbers cannot occur as Solovay derivatives, even when the random reference number can vary with the target. We also proved that the attainable values form a real closed field independent of the choice of random reference number approximable from below. |
+| 02 · [Semicomputable directions and unattained Solovay derivatives](papers/02/02-Ahmed-Directions-v2.pdf)<br>[Theorems](#02-semicomputable-directions-and-unattained-derivatives) · [10.5281/zenodo.25860169](https://doi.org/10.5281/zenodo.25860169) | **Resolved two open questions in computability theory.** We solved Hoyrup and Stull’s classification problem by determining exactly which sets of directions allow a point’s projections to be approximated from below. We also answered Question 1 of Hoyrup, Nava Saucedo and Stull by constructing an example where the upper and lower Solovay derivatives agree, yet no computable pair of approximations attains their common value. |
+| 03 · [Strong Solovay reducibility and continuity of the derivative](papers/03/03-Ahmed-Continuity-v2.pdf)<br>[Theorems](#03-strong-solovay-reducibility-and-continuous-differentiability) · [10.5281/zenodo.25860172](https://doi.org/10.5281/zenodo.25860172) | **Answered a question of Kumabe, Miyabe and Suzuki by constructing a counterexample.** Even for two positive real numbers approximable from below, strong Solovay reducibility can hold without any continuously differentiable function witnessing it. We proved that the derivative can nevertheless be made uniformly as small as desired. |
+| 04 · [Davis inequalities and sharp moment growth on commuting grids](papers/04/04-Ahmed-Davis-v2.pdf)<br>[Theorems](#04-davis-inequalities-for-multiparameter-martingales) · [10.5281/zenodo.25860175](https://doi.org/10.5281/zenodo.25860175) | **Proved the discrete two-parameter Davis inequality recorded by Imkeller in 1989.** We extended the result to grids of any finite dimension with commuting filtrations. The expected maximum of a martingale and its expected square function bound each other up to dimension-dependent constants, without additional regularity assumptions. |
+| 05 · [The sharp degree bound for the mixed second derivative](papers/05/05-Ahmed-Derivatives-v2.pdf)<br>[Theorems](#05-quantitative-ornstein-non-inequalities) · [10.5281/zenodo.25860178](https://doi.org/10.5281/zenodo.25860178) | **Closed the gap between the known upper and lower bounds for the mixed second derivative.** For trigonometric polynomials of degree at most <i>N</i>, we proved that the optimal L¹ comparison with the pure second derivatives grows like log <i>N</i> / log log <i>N</i>. This sharpens the exponent conjectured by Kazaniecki and Wojciechowski. The growth exceeds every smaller power of log <i>N</i> yet falls short of log <i>N</i> itself. |
+| 06 · [Largest roots of polynomials with matching moments](papers/06/06-Ahmed-Largest-roots-v2.pdf)<br>[Theorems](#06-largest-roots-and-matching-moments) · [10.5281/zenodo.25860181](https://doi.org/10.5281/zenodo.25860181) | **Proved the sharp fixed-order bound without assuming Erdős’s girth conjecture and determined its leading constant.** For degree-<i>n</i> polynomials with nonnegative real roots whose first <i>k</i> power sums agree, we proved that the largest possible ratio of their largest roots grows as <i>n</i><sup>1/k</sup> for each fixed <i>k</i> ≥ 2. |
+| 07 · [Random spanning forests and skipped totals in integer optimisation](papers/07/07-Ahmed-Forests-v2.pdf)<br>[Theorems](#07-random-spanning-forests-and-integer-optimisation) · [10.5281/zenodo.25860186](https://doi.org/10.5281/zenodo.25860186) | **Derived an exact law for which totals a price can enforce in integer optimisation.** For a class of quadratic network costs, we proved that a random spanning forest determines the entire pattern of gaps. Each tree contributes one attainable total followed by one skipped total per additional vertex. We also determined the minimum number of success probabilities needed to recover the cost up to scale. |
 
-[Theorem guide](#theorem-guide) · [Evidence by paper](#evidence-by-paper) · [Reproduce the results](#reproduce-the-results) · [Software archive](https://doi.org/10.5281/zenodo.25794543) · [PDF checksums](papers.json)
+[Theorem guide](#theorem-guide) · [Evidence by paper](#evidence-by-paper) · [Reproduce the results](#reproduce-the-results) · [Original v1 collection](https://doi.org/10.5281/zenodo.25794543) · [PDF checksums](papers.json)
 
 ## Reproduce the results
 
@@ -29,15 +31,15 @@ The runner checks the release manifest, then compares results with saved outputs
 
 ## Evidence by paper
 
-| Paper | Guide | Scope | Manuscript DOI |
-|---|---|---|---|
-| [01 PDF](papers/01/01-Ahmed-Solovay-v1.pdf) | [Solovay derivatives](papers/01/EVIDENCE.md) | Finite constructions and controls | [10.5281/zenodo.25794252](https://doi.org/10.5281/zenodo.25794252) |
-| [02 PDF](papers/02/02-Ahmed-Directions-v1.pdf) | [Semicomputable directions](papers/02/EVIDENCE.md) | Finite schedules and 21 conditional Lean declarations | [10.5281/zenodo.25794264](https://doi.org/10.5281/zenodo.25794264) |
-| [03 PDF](papers/03/03-Ahmed-Continuity-v1.pdf) | [Strong Solovay reducibility](papers/03/EVIDENCE.md) | Finite reports and 25 Lean declarations for a supplied report table | [10.5281/zenodo.25794267](https://doi.org/10.5281/zenodo.25794267) |
-| [04 PDF](papers/04/04-Ahmed-Davis-v1.pdf) | [Davis inequalities](papers/04/EVIDENCE.md) | Finite inequalities and numerical controls | [10.5281/zenodo.25794271](https://doi.org/10.5281/zenodo.25794271) |
-| [05 PDF](papers/05/05-Ahmed-Derivatives-v1.pdf) | [Mixed second derivative](papers/05/EVIDENCE.md) | Exact finite checks | [10.5281/zenodo.25794273](https://doi.org/10.5281/zenodo.25794273) |
-| [06 PDF](papers/06/06-Ahmed-Largest-roots-v1.pdf) | [Largest roots](papers/06/EVIDENCE.md) | Integer checks and numerical diagnostics | [10.5281/zenodo.25794275](https://doi.org/10.5281/zenodo.25794275) |
-| [07 PDF](papers/07/07-Ahmed-Forests-v1.pdf) | [Random forests](papers/07/EVIDENCE.md) | Exact checks and a seeded simulation | [10.5281/zenodo.25794292](https://doi.org/10.5281/zenodo.25794292) |
+| Paper | Guide | Scope | Manuscript DOI | Software DOI |
+|---|---|---|---|---|
+| [01 PDF](papers/01/01-Ahmed-Solovay-v2.pdf) | [Solovay derivatives](papers/01/EVIDENCE.md) | Finite constructions and controls | [10.5281/zenodo.25860166](https://doi.org/10.5281/zenodo.25860166) | [10.5281/zenodo.25860168](https://doi.org/10.5281/zenodo.25860168) |
+| [02 PDF](papers/02/02-Ahmed-Directions-v2.pdf) | [Semicomputable directions](papers/02/EVIDENCE.md) | Finite schedules and 21 conditional Lean declarations | [10.5281/zenodo.25860169](https://doi.org/10.5281/zenodo.25860169) | [10.5281/zenodo.25860171](https://doi.org/10.5281/zenodo.25860171) |
+| [03 PDF](papers/03/03-Ahmed-Continuity-v2.pdf) | [Strong Solovay reducibility](papers/03/EVIDENCE.md) | Finite reports and 25 Lean declarations for a supplied report table | [10.5281/zenodo.25860172](https://doi.org/10.5281/zenodo.25860172) | [10.5281/zenodo.25860174](https://doi.org/10.5281/zenodo.25860174) |
+| [04 PDF](papers/04/04-Ahmed-Davis-v2.pdf) | [Davis inequalities](papers/04/EVIDENCE.md) | Finite inequalities and numerical controls | [10.5281/zenodo.25860175](https://doi.org/10.5281/zenodo.25860175) | [10.5281/zenodo.25860177](https://doi.org/10.5281/zenodo.25860177) |
+| [05 PDF](papers/05/05-Ahmed-Derivatives-v2.pdf) | [Mixed second derivative](papers/05/EVIDENCE.md) | Exact finite checks | [10.5281/zenodo.25860178](https://doi.org/10.5281/zenodo.25860178) | [10.5281/zenodo.25860180](https://doi.org/10.5281/zenodo.25860180) |
+| [06 PDF](papers/06/06-Ahmed-Largest-roots-v2.pdf) | [Largest roots](papers/06/EVIDENCE.md) | Integer checks and numerical diagnostics | [10.5281/zenodo.25860181](https://doi.org/10.5281/zenodo.25860181) | [10.5281/zenodo.25860185](https://doi.org/10.5281/zenodo.25860185) |
+| [07 PDF](papers/07/07-Ahmed-Forests-v2.pdf) | [Random forests](papers/07/EVIDENCE.md) | Exact checks and a seeded simulation | [10.5281/zenodo.25860186](https://doi.org/10.5281/zenodo.25860186) | [10.5281/zenodo.25860190](https://doi.org/10.5281/zenodo.25860190) |
 
 ## Check the formal results
 
@@ -55,7 +57,7 @@ Theorem numbers refer to the linked version 1 preprints. Each entry identifies t
 
 ### 01 Solovay derivatives and algorithmic randomness
 
-[Paper 01 (PDF)](papers/01/01-Ahmed-Solovay-v1.pdf) · [Evidence guide](papers/01/EVIDENCE.md)
+[Paper 01 (PDF)](papers/01/01-Ahmed-Solovay-v2.pdf) · [Evidence guide](papers/01/EVIDENCE.md)
 
 **Theorem 1.1 — a number outside every range.** Question 2 of Hoyrup, Nava Saucedo and Stull’s [*Semicomputable geometry*](https://doi.org/10.4230/LIPIcs.ICALP.2018.129) asks whether every Δ⁰₃ real occurs as a Solovay derivative. The theorem constructs a single Δ⁰₃ real in [1/4, 3/4] that no choice of numerator or denominator in the stated classes can realise. The numerator may be a difference of two left-computably enumerable (left-c.e.) reals. The denominator may be any Martin-Löf random left-c.e. real.
 
@@ -65,7 +67,7 @@ Theorem numbers refer to the linked version 1 preprints. Each entry identifies t
 
 ### 02 Semicomputable directions and unattained derivatives
 
-[Paper 02 (PDF)](papers/02/02-Ahmed-Directions-v1.pdf) · [Evidence guide](papers/02/EVIDENCE.md)
+[Paper 02 (PDF)](papers/02/02-Ahmed-Directions-v2.pdf) · [Evidence guide](papers/02/EVIDENCE.md)
 
 **Theorem 1.1 — semicomputability ranges.** Problem 1 of Hoyrup and Stull’s [*Semicomputable points in Euclidean spaces*](https://doi.org/10.4230/LIPIcs.MFCS.2019.48) asks which sets of computable directions can arise from a single point. A direction qualifies when the scalar product with that direction can be approximated from below. The theorem gives two necessary and sufficient conditions. The directions must form a convex cone over the computable reals, and the set of program indices describing them must belong to the arithmetical class Σ⁰₃.
 
@@ -73,7 +75,7 @@ Theorem numbers refer to the linked version 1 preprints. Each entry identifies t
 
 ### 03 Strong Solovay reducibility and continuous differentiability
 
-[Paper 03 (PDF)](papers/03/03-Ahmed-Continuity-v1.pdf) · [Evidence guide](papers/03/EVIDENCE.md)
+[Paper 03 (PDF)](papers/03/03-Ahmed-Continuity-v2.pdf) · [Evidence guide](papers/03/EVIDENCE.md)
 
 **Theorems 3.1 and 4.1 — separating differentiability from continuous differentiability.** Kumabe, Miyabe and Suzuki asked whether the function witnessing strong Solovay reducibility can always have a continuous derivative. See Remark 5.4 in the preprint numbering of [*Real closed fields via strong Solovay reducibility*](https://doi.org/10.1177/22113568251406825). Theorem 3.1 separates four comparison conditions at a single denominator. Theorem 4.1 identifies the second with strong Solovay reducibility and the third with existence of a continuously differentiable witness for positive left-c.e. reals. The separation holds even if the witness need not be computable.
 
@@ -81,7 +83,7 @@ Theorem numbers refer to the linked version 1 preprints. Each entry identifies t
 
 ### 04 Davis inequalities for multiparameter martingales
 
-[Paper 04 (PDF)](papers/04/04-Ahmed-Davis-v1.pdf) · [Evidence guide](papers/04/EVIDENCE.md)
+[Paper 04 (PDF)](papers/04/04-Ahmed-Davis-v2.pdf) · [Evidence guide](papers/04/EVIDENCE.md)
 
 **Theorem 1.1 — the discrete Davis inequality.** In [*On inequalities for two-parameter martingales*](https://doi.org/10.1007/BF01442879) (1989, pp. 329–330), Imkeller recorded the question of comparing the full maximum *M* with the rectangular square function *S*. The theorem proves that each expectation bounds the other up to a constant depending only on the dimension. It covers Hilbert-valued martingales on finite grids of commuting filtrations. The constants are independent of grid lengths, transition probabilities and the Hilbert space.
 
@@ -89,7 +91,7 @@ Theorem numbers refer to the linked version 1 preprints. Each entry identifies t
 
 ### 05 Quantitative Ornstein non-inequalities
 
-[Paper 05 (PDF)](papers/05/05-Ahmed-Derivatives-v1.pdf) · [Evidence guide](papers/05/EVIDENCE.md)
+[Paper 05 (PDF)](papers/05/05-Ahmed-Derivatives-v2.pdf) · [Evidence guide](papers/05/EVIDENCE.md)
 
 **Theorem 1.1 — the sharp degree bound.** [Ornstein’s non-inequality](https://doi.org/10.1007/BF00253928) rules out a uniform L¹ bound for the mixed second derivative in terms of the pure second derivatives. For trigonometric polynomials of degree at most *N*, [Kazaniecki and Wojciechowski](https://doi.org/10.4171/RMI/1441) obtained a lower bound of order √(log *N*) and noted an upper bound of order log *N*. Theorem 1.1 gives matching bounds of order **log *N* / log log *N***. Thus one is the supremum of the possible logarithmic lower-bound exponents, but the exponent one itself fails.
 
@@ -97,7 +99,7 @@ Theorem numbers refer to the linked version 1 preprints. Each entry identifies t
 
 ### 06 Largest roots and matching moments
 
-[Paper 06 (PDF)](papers/06/06-Ahmed-Largest-roots-v1.pdf) · [Evidence guide](papers/06/EVIDENCE.md)
+[Paper 06 (PDF)](papers/06/06-Ahmed-Largest-roots-v2.pdf) · [Evidence guide](papers/06/EVIDENCE.md)
 
 **Theorem 1.1 — sharp asymptotics for the largest-root ratio.** Problem 1.1 of Anari, Oveis Gharan, Saberi and Srivastava’s [*Approximating the largest root and applications to interlacing families*](https://doi.org/10.1137/1.9781611975031.66) concerns how much the leading coefficients reveal about the largest root. For two monic degree-*n* polynomials with nonnegative real roots, matching the first *k* coefficients after the leading term is equivalent by Newton’s identities to matching the first *k* power sums of the roots.
 
@@ -109,7 +111,7 @@ For fixed *k* ≥ 2, the earlier work obtained the order *n*<sup>1/k</sup> for i
 
 ### 07 Random spanning forests and integer optimisation
 
-[Paper 07 (PDF)](papers/07/07-Ahmed-Forests-v1.pdf) · [Evidence guide](papers/07/EVIDENCE.md)
+[Paper 07 (PDF)](papers/07/07-Ahmed-Forests-v2.pdf) · [Evidence guide](papers/07/EVIDENCE.md)
 
 **Theorem 2.1 — the joint law of skipped totals.** For a quadratic cost matrix given by a graph Laplacian plus a constant positive diagonal shift, the paper studies which integer totals minimise cost at some linear price. Under the uniform sampling model of the theorem, a random rooted spanning forest generates the pattern over a full period. Order the trees uniformly, replace each tree of size *s* by one attainable total and *s* − 1 skipped totals, then rotate the sequence uniformly. The ordered weights agree with those in Gabrielov’s [*Abelian avalanches and Tutte polynomials*](https://doi.org/10.1016/0378-4371(93)90267-8).
 
@@ -119,6 +121,8 @@ For fixed *k* ≥ 2, the earlier work obtained the order *n*<sup>1/k</sup> for i
 
 ## Citation and use
 
-See [CITATION.cff](CITATION.cff) for the software citation. Cite the relevant paper for the mathematics. Code and Lean files use MIT. Original documentation and reference data use CC BY 4.0. See the [licence guide](LICENSE.md).
+Cite the individual software DOI in [Evidence by paper](#evidence-by-paper) for the checks you use. Each ZIP includes its own CITATION.cff. Cite the relevant paper for the mathematics. Code and Lean files use MIT. Original documentation and reference data use CC BY 4.0. See the [licence guide](LICENSE.md).
 
-OpenAI Codex assisted with research, proofs, checks and writing. Claude Science reviewed earlier drafts.
+Each v2 preprint includes the following declaration.
+
+> GPT-6.3 Astra and Claude Opus 5.6 were extensively used in the development of this paper.

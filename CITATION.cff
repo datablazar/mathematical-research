@@ -1,14 +1,13 @@
 cff-version: 1.2.0
-message: "Cite this software for the computations and the corresponding preprint for the mathematical claims. See papers.json for identifiers."
-title: "Computational evidence and selected Lean proofs for seven mathematical preprints"
+message: "Use the corresponding paper directory’s CITATION.cff for the computations and the corresponding preprint for the mathematical claims. See papers.json for identifiers."
+title: "Mathematical preprints and individual software supplements"
 type: software
-version: "1.0"
+version: "2.0"
 authors:
   - family-names: Ahmed
     given-names: Sohail
     orcid: "https://orcid.org/0009-0001-1404-9484"
     affiliation: "The Open University, United Kingdom"
-doi: "10.5281/zenodo.25794543"
 repository-code: "https://github.com/datablazar/mathematical-research"
 license:
   - MIT
