@@ -1,0 +1,2 @@
+378 distinct pairs passed including ties, zero and unit endpoints
+Six near-right-angle splits passed through s=2^-48

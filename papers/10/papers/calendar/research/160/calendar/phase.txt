@@ -1,0 +1,8 @@
+PASS gap and signed difference multisets
+PASS both centred identities including self blocks
+PASS translation and reflection controls
+PASS strict centred modulus difference
+PASS strict diameter threshold
+PASS first positive counts at 95 percent
+PASS relative reduction at t=0.42 based on A
+PASS equal-cosine Gaussian special case

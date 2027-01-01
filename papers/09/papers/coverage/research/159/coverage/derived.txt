@@ -1,0 +1,2 @@
+Normalized tables {'local': 457, 'max r': 7, 'r>=3': 66, 'rows': 1214, 'tables': 466}
+Local but infeasible control detected. Uncompressed SHA-256 7b5e41e60dc81322c5758401d394e34f6c85782187385be6f7eb8da6874e0334

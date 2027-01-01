@@ -1,0 +1,7 @@
+PASS 15 intervals
+PASS 357 maximal cheap omissions
+PASS all cheap omissions have a strict cycle on (0,1/12]
+PASS at zero a cheap omission is feasible
+PASS even at zero at least one anchor cell must fail
+PASS same-side midpoint condition
+PASS one-third condition

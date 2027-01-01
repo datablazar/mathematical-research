@@ -1,0 +1,43 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking NineVisits/Window
+Checking NineVisits/Columns
+Checking NineVisits/Gram
+Checking NineVisits/Geometry
+Checking NineVisits/Separation
+Checking NineVisits/Gaussian
+Checking NineVisits/Law
+Checking NineVisits/LeastSquares
+Checking NineVisits
+replaying NineVisits
+replaying NineVisits.Geometry
+replaying NineVisits.Columns
+replaying NineVisits.Gram
+replaying NineVisits.Gaussian
+replaying NineVisits.Separation
+replaying NineVisits.Law
+replaying NineVisits.Window
+replaying NineVisits.LeastSquares
+audited NineVisits.Window
+audited NineVisits.Columns
+audited NineVisits.Gram
+audited NineVisits.Geometry
+audited NineVisits.Separation
+audited NineVisits.Gaussian
+audited NineVisits.Law
+audited NineVisits.LeastSquares
+audited NineVisits
+Checked 157 declarations in 9 supplementary modules.
+'NineVisits.shift_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.same_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.impossible_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.possible_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.positive_joint_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.zero_variance_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.denominator_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.strict_iid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.leastSquares_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.alarm_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.strict_leastSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineVisits.calendar_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed compilation, kernel replay and axiom audit.

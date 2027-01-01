@@ -2,9 +2,9 @@
 
 **Sohail Ahmed** · The Open University, United Kingdom · [ORCID](https://orcid.org/0009-0001-1404-9484)
 
-Version 2 revises the AI declaration. The mathematics is unchanged. Each paper now has a [standalone software supplement](#evidence-by-paper).
+Release 2.1 adds papers 08–10 in their first editions. Papers 01–07 retain their version 2 editions. Each paper now has a [standalone software supplement](#evidence-by-paper).
 
-These seven preprints have not been peer reviewed. Select a title to open the PDF or follow its DOI to Zenodo.
+These ten preprints have not been peer reviewed. Select a title to open the PDF or follow its DOI to Zenodo.
 
 | Preprint (PDF) and DOI | Principal contributions |
 |---|---|
@@ -15,12 +15,15 @@ These seven preprints have not been peer reviewed. Select a title to open the PD
 | 05 · [The sharp degree bound for the mixed second derivative](papers/05/05-Ahmed-Derivatives-v2.pdf)<br>[Theorems](#05-quantitative-ornstein-non-inequalities) · [10.5281/zenodo.25860178](https://doi.org/10.5281/zenodo.25860178) | **Closed the gap between the known upper and lower bounds for the mixed second derivative.** For trigonometric polynomials of degree at most <i>N</i>, we proved that the optimal L¹ comparison with the pure second derivatives grows like log <i>N</i> / log log <i>N</i>. This sharpens the exponent conjectured by Kazaniecki and Wojciechowski. The growth exceeds every smaller power of log <i>N</i> yet falls short of log <i>N</i> itself. |
 | 06 · [Largest roots of polynomials with matching moments](papers/06/06-Ahmed-Largest-roots-v2.pdf)<br>[Theorems](#06-largest-roots-and-matching-moments) · [10.5281/zenodo.25860181](https://doi.org/10.5281/zenodo.25860181) | **Proved the sharp fixed-order bound without assuming Erdős’s girth conjecture and determined its leading constant.** For degree-<i>n</i> polynomials with nonnegative real roots whose first <i>k</i> power sums agree, we proved that the largest possible ratio of their largest roots grows as <i>n</i><sup>1/k</sup> for each fixed <i>k</i> ≥ 2. |
 | 07 · [Random spanning forests and skipped totals in integer optimisation](papers/07/07-Ahmed-Forests-v2.pdf)<br>[Theorems](#07-random-spanning-forests-and-integer-optimisation) · [10.5281/zenodo.25860186](https://doi.org/10.5281/zenodo.25860186) | **Derived an exact law for which totals a price can enforce in integer optimisation.** For a class of quadratic network costs, we proved that a random spanning forest determines the entire pattern of gaps. Each tree contributes one attainable total followed by one skipped total per additional vertex. We also determined the minimum number of success probabilities needed to recover the cost up to scale. |
+| 08 · [Sharp algebraic degrees for Pearson correlation with interval data](papers/08/08-Ahmed-Correlation-v1.pdf)<br>[Theorems](#08-pearson-correlation-with-interval-data) · [10.5281/zenodo.25860286](https://doi.org/10.5281/zenodo.25860286) | **Determined the sharp algebraic degrees of the extreme correlations.** With rational inputs the maximum degree is six for independent rectangles and four for a common rectangle. Seven and five observations, respectively, suffice and are minimal. |
+| 09 · [Sharp marginal coverage of interval tables under column deletion](papers/09/09-Ahmed-Intervals-v1.pdf)<br>[Theorems](#09-interval-tables-under-column-deletion) · [10.5281/zenodo.25860292](https://doi.org/10.5281/zenodo.25860292) | **Found the sharp probability of satisfying each interval constraint** when every one-column deletion permits an exact fit. Equal lengths within rows improve the guarantee, but arbitrarily small changes can destroy that improvement. |
+| 10 · [Recovering principal angles from the larger of two squared projections](papers/10/10-Ahmed-Angles-v1.pdf)<br>[Theorems](#10-principal-angles-and-observing-calendars) · [10.5281/zenodo.25860296](https://doi.org/10.5281/zenodo.25860296) | **Recovered all principal angles from the distribution of a single maximum.** Two nine-date calendars can have identical spectral windows and unordered adjacent gaps yet give different false-alarm probabilities. |
 
 [Theorem guide](#theorem-guide) · [Evidence by paper](#evidence-by-paper) · [Reproduce the results](#reproduce-the-results) · [Original v1 collection](https://doi.org/10.5281/zenodo.25794543) · [PDF checksums](papers.json)
 
 ## Reproduce the results
 
-Use Python 3.13, a POSIX shell and diff. The finite checks run offline with the standard library. From this directory run all seven suites or select one.
+Use Python 3.13, a POSIX shell and diff. The finite checks run offline with the standard library. From this directory run all ten suites or select one.
 
 ```sh
 sh verify.sh
@@ -40,6 +43,9 @@ The runner checks the release manifest, then compares results with saved outputs
 | [05 PDF](papers/05/05-Ahmed-Derivatives-v2.pdf) | [Mixed second derivative](papers/05/EVIDENCE.md) | Exact finite checks | [10.5281/zenodo.25860178](https://doi.org/10.5281/zenodo.25860178) | [10.5281/zenodo.25860180](https://doi.org/10.5281/zenodo.25860180) |
 | [06 PDF](papers/06/06-Ahmed-Largest-roots-v2.pdf) | [Largest roots](papers/06/EVIDENCE.md) | Integer checks and numerical diagnostics | [10.5281/zenodo.25860181](https://doi.org/10.5281/zenodo.25860181) | [10.5281/zenodo.25860185](https://doi.org/10.5281/zenodo.25860185) |
 | [07 PDF](papers/07/07-Ahmed-Forests-v2.pdf) | [Random forests](papers/07/EVIDENCE.md) | Exact checks and a seeded simulation | [10.5281/zenodo.25860186](https://doi.org/10.5281/zenodo.25860186) | [10.5281/zenodo.25860190](https://doi.org/10.5281/zenodo.25860190) |
+| [08 PDF](papers/08/08-Ahmed-Correlation-v1.pdf) | [Pearson correlation with interval data](papers/08/EVIDENCE.md) | Exact endpoint examples, common-rectangle solver and selected Lean proofs | [10.5281/zenodo.25860286](https://doi.org/10.5281/zenodo.25860286) | [10.5281/zenodo.25860290](https://doi.org/10.5281/zenodo.25860290) |
+| [09 PDF](papers/09/09-Ahmed-Intervals-v1.pdf) | [Interval tables under column deletion](papers/09/EVIDENCE.md) | Interval feasibility, sharp coverage bounds and selected Lean proofs | [10.5281/zenodo.25860292](https://doi.org/10.5281/zenodo.25860292) | [10.5281/zenodo.25860294](https://doi.org/10.5281/zenodo.25860294) |
+| [10 PDF](papers/10/10-Ahmed-Angles-v1.pdf) | [Principal angles and observing calendars](papers/10/EVIDENCE.md) | Synthetic calendars, projection laws and selected Lean proofs | [10.5281/zenodo.25860296](https://doi.org/10.5281/zenodo.25860296) | [10.5281/zenodo.25860298](https://doi.org/10.5281/zenodo.25860298) |
 
 ## Check the formal results
 
@@ -49,11 +55,11 @@ Use Lean 4.37.1 with leanchecker on PATH and built Mathlib at commit `58f6e1abec
 sh verify.sh lean /absolute/path/to/mathlib4
 ```
 
-The scripts compile the modules, replay them with leanchecker and compare the reported axiom dependencies against saved transcripts. These results require the assumptions described in the guides for 02 and 03. No complete preprint is formally verified. The GitHub workflow runs only the finite checks.
+The scripts compile the modules, replay them with leanchecker and compare the reported axiom dependencies against saved transcripts. These results require the assumptions described in the guides for 02 and 03. For 08–10, use the separate Lean instructions in each evidence guide. No complete preprint is formally verified. The GitHub workflow runs only the finite checks.
 
 ## Theorem guide
 
-Theorem numbers refer to the linked version 1 preprints. Each entry identifies the earlier work, the precise result claimed here and the assumptions that matter for interpreting it.
+Theorem numbers refer to the linked editions. Each entry identifies the earlier work, the precise result claimed here and the assumptions that matter for interpreting it.
 
 ### 01 Solovay derivatives and algorithmic randomness
 
@@ -119,10 +125,34 @@ For fixed *k* ≥ 2, the earlier work obtained the order *n*<sup>1/k</sup> for i
 
 **Theorem 5.1 — recovery from binary observations.** When the probabilities must themselves be estimated from *n* trials, the worst-case error for the normalised inverse matrix has order *n*<sup>−1/4</sup>. Away from degeneracy the rate improves to *n*<sup>−1/2</sup>.
 
+### 08 Pearson correlation with interval data
+
+[Paper 08 (PDF)](papers/08/08-Ahmed-Correlation-v1.pdf) · [Evidence guide](papers/08/EVIDENCE.md)
+
+**Theorems 1.1 and 1.2.** Start from two nonconstant observed columns and add pairs in bounded closed rectangles. For either endpoint the field generated by its square suffices to construct an attaining completion. The square has degree at most three, falling to two for a common rectangle.
+
+The common-rectangle algorithm uses a linear number of rational arithmetic operations and comparisons. Appendix A exhibits a limitation of assigning a common value to repeated boxes in the approach of Day and colleagues. It leaves open the cost of alternative methods.
+
+### 09 Interval tables under column deletion
+
+[Paper 09 (PDF)](papers/09/09-Ahmed-Intervals-v1.pdf) · [Evidence guide](papers/09/EVIDENCE.md)
+
+**Theorem 1.2.** A single random choice of row and column parameters has to cover every observed cell with high marginal probability. With d ≥ 3 columns the sharp lower bound is 1 − 2(d−1)/[d(3d−4)]. Each finite table exceeds it.
+
+**Theorem 3.2 and Proposition 3.5.** Equal lengths within each row give an attainable bound of 1 − 2/(3d). In a six-row example the optimum falls from 5/6 to 16/21 for arbitrarily small positive perturbations. The catalogue illustration uses derived constraints and makes no claim of an astronomical discovery.
+
+### 10 Principal angles and observing calendars
+
+[Paper 10 (PDF)](papers/10/10-Ahmed-Angles-v1.pdf) · [Evidence guide](papers/10/EVIDENCE.md)
+
+**Theorems 3.1 and 3.2.** For a uniform random direction and two subspaces of known common rank in fixed dimension, the law of the larger squared projection identifies every principal angle with multiplicity. For planes, the first and third moments suffice even when the first two moments fail.
+
+**Theorem 2.1 and the calendar application.** The comparison uses two fixed floating-mean frequencies under independent Gaussian errors of equal variance. It does not calibrate an adaptive frequency search.
+
 ## Citation and use
 
 Cite the individual software DOI in [Evidence by paper](#evidence-by-paper) for the checks you use. Each ZIP includes its own CITATION.cff. Cite the relevant paper for the mathematics. Code and Lean files use MIT. Original documentation and reference data use CC BY 4.0. See the [licence guide](LICENSE.md).
 
-Each v2 preprint includes the following declaration.
+Each preprint includes the following declaration.
 
 > GPT-6.3 Astra and Claude Opus 5.6 were extensively used in the development of this paper.

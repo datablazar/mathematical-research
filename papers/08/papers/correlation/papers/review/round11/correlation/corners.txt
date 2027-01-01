@@ -1,0 +1,15 @@
+5 rows, largest F -86, best signed square -10201/15876, best with at most two corners -9/14
+  6 ordered winners, all permutations of ((0, 0), (0, 1), (1, 1))
+14 F^2 - 9 P Q in increasing order of the two counts
+  16760 8280 3500 2420
+  20160 0 -70 3500
+  29240 11630 0 8280
+  44000 29240 20160 16760
+Control after changing the last observed y from 6 to 5
+5 rows, largest F -79, best signed square -500/693, best with at most two corners -500/693
+  3 ordered winners, all permutations of ((0, 0), (0, 0), (1, 1))
+Other examples
+6 rows, largest F -72, best signed square -16/47, best with at most two corners -15/44
+  6 ordered winners, all permutations of ((0, -3), (0, -2), (2, -2))
+8 rows, largest F -32, best signed square -2209/5041, best with at most two corners -4/9
+  6 ordered winners, all permutations of ((0, 0), (0, 1), (1, 1))

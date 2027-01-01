@@ -1,0 +1,2 @@
+25 negative cases, 12820 labelled corner choices, including segments and points
+2187 matrix entries match expansion, including the rank-one cross block

@@ -1,0 +1,1 @@
+Reproduced Harary p. 9 at both locations, signed square (37+8 sqrt(21))/100.

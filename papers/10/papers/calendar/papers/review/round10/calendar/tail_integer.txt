@@ -1,0 +1,7 @@
+Orthogonal control intersection 3 16 in 1e-12 units
+A intersection 2774351 4198588 in 1e-12 units
+A union 970840229 972264466 in 1e-12 units
+B intersection 17791719 26095256 in 1e-12 units
+B union 948943561 957247098 in 1e-12 units
+Union A minus B 13593131 23320904 in 1e-12 units
+Integer tail enclosures and orthogonal control passed.

@@ -1,0 +1,27 @@
+'PearsonFace.individual_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFace.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFace.Local.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFace.Stationary.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFace.Dominates.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFace.pearson_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFace.common_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFace.Common.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFace.Common.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFace.positive_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFive.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFive.maximizing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFive.boundary_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonFive.degree_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSeven.edge_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSeven.squares_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSeven.degree_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSeven.degree_six_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DegreeSix
+replaying DegreeFour
+replaying CommonDegree
+replaying FaceDegree
+FaceDegree checked 227 declarations
+CommonDegree checked 36 declarations
+DegreeFour checked 106 declarations
+DegreeSix checked 175 declarations
+Pearson proofs passed compilation, module replay and axiom checks.

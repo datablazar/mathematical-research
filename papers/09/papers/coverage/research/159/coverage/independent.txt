@@ -1,0 +1,37 @@
+Counter({'total': 466, 'local': 457, 'joint': 457, 'r>=3': 66})
+appendix 18 cells 28 conflicts 304 minimal transversals 3/4 steps 44
+('equal', 3, 2, 1) 12 cells 4 conflicts 24 minimal transversals 5/6 steps 12
+('equal', 3, 2, 2) 12 cells 1 conflicts 6 minimal transversals 5/6 steps 6
+('equal', 3, 3, 1) 9 cells 4 conflicts 24 minimal transversals 7/9 steps 13
+('equal', 3, 3, 2) 9 cells 1 conflicts 6 minimal transversals 5/6 steps 6
+('equal', 4, 2, 2) 16 cells 5 conflicts 40 minimal transversals 7/8 steps 16
+('equal', 4, 2, 3) 16 cells 1 conflicts 8 minimal transversals 7/8 steps 8
+('equal', 4, 3, 2) 20 cells 9 conflicts 56 minimal transversals 6/7 steps 37
+('equal', 4, 3, 3) 20 cells 1 conflicts 8 minimal transversals 7/8 steps 8
+('equal', 4, 4, 2) 12 cells 5 conflicts 40 minimal transversals 5/6 steps 15
+('equal', 4, 4, 3) 12 cells 1 conflicts 8 minimal transversals 7/8 steps 8
+('equal', 5, 2, 3) 20 cells 6 conflicts 60 minimal transversals 9/10 steps 20
+('equal', 5, 2, 4) 20 cells 1 conflicts 10 minimal transversals 9/10 steps 10
+('equal', 5, 3, 3) 25 cells 11 conflicts 80 minimal transversals 31/35 steps 47
+('equal', 5, 3, 4) 25 cells 1 conflicts 10 minimal transversals 9/10 steps 10
+('equal', 5, 4, 3) 30 cells 16 conflicts 120 minimal transversals 22/25 steps 66
+('equal', 5, 4, 4) 30 cells 1 conflicts 10 minimal transversals 9/10 steps 10
+('equal', 5, 5, 3) 15 cells 6 conflicts 60 minimal transversals 13/15 steps 18
+('equal', 5, 5, 4) 15 cells 1 conflicts 10 minimal transversals 9/10 steps 10
+('odd', 5, 1) 19 cells 14 conflicts 68 minimal transversals 31/35 steps 27
+('odd', 5, 3) 22 cells 25 conflicts 116 minimal transversals 121/137 steps 31
+('word', '121') 15 cells 17 conflicts 136 minimal transversals 16/21 steps 27
+('word', '3211') 18 cells 29 conflicts 288 minimal transversals 3/4 steps 40
+('word', '213211') 24 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('scales', 3, 3, 1) 15 cells 14 conflicts 96 minimal transversals 16/21 steps 22
+('scales', 4, 4, 1) 24 cells 28 conflicts 224 minimal transversals 33/40 steps 37
+('scales', 5, 5, 1) 35 cells 52 conflicts 480 minimal transversals 56/65 steps 59
+('scales', 3, 3, 2) 24 cells 57 conflicts 960 minimal transversals 38/51 steps 40
+('scales', 4, 3, 2) 32 cells 117 conflicts 896 minimal transversals 27/32 steps 58
+('complete anchors', 3) 27 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors', 2) 26 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors', 1) 25 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors mask', 1) 25 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors mask', 2) 25 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors mask', 3) 26 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors mask', 5) 26 cells 66 conflicts 1312 minimal transversals 29/39 steps 78

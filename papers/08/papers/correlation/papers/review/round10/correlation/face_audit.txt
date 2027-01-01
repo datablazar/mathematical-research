@@ -1,0 +1,18 @@
+All independently reconstructed endpoints and witnesses agreed.
+branch corner: 1680
+branch corner and edge: 18
+branch one edge: 256
+branch parallel: 13
+branch perpendicular: 9
+corner multisets: 18794
+degenerate box: 418
+endpoints: 1976
+exact zero: 26
+feasible projections: 7979
+flat envelopes: 1
+irrational signed square: 9
+noncorner faces: 51359
+nonpositive maxima: 597
+unit magnitude: 87
+Rejected quartic squared endpoint shifted by -1/10^100.
+Rejected quartic squared endpoint shifted by 1/10^100.

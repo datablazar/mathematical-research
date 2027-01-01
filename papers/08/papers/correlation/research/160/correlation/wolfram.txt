@@ -1,0 +1,33 @@
+Running -local -file papers/review/round6/correlation.wls
+Wolfram 15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)
+Attained squared value InputForm[(10 + Sqrt[89])/22], minimal polynomial InputForm[1 - 40*z^2 + 44*z^4]
+Edges 1 1 strict improvement exists: False
+Edges 1 2 strict improvement exists: False
+Edges 1 3 strict improvement exists: False
+Edges 1 4 strict improvement exists: False
+Edges 2 2 strict improvement exists: False
+Edges 2 3 strict improvement exists: False
+Edges 2 4 strict improvement exists: False
+Edges 3 3 strict improvement exists: False
+Edges 3 4 strict improvement exists: False
+Edges 4 4 strict improvement exists: False
+All ten closed faces checked. Rational control exceeds squared ceiling 22/25.
+Running -local -file research/159/correlation/endpoint.wls
+PASS positive marginal Gram blocks
+PASS base and disjoint frees
+PASS exact operators
+PASS determinant
+PASS irreducible
+PASS isolating interval
+PASS eigenvector
+PASS positive alignment
+PASS four rational edge brackets
+PASS pair-difference witness
+PASS sharp sextic
+PASS whole square derivatives
+outward derivative signs {{-14527238103/250000000, -16320297063/1000000000}, {462266343/62500000, 6189104201/125000000}}
+PASS wrong root control
+PASS overlap control
+quartic and sextic polynomials over Q
+InputForm[{1 - 40*z^2 + 44*z^4, -1 + 32*z^2 - 108*z^4 + 84*z^6}]
+PASS correlation (2 processes). These checks do not certify an entire article.

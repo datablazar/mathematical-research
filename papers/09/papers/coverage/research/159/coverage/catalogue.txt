@@ -1,0 +1,19 @@
+Running -B research/159/coverage/derived.py --source
+Source receipt and all reduced endpoints verified.
+Normalized tables {'local': 457, 'max r': 7, 'r>=3': 66, 'rows': 1214, 'tables': 466}
+Local but infeasible control detected. Uncompressed SHA-256 7b5e41e60dc81322c5758401d394e34f6c85782187385be6f7eb8da6874e0334
+Running -B papers/review/round10/coverage/screen.py
+snapshot 2026-12-28T06:45:05.730063+00:00 rows 20802 uncompressed SHA-256 3c92f92d4d43192b2e54494167e2a5e14720b9f87f81c1f1556b4825b0d09dc4
+counts {'all pairs': 457, 'failed pair': 9, 'max compatible r': 7, 'r>=3': 66, 'records': 1214, 'tables': 466}
+control: product discrepancy passes every deletion and fails jointly
+Running -B papers/review/check_coverage.py
+r 3 last sparse witness (coverage, cycles, cuts) (Fraction(5, 6), 1, 6)
+r 4 last sparse witness (coverage, cycles, cuts) (Fraction(7, 9), 4, 24)
+r 5 last sparse witness (coverage, cycles, cuts) (Fraction(7, 9), 9, 60)
+r 6 last sparse witness (coverage, cycles, cuts) (Fraction(16, 21), 17, 136)
+r 7 last sparse witness (coverage, cycles, cuts) (Fraction(3, 4), 29, 288)
+r 8 last sparse witness (coverage, cycles, cuts) (Fraction(3, 4), 45, 624)
+r 9 last sparse witness (coverage, cycles, cuts) (Fraction(29, 39), 66, 1312)
+perturbed tables 240 equal to bound 47
+Counter({'records': 1214, 'tables': 466, 'small': 391, 'large': 66, 'pair failure': 9}) maximum among compatible tables 7
+PASS coverage (3 processes). These checks do not certify an entire article.

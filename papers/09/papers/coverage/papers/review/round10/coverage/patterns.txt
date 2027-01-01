@@ -1,0 +1,8 @@
+ordered tables 340 all omission sets 132608 forbidden only by second rule 297
+control: absent mark last vs first 7/8 1
+nonuniform total available with pinned cell 1 vs 55/56
+control: nonuniform packing with one cell pinned 4 without switches 11/3
+control: closed critical radius 5/6 5/6 1 1
+control: invalid deletion gives 3/4 < 7/9
+empty, disconnected, missing column, duplicate supports checked
+r=6 all eight complete-anchor subsets give 16/21

@@ -1,0 +1,4 @@
+Passed 207 ball inversions and 1293 rational polynomial coefficient checks.
+Matched 431 rational coefficients between ball and Cauchy expansions.
+Rejected a wrong-dimension control in the unequal-rank case.
+Rank-one angular checks including c=1 and c=0: 20, largest absolute error 1.85e-14.

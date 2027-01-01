@@ -1,0 +1,6 @@
+PASS upper endpoint integrals
+PASS upper power counterexample
+PASS lower coefficient
+PASS shift derivatives
+PASS shift sign
+PASS simultaneous error propagation

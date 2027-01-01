@@ -1,0 +1,5 @@
+d 5 orders 90 all positive 66 minimum deficit 1/100 ties 2
+d 7 orders 378 all positive 248 minimum deficit 11/1164 ties 2
+d 9 orders 1530 all positive 892 minimum deficit 43/4620 ties 2
+d 11 orders 6138 all positive 3164 minimum deficit 57/6148 ties 2
+d 13 orders 24570 all positive 11240 minimum deficit 683/73740 ties 2

@@ -1,0 +1,12 @@
+Every row matched the exhaustive maximum.
+denominator sign switches 227
+exhaustive count pairs 894876
+flat derivatives 3412
+instances 387
+integral roots strictly in piece 188
+pointer advances 18934
+roots strictly in piece 4145
+rows of counts 27686
+selected count pairs 62157
+total 4k bound 53824
+zero slopes 3488

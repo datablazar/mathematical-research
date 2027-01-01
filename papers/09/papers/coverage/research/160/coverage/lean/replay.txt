@@ -1,0 +1,18 @@
+Lean 4.37.1. Compiling the one-extra-triple result.
+All ten compiled modules replayed.
+audited ExtraBase
+audited ExtraNear
+audited ExtraShape
+audited ExtraFork
+audited ExtraInterior
+audited ExtraReverse
+audited ExtraPrice
+audited ExtraMass
+audited ExtraPath
+audited ExtraResult
+Checked 210 declarations in 10 supplemental modules.
+'BlueSkies.CoverageScales.Triples.Extra.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.Triples.Extra.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.Triples.Extra.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.Triples.Extra.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed the lower bound, attaining witness, five-column case and exact correction.

@@ -1,0 +1,12 @@
+PASS unbalanced integer degrees
+PASS a last edge at both ends
+PASS mixed mass threshold
+PASS strict mixed loss at 1/5
+PASS one split
+PASS two splits, local deficit
+PASS two splits, old stronger local-only estimate fails
+PASS directed end equations
+PASS gain cap
+PASS closing the alternating path
+PASS direct rational cyclic solves, odd d = 5 through 151
+PASS odd parity is essential to this recurrence

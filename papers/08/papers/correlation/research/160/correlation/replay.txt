@@ -1,0 +1,94 @@
+Running -B papers/review/round10/correlation/degree_six.py
+Exact polynomial identities, irreducibility modulo 11 and odd 3-adic valuation of the norm verified.
+Largest root lies in (21444481/25000000, 3431117/4000000). The lower block is positive definite.
+u lies in (-309/125, -2471/1000).
+v lies in (-167/200, -417/500).
+s lies in (66/125, 529/1000).
+t lies in (31/25, 1241/1000).
+Derivative numerator for y in row 4 at most -14527238103/250000000.
+Derivative numerator for y in row 5 at most -16320297063/1000000000.
+Derivative numerator for x in row 6 at least 462266343/62500000.
+Derivative numerator for x in row 7 at least 6189104201/125000000.
+Smaller ceiling rejected by rational squared correlation 3348811198008693169/3904047830511195525.
+Running -B papers/review/round10/correlation/sweep_audit.py
+Every row matched the exhaustive maximum.
+denominator sign switches 227
+exhaustive count pairs 894876
+flat derivatives 3412
+instances 387
+integral roots strictly in piece 188
+pointer advances 18934
+roots strictly in piece 4145
+rows of counts 27686
+selected count pairs 62157
+total 4k bound 53824
+zero slopes 3488
+Running -B papers/review/round10/correlation/face_audit.py
+All independently reconstructed endpoints and witnesses agreed.
+branch corner: 1680
+branch corner and edge: 18
+branch one edge: 256
+branch parallel: 13
+branch perpendicular: 9
+corner multisets: 18794
+degenerate box: 418
+endpoints: 1976
+exact zero: 26
+feasible projections: 7979
+flat envelopes: 1
+irrational signed square: 9
+noncorner faces: 51359
+nonpositive maxima: 597
+unit magnitude: 87
+Rejected quartic squared endpoint shifted by -1/10^100.
+Rejected quartic squared endpoint shifted by 1/10^100.
+Running -B research/159/correlation/precedent.py
+Reproduced Harary p. 9 at both locations, signed square (37+8 sqrt(21))/100.
+Running -B research/146/check.py
+Perpendicular optima, nearby rational multisets 2262
+Grid cases 180 multisets 171934 branches {'one edge': 47, 'corner': 305, 'corner and edge': 4, 'parallel': 4}
+Centred formula checks 96
+Running -B papers/review/round5/correlation-check.py
+quartic upper 9485035613/10737418240 (499, 72)
+quartic lower (284, 13)
+negative maximum (1, 0)
+split witness and tied ceiling 270021/100000000
+Running -B papers/review/round11/correlation/corners.py
+5 rows, largest F -86, best signed square -10201/15876, best with at most two corners -9/14
+  6 ordered winners, all permutations of ((0, 0), (0, 1), (1, 1))
+14 F^2 - 9 P Q in increasing order of the two counts
+  16760 8280 3500 2420
+  20160 0 -70 3500
+  29240 11630 0 8280
+  44000 29240 20160 16760
+Control after changing the last observed y from 6 to 5
+5 rows, largest F -79, best signed square -500/693, best with at most two corners -500/693
+  3 ordered winners, all permutations of ((0, 0), (0, 0), (1, 1))
+Other examples
+6 rows, largest F -72, best signed square -16/47, best with at most two corners -15/44
+  6 ordered winners, all permutations of ((0, -3), (0, -2), (2, -2))
+8 rows, largest F -32, best signed square -2209/5041, best with at most two corners -4/9
+  6 ordered winners, all permutations of ((0, 0), (0, 1), (1, 1))
+Running -B research/159/correlation/independent.py
+Grams Matrix([[10, -2, -2], [-2, 6, -1], [-2, -1, 6]]) Matrix([[20, -1, -1], [-1, 6, -1], [-1, -1, 6]]) Matrix([[5, -2, 5], [-8, -1, -1], [-1, -1, -1]])
+root cuts [-1, 25/16, -593783897130539/3906250000000000000000, 2709871050873/16000000000000000000]
+normalisation signs and brackets pass
+full square derivative 1 (-1486538557/25000000, -11812550211/200000000) -59.46154228 -59.062751055
+full square derivative 3 (-17174638593/1000000000, -1661334801/100000000) -17.174638593 -16.61334801
+full square derivative 4 (7584476109/1000000000, 2105282039/250000000) 7.584476109 8.421128156
+full square derivative 6 (50151328017/1000000000, 3181302103/62500000) 50.151328017 50.900833648
+mono-vertical -1 -60*u - 100
+mono-vertical 2 140 - 60*u
+mono-horizontal -2 -60*u - 100
+mono-horizontal 1 80 - 60*u
+perpendicular -30*u*v - 50*u - 10*v - 150 165 - 65*v [-140, -80, -110, -320]
+runner-up -4/9
+all checks passed
+Running -B papers/review/round6/correlation.py
+Ten closed faces, sign intervals [2, 4, 4, 3, 5, 7, 4, 5, 4, 2]
+Attainment, quartic degree and lowered-ceiling rejection passed.
+Running -B papers/review/round7/correlation.py
+Seven records: centre 1/3, maximum 31/87, perturbed intersection ceiling 10601/30203
+1024 boxes, 2048 witnesses, 4096 searches, no breach
+Degenerate boxes 136 negative maxima 230 zero maxima 4
+PASS correlation (10 processes). These checks do not certify an entire article.

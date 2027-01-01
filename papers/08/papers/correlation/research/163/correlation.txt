@@ -1,0 +1,3 @@
+4096 labelled faces: grouped and QR agree at 0.952430229, tied 0.952007123
+1536 labelled faces: grouped and QR agree at 0.953441933, tied 0.952835105
+4096 labelled faces: grouped and QR agree at 0.965076447, tied 0.965076447

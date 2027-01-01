@@ -1,0 +1,7 @@
+Independent angular checks: 9 pairs, four ambient dimensions.
+Largest moment residual 4.77e-11, largest transformed expectation residual 1.24e-07.
+Equal first and second moments, unequal third moments at d=4:
+   0.6591549431 0.4924882764 0.3925763032
+   0.6591549431 0.4924882764 0.3951763173
+28 positive-weight matrix identities and determinant signs passed for m=1,...,7.
+Five scaled root-pair tests consistent with the sharp exponent.

@@ -1,0 +1,5 @@
+G and J marginal formulas and both endpoint means passed.
+Newton coefficients for p_6 times (36 - E J^2): 11427840, 12286160, 8851040, 4239840, 1253120, 176000, 0
+Removing the quadratic correction breaks the marginal bound at d=1000.
+Both tail exponents passed. Halving either radius loses the bound.
+95% first strict diameter improvement: 646157 (arcsin), 2124 (arccos).

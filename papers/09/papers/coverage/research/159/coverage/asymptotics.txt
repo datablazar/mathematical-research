@@ -1,0 +1,3 @@
+sign -1  limits {h, h}
+sign 1  limits {h, h}
+Padovan dual reduction and gap verified.

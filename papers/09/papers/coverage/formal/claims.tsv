@@ -1,0 +1,75 @@
+paper	result	module	theorem
+coverage	Pattern-specific sharp bound	BlueSkies.Probability	BlueSkies.Probability.main
+coverage	Pattern-specific sharp bound	BlueSkies.Probability	BlueSkies.Probability.below_three_quarters
+coverage	Pattern-specific sharp bound	BlueSkies.Probability	BlueSkies.Probability.strict_floor
+coverage	Pattern-specific sharp bound	BlueSkies.Probability	BlueSkies.Probability.limit
+coverage	Pattern-specific sharp bound	BlueSkies.Probability	BlueSkies.Probability.limit_gap
+coverage	Pattern-specific sharp bound	BlueSkies.Probability	BlueSkies.Probability.atomic
+coverage	Explicit finite programme	BlueSkies.Grid	BlueSkies.Grid.table
+coverage	Explicit finite programme	BlueSkies.Grid	BlueSkies.Grid.quadratic
+coverage	Explicit finite programme	BlueSkies.Grid	BlueSkies.Grid.count
+coverage	Reduction and realisation	BlueSkies.Geometry	BlueSkies.Geometry.reduce
+coverage	Reduction and realisation	BlueSkies.Geometry	BlueSkies.Geometry.sharp
+coverage	Optimal counter growth	BlueSkies.Growth	BlueSkies.Growth.dual_minimum
+coverage	Optimal counter growth	BlueSkies.Growth	BlueSkies.Growth.recurrence
+coverage	Optimal counter growth	BlueSkies.Growth	BlueSkies.Growth.attain
+coverage	Arbitrary dimension	BlueSkies.CoverageScalesDimension	BlueSkies.CoverageScales.dimension_infimum
+coverage	Arbitrary dimension	BlueSkies.CoverageScalesDimension	BlueSkies.CoverageScales.dimension_strict
+coverage	Arbitrary dimension	BlueSkies.CoverageScalesDimension	BlueSkies.CoverageScales.two_minimum
+coverage	Finite scale bound	BlueSkies.CoverageScalesDimension	BlueSkies.CoverageScales.finite_minimum
+coverage	Attainment of marginal coverage	BlueSkies.CoverageScalesDimension	BlueSkies.CoverageScales.Table.coverage_max
+coverage	Simplex test	BlueSkies.CoverageScalesProjection	BlueSkies.CoverageScales.Cycle.simplex_test
+coverage	Positive cycle extraction	BlueSkies.CoverageScalesOrder	BlueSkies.CoverageScales.Table.cycle_exists
+coverage	Uniqueness up to rotation	BlueSkies.CoverageScalesUnique	BlueSkies.CoverageScales.Ordering.rotation
+coverage	Positive-length sharpness	BlueSkies.CoverageScalesExamples	BlueSkies.CoverageScales.sharp_tables
+coverage	Finite scale bound	BlueSkies.CoverageScalesHall	BlueSkies.CoverageScales.all_tests
+coverage	Finite scale bound	BlueSkies.CoverageScalesSharp	BlueSkies.CoverageScales.fee_lower
+coverage	Joint measures in all dimensions	BlueSkies.CoverageScalesMeasure	BlueSkies.CoverageScales.Table.atomic
+coverage	Joint measures in all dimensions	BlueSkies.CoverageScalesMeasure	BlueSkies.CoverageScales.Table.unrestricted
+coverage	Joint measures in all dimensions	BlueSkies.CoverageScalesMeasure	BlueSkies.CoverageScales.joint_finite
+coverage	Joint measures in all dimensions	BlueSkies.CoverageScalesMeasure	BlueSkies.CoverageScales.joint_two
+coverage	Joint measures in all dimensions	BlueSkies.CoverageScalesMeasure	BlueSkies.CoverageScales.joint_strict
+coverage	Joint measures in all dimensions	BlueSkies.CoverageScalesMeasure	BlueSkies.CoverageScales.joint_infimum
+coverage	Ordered marks and avoiding moves	BlueSkies.CoverageNextWords	BlueSkies.CoverageScales.Pattern.Word.safe_iff
+coverage	Ordered marks for every locally compatible table	BlueSkies.CoverageNextReduction	BlueSkies.CoverageScales.Pattern.dominated
+coverage	Positive-length witness for every ordered list	BlueSkies.CoverageNextWitness	BlueSkies.CoverageScales.Pattern.realise
+coverage	Cell-wise linear programme	BlueSkies.CoverageNextProgramme	BlueSkies.CoverageScales.Pattern.programme
+coverage	Simultaneous witness for all budgets	BlueSkies.CoverageNextMasks	BlueSkies.CoverageScales.Pattern.witnessed
+coverage	Cell-specific targets on arbitrary observation patterns	BlueSkies.CoverageNextMasks	BlueSkies.CoverageScales.Pattern.universal
+coverage	Minimum for every observation pattern	BlueSkies.CoverageNextMinimum	BlueSkies.CoverageScales.Pattern.minimum
+coverage	Complementarity by strict contraction	BlueSkies.CoverageNextComplement	BlueSkies.CoverageScales.Triples.complement
+coverage	Quadratic identity for triple rows	BlueSkies.CoverageNextEnergy	BlueSkies.CoverageScales.Triples.energy
+coverage	Unique complementary switch masses	BlueSkies.CoverageNextEnergy	BlueSkies.CoverageScales.Triples.exists_unique
+coverage	Exact sum of squares for the deficit	BlueSkies.CoverageNextDeficit	BlueSkies.CoverageScales.Triples.deficit_sum
+coverage	Mass bound and necessary degree conditions	BlueSkies.CoverageNextDeficit	BlueSkies.CoverageScales.Triples.bound
+coverage	Joint conflict probability of a triple	BlueSkies.CoverageNextLaw	BlueSkies.CoverageScales.Triples.joint
+coverage	Coverage from the ordered triples in an actual table	BlueSkies.CoverageNextRows	BlueSkies.CoverageScales.Triples.compress
+coverage	Odd obstruction to equality	BlueSkies.CoverageNextParity	BlueSkies.CoverageScales.Triples.equality_only
+coverage	Row-count guarantee for at most three cells per row	BlueSkies.CoverageNextGuarantee	BlueSkies.CoverageScales.Triples.guarantee
+coverage	Existence of balanced schedules	BlueSkies.CoverageNextSchedule	BlueSkies.CoverageScales.Triples.schedule_exists
+coverage	Total price of balanced schedules	BlueSkies.CoverageNextJobs	BlueSkies.CoverageScales.Triples.Schedule.sum_price
+coverage	Every move misses price at least one	BlueSkies.CoverageNextPrices	BlueSkies.CoverageScales.Triples.Schedule.priced
+coverage	Positive-length table at the row-count bound	BlueSkies.CoverageNextSharp	BlueSkies.CoverageScales.Triples.Schedule.witness
+coverage	Exact equality criterion for triple rows	BlueSkies.CoverageNextTriples	BlueSkies.CoverageScales.Triples.equality
+coverage	Explicit odd-dimensional improvement	BlueSkies.CoverageNextTriples	BlueSkies.CoverageScales.Triples.odd_guarantee
+coverage	Total price for arbitrary admissible triple schedules	BlueSkies.CoverageNextPricing	BlueSkies.CoverageScales.Triples.Pricing.sum_price
+coverage	Sharp loss on an odd number of alternating arrows	BlueSkies.CoverageNextAlternating	BlueSkies.CoverageScales.Triples.Alternating.System.bound
+coverage	Savings from local edge precedences	BlueSkies.CoverageNextIncident	BlueSkies.CoverageScales.Triples.Thin.Frame.row
+coverage	Odd correction when all degrees are one or two	BlueSkies.CoverageNextArrows	BlueSkies.CoverageScales.Triples.Thin.Arrows.bound
+coverage	The single degree-three exception	BlueSkies.CoverageNextFork	BlueSkies.CoverageScales.Triples.Thin.Frame.fork
+coverage	Quantitative penalty of a single degree-three defect	BlueSkies.CoverageNextForkCost	BlueSkies.CoverageScales.Triples.Thin.Fork.cost
+coverage	Sharp odd lower bound for one or two average incidences	BlueSkies.CoverageNextOddBound	BlueSkies.CoverageScales.Triples.Thin.guarantee
+coverage	Switch price bound for disjoint directed paths	BlueSkies.CoverageNextPath	BlueSkies.CoverageScales.Triples.Thin.Path.later
+coverage	Total price of the path and matching	BlueSkies.CoverageNextChain	BlueSkies.CoverageScales.Triples.Thin.Chain.mass_total
+coverage	Exact odd correction for the first uneven range	BlueSkies.CoverageNextChain	BlueSkies.CoverageScales.Triples.Thin.sharp
+coverage	Odd cycle inversion in squared norm	BlueSkies.CoverageNextAlternator	BlueSkies.CoverageScales.Triples.OddCycle.norm_bound
+coverage	Savings energy centred at the even degree	BlueSkies.CoverageNextBundle	BlueSkies.CoverageScales.Triples.OddCycle.centered_energy
+coverage	Even-degree centre equals the balanced bound	BlueSkies.CoverageNextBundle	BlueSkies.CoverageScales.Triples.OddCycle.centre_F
+coverage	Integral multiplicity correction across all parallel bundles	BlueSkies.CoverageNextInteger	BlueSkies.CoverageScales.Triples.OddCycle.sum_bundles
+coverage	Finite lower envelope at every odd cycle size	BlueSkies.CoverageNextCycleLower	BlueSkies.CoverageScales.Triples.OddCycle.guarantee
+coverage	Existence of cyclic price totals by strict contraction	BlueSkies.CoverageNextSlide	BlueSkies.CoverageScales.Triples.OddCycle.has_orbit
+coverage	Sum of the cyclic prices	BlueSkies.CoverageNextCyclePrice	BlueSkies.CoverageScales.Triples.OddCycle.Orbit.price
+coverage	Control of price oscillations on odd cycles	BlueSkies.CoverageNextOscillation	BlueSkies.CoverageScales.Triples.OddCycle.Orbit.sharp
+coverage	Finite upper envelope by positive-length tables	BlueSkies.CoverageNextCycleUpper	BlueSkies.CoverageScales.Triples.OddCycle.upper
+coverage	Two-sided finite bounds on the best odd correction	BlueSkies.CoverageNextOddLimit	BlueSkies.CoverageScales.Triples.OddCycle.sandwich
+coverage	Sharp cubic asymptotic at fixed residue distance	BlueSkies.CoverageNextOddLimit	BlueSkies.CoverageScales.Triples.OddCycle.leading

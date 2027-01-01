@@ -1,0 +1,2 @@
+Uniform allocation through 1/6 passes. Deletion fails just above 1/6.
+Strict cycles defeat all 547 omission sets costing at most four on (0, 1/6].

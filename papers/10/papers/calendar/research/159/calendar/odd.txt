@@ -1,0 +1,6 @@
+Exact gamma and exponential-mixture examples 56
+Recurrence coefficients checked 1456
+Failures with q-j in place of q-j/2 480
+Distinct-scale recurrence enclosures 81
+Each normalized input error below 1e-20 by a rational tail bound
+Transform coefficients checked from spherical geometry 144

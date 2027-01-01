@@ -1,0 +1,12 @@
+PASS triangular moment inversion
+PASS nonsingular coefficient map
+PASS two matched and one distinct
+PASS arcsine and Abel normalization
+Jacobian of trace and determinant divided by pi InputForm[{{(33 + 62*Sqrt[3])/702, (9 + 11*Sqrt[3])/117}, {(105 + 104*Sqrt[3])/9126, 5/338 + 2/(39*Sqrt[3])}}]
+determinant divided by pi^2 InputForm[(89 + 12*Sqrt[3])/79092]
+PASS local invertibility
+PASS Jacobian determinant
+PASS translation control
+PASS eight visits, common axis and perpendicular axes
+PASS eight visits, equal angles
+PASS phase substitution

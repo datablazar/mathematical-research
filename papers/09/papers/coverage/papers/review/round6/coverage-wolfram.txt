@@ -1,0 +1,5 @@
+PASS positive widths
+PASS all three column deletions
+PASS four equal masses cover every cell at least three times
+PASS 25 infeasible families force missed weight >= 6 of 24
+Q = 3/4

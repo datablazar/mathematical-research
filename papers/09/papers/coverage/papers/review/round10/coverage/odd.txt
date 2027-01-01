@@ -1,0 +1,7 @@
+finite two-sided envelope tests 4995
+d 5 m 6 residue 1 cells 28 frontier 296 example Q 363/413 example denominator gain 1/100 price bound 1/100
+d 5 m 7 residue 2 cells 31 frontier 504 example Q 547/623 example denominator gain 7/228 price bound 7/228
+d 5 m 7 residue 2 cells 31 frontier 472 example Q 273/311 example denominator gain 1/57 price bound 1/57
+d 5 m 9 residue -1 cells 37 frontier 1136 example Q 1257/1435 example denominator gain 21/1780 price bound 21/1780
+d 5 m 8 residue -2 cells 34 frontier 768 example Q 827/943 example denominator gain 17/580 price bound 17/580
+d 5 m 8 residue -2 cells 34 frontier 736 example Q 413/471 example denominator gain 3/145 price bound 3/145

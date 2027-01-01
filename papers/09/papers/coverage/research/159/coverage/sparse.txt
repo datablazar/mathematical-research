@@ -1,0 +1,8 @@
+r 3 sparse enlarged witness 5/6 1 6
+r 4 sparse enlarged witness 7/9 4 24
+r 5 sparse enlarged witness 7/9 9 60
+r 6 sparse enlarged witness 16/21 17 136
+r 7 sparse enlarged witness 3/4 29 288
+r 8 sparse enlarged witness 3/4 45 624
+r 9 sparse enlarged witness 29/39 66 1312
+56 finite LPs checked by exact primal and dual inequalities.

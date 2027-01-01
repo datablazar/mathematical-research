@@ -1,0 +1,13 @@
+PASS quadratic completion
+PASS determinant
+PASS positive factors including shared axis
+PASS roots {0}
+PASS roots {1}
+PASS roots {1, 1}
+PASS roots {0, 1, 1}
+PASS roots {1/2, 1/2, 1}
+PASS roots {0, 1/4, 2/3, 1}
+PASS roots {0, 1/7, 1/7, 1, 1}
+PASS same first sum
+PASS different laws
+PASS two axes fill the space

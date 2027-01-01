@@ -1,0 +1,11 @@
+Exact polynomial identities, irreducibility modulo 11 and odd 3-adic valuation of the norm verified.
+Largest root lies in (21444481/25000000, 3431117/4000000). The lower block is positive definite.
+u lies in (-309/125, -2471/1000).
+v lies in (-167/200, -417/500).
+s lies in (66/125, 529/1000).
+t lies in (31/25, 1241/1000).
+Derivative numerator for y in row 4 at most -14527238103/250000000.
+Derivative numerator for y in row 5 at most -16320297063/1000000000.
+Derivative numerator for x in row 6 at least 462266343/62500000.
+Derivative numerator for x in row 7 at least 6189104201/125000000.
+Smaller ceiling rejected by rational squared correlation 3348811198008693169/3904047830511195525.

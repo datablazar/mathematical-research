@@ -1,0 +1,21 @@
+scales 3 2 0 cells 6 frontier 6 Q 5/6
+scales 3 3 1 cells 15 frontier 96 Q 16/21
+scales 3 3 2 cells 24 frontier 960 Q 38/51
+scales 4 3 1 cells 20 frontier 128 Q 17/20
+scales 4 4 1 cells 24 frontier 224 Q 33/40
+scales 5 3 1 cells 25 frontier 200 Q 22/25
+triples 4 1 cells 11 frontier 16 Q 13/15
+triples 4 2 cells 14 frontier 32 Q 6/7
+triples 4 3 cells 17 frontier 76 Q 35/41
+triples 5 2 cells 16 frontier 34 Q 8/9
+triples 5 3 cells 19 frontier 68 Q 31/35
+triples 5 4 cells 22 frontier 116 Q 121/137
+triples 5 5 cells 25 frontier 160 Q 22/25
+three - cells 6 frontier 6 Q 5/6
+three 1 cells 9 frontier 24 Q 7/9
+three 12 cells 12 frontier 60 Q 7/9
+three 121 cells 15 frontier 136 Q 16/21
+three 3211 cells 18 frontier 288 Q 3/4
+three 13211 cells 21 frontier 624 Q 3/4
+three 213211 cells 24 frontier 1312 Q 29/39
+control: swapped order at d=4 m=3 gives 6/7 > 35/41

@@ -1,0 +1,5 @@
+E: each sine group has energy 5/2. Squared principal cosines 1, 0.
+F: both squared principal cosines equal 1 - 4/pi^2.
+Common mean 2(1+1/pi)/7 and second moment (8+12/pi)/63.
+Third moment F minus E = 4(pi^2-6)/(693*pi^3) > 0 since pi > 3.
+Direct centered fits and changed-frequency control passed at span 3/2.

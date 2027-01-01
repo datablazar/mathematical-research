@@ -1,0 +1,11 @@
+control: m=3, equal starts attain 4/3 > 1
+m 4 labelled 81 envelopes 8 using pairs 0 sharp minimum 2
+m 5 labelled 243 envelopes 19 using pairs 0 sharp minimum 2
+m 6 labelled 729 envelopes 51 using pairs 6 sharp minimum 3
+m 7 labelled 2187 envelopes 146 using pairs 0 sharp minimum 4
+m 8 labelled 6561 envelopes 430 using pairs 29 sharp minimum 5
+m 9 labelled 19683 envelopes 1281 using pairs 10 sharp minimum 7
+m 10 labelled 59049 envelopes 3833 using pairs 66 sharp minimum 9
+m 11 labelled 177147 envelopes 11488 using pairs 16 sharp minimum 12
+m 12 labelled 531441 envelopes 34452 using pairs 44 sharp minimum 16
+m 13 labelled 1594323 envelopes 103343 using pairs 270 sharp minimum 21

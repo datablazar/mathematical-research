@@ -1,0 +1,18 @@
+Gram in (a,b) coordinates for a+b sqrt(3)
+[(2402, 0), (32, -248), (8, 0), (64, -496)]
+[(32, -248), (1362, 0), (-16, 0), (864, 0)]
+[(8, 0), (-16, 0), (1856, 0), (-32, 0)]
+[(64, -496), (864, 0), (-32, 0), (1728, 0)]
+All leading minors positive
+At cosine ppm 2937 2938 625939 625940 signs 1 -1 -1 1
+A union 505935858268 505935956418 in 1e-12 units
+Gram in (a,b) coordinates for a+b sqrt(3)
+[(2490, 16), (-16, 112), (480, 32), (28, -304)]
+[(-16, 112), (1274, -16), (32, -480), (688, -28)]
+[(480, 32), (32, -480), (1920, 0), (112, 0)]
+[(28, -304), (688, -28), (112, 0), (1664, 0)]
+All leading minors positive
+At cosine ppm 21677 21678 823448 823449 signs 1 -1 -1 1
+B union 482524908980 482525055425 in 1e-12 units
+Union A minus B 23410802844 23411047438 in 1e-12 units
+Gram, disk, support, orthogonal, translation, reflection and altered-date checks passed.

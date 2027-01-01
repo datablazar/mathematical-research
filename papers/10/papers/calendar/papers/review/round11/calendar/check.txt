@@ -1,0 +1,15 @@
+95% Hoeffding diameter less than pi/2, d=8, first N=48262279
+95% Hoeffding diameter less than pi/2, d=30, first N=32000906745
+95% dimension-free bounds first improve at N=2124 and N=646157
+At 0.42 relative drop vs A from printed bounds lies in (1.3%, 2.5%)
+Adaptive paired two-sided p from 28 and 23 discordances = 40521795435417/70368744177664 = 0.57584935
+Nine-visit principal cosines C [0.46140187 0.34704704] D [0.49174539 0.36406792]
+Nine-visit centred Hermitian squared-modulus difference D-C is 2*(2-sqrt(3))/243
+31-visit principal cosines A [0.62593925 0.00293762] B [0.82344871 0.0216777 ]
+t=0.08 n=96 A=0.505935931357 B=0.482524951719 gap=0.023410979638 reduction=4.627262%
+t=0.08 n=192 A=0.505935931359 B=0.482524951721 gap=0.023410979638 reduction=4.627262%
+t=0.08 n=384 A=0.505935931359 B=0.482524951721 gap=0.023410979638 reduction=4.627262%
+t=0.42 n=96 A=0.000971626923 B=0.000953465777 gap=0.000018161146 reduction=1.869148%
+t=0.42 n=192 A=0.000971626923 B=0.000953465777 gap=0.000018161146 reduction=1.869148%
+t=0.42 n=384 A=0.000971626923 B=0.000953465777 gap=0.000018161146 reduction=1.869148%
+Checks passed including coincident and perpendicular plane controls

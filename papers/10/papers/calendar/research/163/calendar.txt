@@ -1,0 +1,4 @@
+Squared sines (0,1), first N for a positive ideal lower limit: 265882
+Squared sines (0,1/2), first N for a positive ideal lower limit: 1873196
+Squared sines (1/4,3/4), first N for a positive ideal lower limit: 6572286
+Rejected three inconsistent boxes and retained both moment boundaries.

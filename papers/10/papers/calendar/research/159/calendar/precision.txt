@@ -1,0 +1,9 @@
+PASS means on the maximum
+PASS one margin
+PASS cubic square
+coefficients of the gap after clearing 3 times the denominator product: {8570880, 4604160, 953920, 95040, 4400}
+PASS bound for every d >= 4
+PASS quadratic envelope
+PASS tuning and both tails
+PASS cut where uniform diameter first improves the trivial bound
+PASS integer cutoffs at 95 percent

@@ -1,0 +1,3 @@
+153 rational geometries, 120 strict shifts, 306 interval checks
+Rejected a quadratic upper bound with the same coefficient.
+Six direct spherical quadratures in dimension four matched to 1e-9.

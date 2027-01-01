@@ -1,0 +1,20 @@
+Lean 4.37.1. Checking EqualLengths.lean with warnings as errors.
+'BlueSkies.CoverageScales.EqualLengths.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.example_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.sharp_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.sharp_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.point_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.point_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.point_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.short_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.short_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.endpoint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.short_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.one_full_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlueSkies.CoverageScales.EqualLengths.small_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 128 local declarations including 78 named theorems.
+All axiom dependencies are within the project's allowlist.
+replaying EqualLengths
+Kernel replay of EqualLengths passed.
+Rejected the included upper endpoint and the incorrect 5/6 triangle value.
+The axiom audit also rejected the incomplete proofs.

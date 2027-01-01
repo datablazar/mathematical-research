@@ -1,0 +1,179 @@
+Running -B papers/review/round10/coverage/equal.py
+d 3 w 2 H 1/3 common cells 12 frontier 24 Q 5/6 packing with first cell pinned 5
+d 3 w 2 H 1/2 common cells 12 frontier 24 Q 5/6 packing with first cell pinned 5
+d 3 w 2 H 1/2 rowwise cells 12 frontier 24 Q 5/6 packing with first cell pinned 5
+d 3 w 3 H 1/3 common cells 15 frontier 60 Q 7/9 packing with first cell pinned 4
+d 3 w 3 H 1/2 common cells 15 frontier 60 Q 7/9 packing with first cell pinned 4
+d 3 w 3 H 1/2 rowwise cells 15 frontier 60 Q 7/9 packing with first cell pinned 4
+control d 3 w 3 too narrow fails locality, upper endpoint Q 5/6
+d 4 w 2 H 1/2 common cells 16 frontier 40 Q 7/8 packing with first cell pinned 7
+d 4 w 2 H 5/8 common cells 16 frontier 40 Q 7/8 packing with first cell pinned 7
+d 4 w 2 H 5/8 rowwise cells 16 frontier 40 Q 7/8 packing with first cell pinned 7
+d 4 w 3 H 1/2 common cells 20 frontier 56 Q 6/7 packing with first cell pinned 19/3
+d 4 w 3 H 5/8 common cells 20 frontier 56 Q 6/7 packing with first cell pinned 19/3
+d 4 w 3 H 5/8 rowwise cells 20 frontier 56 Q 6/7 packing with first cell pinned 19/3
+control d 4 w 3 too narrow fails locality, upper endpoint Q 7/8
+d 4 w 4 H 1/2 common cells 24 frontier 152 Q 5/6 packing with first cell pinned 11/2
+d 4 w 4 H 5/8 common cells 24 frontier 152 Q 5/6 packing with first cell pinned 11/2
+d 4 w 4 H 5/8 rowwise cells 24 frontier 152 Q 5/6 packing with first cell pinned 11/2
+control d 4 w 4 too narrow fails locality, upper endpoint Q 7/8
+Running -B papers/review/round10/coverage/direct.py
+scales 3 2 0 cells 6 frontier 6 Q 5/6
+scales 3 3 1 cells 15 frontier 96 Q 16/21
+scales 3 3 2 cells 24 frontier 960 Q 38/51
+scales 4 3 1 cells 20 frontier 128 Q 17/20
+scales 4 4 1 cells 24 frontier 224 Q 33/40
+scales 5 3 1 cells 25 frontier 200 Q 22/25
+triples 4 1 cells 11 frontier 16 Q 13/15
+triples 4 2 cells 14 frontier 32 Q 6/7
+triples 4 3 cells 17 frontier 76 Q 35/41
+triples 5 2 cells 16 frontier 34 Q 8/9
+triples 5 3 cells 19 frontier 68 Q 31/35
+triples 5 4 cells 22 frontier 116 Q 121/137
+triples 5 5 cells 25 frontier 160 Q 22/25
+three - cells 6 frontier 6 Q 5/6
+three 1 cells 9 frontier 24 Q 7/9
+three 12 cells 12 frontier 60 Q 7/9
+three 121 cells 15 frontier 136 Q 16/21
+three 3211 cells 18 frontier 288 Q 3/4
+three 13211 cells 21 frontier 624 Q 3/4
+three 213211 cells 24 frontier 1312 Q 29/39
+control: swapped order at d=4 m=3 gives 6/7 > 35/41
+Running -B papers/review/round10/coverage/odd.py
+finite two-sided envelope tests 4995
+d 5 m 6 residue 1 cells 28 frontier 296 example Q 363/413 example denominator gain 1/100 price bound 1/100
+d 5 m 7 residue 2 cells 31 frontier 504 example Q 547/623 example denominator gain 7/228 price bound 7/228
+d 5 m 7 residue 2 cells 31 frontier 472 example Q 273/311 example denominator gain 1/57 price bound 1/57
+d 5 m 9 residue -1 cells 37 frontier 1136 example Q 1257/1435 example denominator gain 21/1780 price bound 21/1780
+d 5 m 8 residue -2 cells 34 frontier 768 example Q 827/943 example denominator gain 17/580 price bound 17/580
+d 5 m 8 residue -2 cells 34 frontier 736 example Q 413/471 example denominator gain 3/145 price bound 3/145
+Running -B papers/review/round10/coverage/patterns.py
+ordered tables 340 all omission sets 132608 forbidden only by second rule 297
+control: absent mark last vs first 7/8 1
+nonuniform total available with pinned cell 1 vs 55/56
+control: nonuniform packing with one cell pinned 4 without switches 11/3
+control: closed critical radius 5/6 5/6 1 1
+control: invalid deletion gives 3/4 < 7/9
+empty, disconnected, missing column, duplicate supports checked
+r=6 all eight complete-anchor subsets give 16/21
+Running -B research/159/coverage/derived.py
+Normalized tables {'local': 457, 'max r': 7, 'r>=3': 66, 'rows': 1214, 'tables': 466}
+Local but infeasible control detected. Uncompressed SHA-256 7b5e41e60dc81322c5758401d394e34f6c85782187385be6f7eb8da6874e0334
+Running -B research/159/coverage/independent.py
+Counter({'total': 466, 'local': 457, 'joint': 457, 'r>=3': 66})
+appendix 18 cells 28 conflicts 304 minimal transversals 3/4 steps 44
+('equal', 3, 2, 1) 12 cells 4 conflicts 24 minimal transversals 5/6 steps 12
+('equal', 3, 2, 2) 12 cells 1 conflicts 6 minimal transversals 5/6 steps 6
+('equal', 3, 3, 1) 9 cells 4 conflicts 24 minimal transversals 7/9 steps 13
+('equal', 3, 3, 2) 9 cells 1 conflicts 6 minimal transversals 5/6 steps 6
+('equal', 4, 2, 2) 16 cells 5 conflicts 40 minimal transversals 7/8 steps 16
+('equal', 4, 2, 3) 16 cells 1 conflicts 8 minimal transversals 7/8 steps 8
+('equal', 4, 3, 2) 20 cells 9 conflicts 56 minimal transversals 6/7 steps 37
+('equal', 4, 3, 3) 20 cells 1 conflicts 8 minimal transversals 7/8 steps 8
+('equal', 4, 4, 2) 12 cells 5 conflicts 40 minimal transversals 5/6 steps 15
+('equal', 4, 4, 3) 12 cells 1 conflicts 8 minimal transversals 7/8 steps 8
+('equal', 5, 2, 3) 20 cells 6 conflicts 60 minimal transversals 9/10 steps 20
+('equal', 5, 2, 4) 20 cells 1 conflicts 10 minimal transversals 9/10 steps 10
+('equal', 5, 3, 3) 25 cells 11 conflicts 80 minimal transversals 31/35 steps 47
+('equal', 5, 3, 4) 25 cells 1 conflicts 10 minimal transversals 9/10 steps 10
+('equal', 5, 4, 3) 30 cells 16 conflicts 120 minimal transversals 22/25 steps 66
+('equal', 5, 4, 4) 30 cells 1 conflicts 10 minimal transversals 9/10 steps 10
+('equal', 5, 5, 3) 15 cells 6 conflicts 60 minimal transversals 13/15 steps 18
+('equal', 5, 5, 4) 15 cells 1 conflicts 10 minimal transversals 9/10 steps 10
+('odd', 5, 1) 19 cells 14 conflicts 68 minimal transversals 31/35 steps 27
+('odd', 5, 3) 22 cells 25 conflicts 116 minimal transversals 121/137 steps 31
+('word', '121') 15 cells 17 conflicts 136 minimal transversals 16/21 steps 27
+('word', '3211') 18 cells 29 conflicts 288 minimal transversals 3/4 steps 40
+('word', '213211') 24 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('scales', 3, 3, 1) 15 cells 14 conflicts 96 minimal transversals 16/21 steps 22
+('scales', 4, 4, 1) 24 cells 28 conflicts 224 minimal transversals 33/40 steps 37
+('scales', 5, 5, 1) 35 cells 52 conflicts 480 minimal transversals 56/65 steps 59
+('scales', 3, 3, 2) 24 cells 57 conflicts 960 minimal transversals 38/51 steps 40
+('scales', 4, 3, 2) 32 cells 117 conflicts 896 minimal transversals 27/32 steps 58
+('complete anchors', 3) 27 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors', 2) 26 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors', 1) 25 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors mask', 1) 25 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors mask', 2) 25 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors mask', 3) 26 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+('complete anchors mask', 5) 26 cells 66 conflicts 1312 minimal transversals 29/39 steps 78
+Running -B papers/review/round6/coverage.py
+Three column deletions fit
+Four equal draws omit each cell once
+25 positive cycles certify missed weight >= 6 of 24, Q = 3/4
+Moving one offset violates a retained pair. Expanding by 1/6 exhausts the smallest strict margin.
+Running -B papers/review/round7/coverage.py
+d 5 p 11 row budget 59 ratio -88/45
+d 5 p 11 row budget 61 ratio -96/49
+d 5 p 11 row budget 58 ratio -176/45
+d 5 p 11 row budget 62 ratio -192/49
+d 5 p 12 row budget 64 ratio 96/47
+d 5 p 12 row budget 66 ratio 104/51
+d 5 p 12 row budget 63 ratio 192/47
+d 5 p 12 row budget 67 ratio 208/51
+952 exact comparisons
+Running -B research/159/coverage/sparse.py
+r 3 sparse enlarged witness 5/6 1 6
+r 4 sparse enlarged witness 7/9 4 24
+r 5 sparse enlarged witness 7/9 9 60
+r 6 sparse enlarged witness 16/21 17 136
+r 7 sparse enlarged witness 3/4 29 288
+r 8 sparse enlarged witness 3/4 45 624
+r 9 sparse enlarged witness 29/39 66 1312
+56 finite LPs checked by exact primal and dual inequalities.
+Running -B papers/review/round3/coverage_scales.py
+d=3, width=2, scales=0: 5/6
+d=3, width=3, scales=1: 16/21
+d=3, width=3, scales=2: 38/51
+d=3, width=3, scales=3: 82/111
+d=3, width=3, scales=5: 346/471
+d=4, width=2, scales=0: 7/8
+d=4, width=3, scales=1: 17/20
+d=4, width=3, scales=2: 27/32
+d=4, width=3, scales=3: 37/44
+d=4, width=4, scales=1: 33/40
+d=4, width=4, scales=2: 111/136
+d=4, width=4, scales=3: 345/424
+d=5, width=2, scales=0: 9/10
+d=5, width=3, scales=1: 22/25
+65 tables with two primal laws, 451226 adjacent-bound branches.
+14 full column-arrangement checks over 44141 distinct vertices.
+Running -B papers/review/round4/coverage_patterns.py
+masks 40 retained subsets 7550624 negative-cycle sets 68
+ordered edge lists 11696 complementary mass equal to row bound 172
+sharp schedules 118 priced moves 19066 direct cell minima 20
+Running -B papers/review/round10/coverage/growth.py
+control: m=3, equal starts attain 4/3 > 1
+m 4 labelled 81 envelopes 8 using pairs 0 sharp minimum 2
+m 5 labelled 243 envelopes 19 using pairs 0 sharp minimum 2
+m 6 labelled 729 envelopes 51 using pairs 6 sharp minimum 3
+m 7 labelled 2187 envelopes 146 using pairs 0 sharp minimum 4
+m 8 labelled 6561 envelopes 430 using pairs 29 sharp minimum 5
+m 9 labelled 19683 envelopes 1281 using pairs 10 sharp minimum 7
+m 10 labelled 59049 envelopes 3833 using pairs 66 sharp minimum 9
+m 11 labelled 177147 envelopes 11488 using pairs 16 sharp minimum 12
+m 12 labelled 531441 envelopes 34452 using pairs 44 sharp minimum 16
+m 13 labelled 1594323 envelopes 103343 using pairs 270 sharp minimum 21
+Running -B papers/review/round11/coverage/five.py
+attaining triples [(0, 1), (1, 2), (3, 4), (4, 0), (2, 3), (0, 1)]
+prices per cell in each row, units of 1/50 [11, 14, 18, 16, 17, 11, 14, 16, 17, 18, 11]
+moves priced 59 minimum price 1 total 413/50
+law numerators (vertices then switches) [64, 61, 67, 66, 68, 11, 17, 18, 14, 16, 11] sum 413
+increasing the target would violate the price bound
+using vertices alone caps mass at 15/2 in this example
+s 0 checked 1 represented 1
+s 1 checked 1 represented 10
+s 2 checked 10 represented 100
+s 3 checked 100 represented 1000
+s 4 checked 1000 represented 10000
+s 5 checked 10000 represented 100000
+s 6 checked 100000 represented 1000000
+total 111112 representatives for 1111111 lists
+coverage 363/413 denominator gain 1/100
+Running -B papers/review/round11/coverage/orders.py
+d 5 orders 90 all positive 66 minimum deficit 1/100 ties 2
+d 7 orders 378 all positive 248 minimum deficit 11/1164 ties 2
+d 9 orders 1530 all positive 892 minimum deficit 43/4620 ties 2
+d 11 orders 6138 all positive 3164 minimum deficit 57/6148 ties 2
+d 13 orders 24570 all positive 11240 minimum deficit 683/73740 ties 2
+PASS coverage (14 processes). These checks do not certify an entire article.

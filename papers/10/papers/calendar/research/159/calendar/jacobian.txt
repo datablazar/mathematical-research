@@ -1,0 +1,3 @@
+Trace and determinant Jacobian divided by pi: Matrix([[11/234 + 31*sqrt(3)/351, 1/13 + 11*sqrt(3)/117], [35/3042 + 4*sqrt(3)/351, 5/338 + 2*sqrt(3)/117]])
+determinant divided by pi^2: sqrt(3)/6591 + 89/79092
+Verified the local rank and the all-date translation control.

@@ -1,0 +1,4 @@
+Noise draws 262144 A only 28 B only 23 both 2
+Adaptive decision SHA-256 88070315d16e189b83da8a7c7d0da1a9b89a6e51423b6b8e7daa7557df0c5ca4
+Exact two-sided paired probability 40521795435417/70368744177664 rounded to three places 0.576
+No difference resolved by this adaptive comparison.

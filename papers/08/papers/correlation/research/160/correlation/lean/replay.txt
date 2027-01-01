@@ -1,0 +1,34 @@
+Lean 4.37.1. Compiling the support lemma, observed means and five records.
+All ten compiled modules replayed.
+audited SupportBase
+audited SupportCorners
+audited SupportMean
+audited SupportPositive
+audited SupportUnit
+audited ThreeCorners
+audited Locations
+audited SupportTests
+Checked 112 declarations in 8 supplemental modules.
+'PearsonCorners.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonCorners.maximizing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSupport.negative_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSupport.nonpositive_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSupport.positive_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSupport.unit_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSupport.recorded_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSupport.mean_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSupport.minimum_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonCorners.three_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonCorners.mean_essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PearsonSupport.Tests.no_single_corner_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PearsonSupport.mean_endpoint {T : Type} [Fintype T] [DecidableEq T] {D E : PearsonFace.Intervals T} {A : Finset T}
+  {r : ℝ} (hd : PearsonSupport.Shared D A) (he : PearsonSupport.Shared E A) (mx : PearsonSupport.MeanInside D A)
+  (my : PearsonSupport.MeanInside E A)
+  (hm : IsGreatest (PearsonFace.values D E) r ∨ IsLeast (PearsonFace.values D E) r) :
+  ∃ u v, D.Allows u ∧ E.Allows v ∧ PearsonFace.pearson u v = r ∧ (Finset.image (fun i => (u i, v i)) A).card ≤ 2
+PearsonCorners.maximum : IsGreatest (PearsonFace.values PearsonCorners.D PearsonCorners.E) (-101 / 126)
+PearsonCorners.maximizing_iff {x y : PearsonCorners.Column} (hx : PearsonCorners.D.Allows x)
+  (hy : PearsonCorners.E.Allows y) :
+  PearsonFace.pearson x y = -101 / 126 ↔ (PearsonCorners.additions x y).Perm PearsonCorners.corners
+Passed the support lemma, the mean corollary and the sharp example.
+Rejected the non-strict comparison at six repeated-corner ties.

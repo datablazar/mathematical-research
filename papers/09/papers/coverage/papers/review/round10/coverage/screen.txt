@@ -1,0 +1,3 @@
+snapshot 2026-12-28T06:45:05.730063+00:00 rows 20802 uncompressed SHA-256 3c92f92d4d43192b2e54494167e2a5e14720b9f87f81c1f1556b4825b0d09dc4
+counts {'all pairs': 457, 'failed pair': 9, 'max compatible r': 7, 'r>=3': 66, 'records': 1214, 'tables': 466}
+control: product discrepancy passes every deletion and fails jointly

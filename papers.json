@@ -82,5 +82,38 @@
     "software_doi": "10.5281/zenodo.25860190",
     "software_file": "Ahmed-Forests-supplement-1.0.zip",
     "software_sha256": "1870e6f7bac6708eb86360e28c6621509c16ee16e094eb39069b303ce3036776"
+  },
+  {
+    "number": "08",
+    "title": "Sharp algebraic degrees for Pearson correlation with interval data",
+    "doi": "10.5281/zenodo.25860286",
+    "pdf_sha256": "659c11cac7249b38a4c5746ceb742faef18764a2c4c90c54031d7e3cc518a879",
+    "guide": "papers/08/EVIDENCE.md",
+    "scope": "Exact endpoint examples, common-rectangle solver and selected Lean proofs",
+    "software_doi": "10.5281/zenodo.25860290",
+    "software_file": "Ahmed-Correlation-supplement-1.0.zip",
+    "software_sha256": "d5a260f6d6b279bd137bd9a9d6a0c7cdbe9edb606c8aea96226b14814d6a1f33"
+  },
+  {
+    "number": "09",
+    "title": "Sharp marginal coverage of interval tables under column deletion",
+    "doi": "10.5281/zenodo.25860292",
+    "pdf_sha256": "acae878ea9bf54253ba0004c3e835b376d45e49d7fa490363cbaf36a2269ea0e",
+    "guide": "papers/09/EVIDENCE.md",
+    "scope": "Interval feasibility, sharp coverage bounds and selected Lean proofs",
+    "software_doi": "10.5281/zenodo.25860294",
+    "software_file": "Ahmed-Intervals-supplement-1.0.zip",
+    "software_sha256": "6de37c96cc0a969635c70af809ec31b981117933c83c790c94e99d01dfeb131b"
+  },
+  {
+    "number": "10",
+    "title": "Recovering principal angles from the larger of two squared projections",
+    "doi": "10.5281/zenodo.25860296",
+    "pdf_sha256": "3ad33fd7b2203011de4f60c79d27b10c584f9c72eac12102f05e8dab00636da4",
+    "guide": "papers/10/EVIDENCE.md",
+    "scope": "Synthetic calendars, projection laws and selected Lean proofs",
+    "software_doi": "10.5281/zenodo.25860298",
+    "software_file": "Ahmed-Angles-supplement-1.0.zip",
+    "software_sha256": "8f2c97dd8b0f395a89d47e2d899a7f90e570c83a40a1d69bebec84b1d1f5deb8"
   }
 ]

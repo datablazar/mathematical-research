@@ -1,0 +1,15 @@
+attaining triples [(0, 1), (1, 2), (3, 4), (4, 0), (2, 3), (0, 1)]
+prices per cell in each row, units of 1/50 [11, 14, 18, 16, 17, 11, 14, 16, 17, 18, 11]
+moves priced 59 minimum price 1 total 413/50
+law numerators (vertices then switches) [64, 61, 67, 66, 68, 11, 17, 18, 14, 16, 11] sum 413
+increasing the target would violate the price bound
+using vertices alone caps mass at 15/2 in this example
+s 0 checked 1 represented 1
+s 1 checked 1 represented 10
+s 2 checked 10 represented 100
+s 3 checked 100 represented 1000
+s 4 checked 1000 represented 10000
+s 5 checked 10000 represented 100000
+s 6 checked 100000 represented 1000000
+total 111112 representatives for 1111111 lists
+coverage 363/413 denominator gain 1/100

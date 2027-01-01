@@ -1,0 +1,66 @@
+Running -local -file papers/review/round6/calendar.wls
+15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)
+InputForm[{{0.50593585826895015201845540349891687186`15., 0.50593595641729513699392280269113454115`15.}, {0.48252490898006836446935648851773049462`15., 0.48252505542410543034268534816819077783`15.}, {0.02341080284484472167577005533072609403`15., 0.02341104743722677252456631397809752945`15.}}]
+PASS disk integral
+PASS tail primitive and monotonicity
+Running -local -file research/159/calendar/nine.wls
+dates {0, 1, 3, 4, 5, 7, 9, 10, 12}; monic polynomial 1/39 - z/3 + z^2
+joint ceiling 0.7307009335800188593926497952131610295`13.
+signs {1, -1, 1, 1, 1}
+dates {0, 1, 3, 5, 6, 8, 9, 10, 12}; monic polynomial 5/156 - (73*z)/195 + z^2
+joint ceiling 0.74587269448381693414498191664837846268`13.
+signs {1, 1, -1, -1, 1}
+dates {0, 2, 3, 4, 6, 7, 9, 11, 12}; monic polynomial 5/156 - (73*z)/195 + z^2
+joint ceiling 0.74587269448381693414498191664837846268`13.
+signs {1, 1, -1, -1, 1}
+dates {0, 1, 3, 5, 6, 8, 9, 10, 12}; monic polynomial 5/156 - (73*z)/195 + z^2
+joint ceiling 0.74587269448381693414498191664837846268`13.
+signs {1, 1, -1, -1, 1}
+OK. Exact Gram matrices, sign brackets, reflection and a corrupted-date control.
+Running -local -file research/159/calendar/transform.wls
+PASS quadratic completion
+PASS determinant
+PASS positive factors including shared axis
+PASS roots {0}
+PASS roots {1}
+PASS roots {1, 1}
+PASS roots {0, 1, 1}
+PASS roots {1/2, 1/2, 1}
+PASS roots {0, 1/4, 2/3, 1}
+PASS roots {0, 1/7, 1/7, 1, 1}
+PASS same first sum
+PASS different laws
+PASS two axes fill the space
+Running -local -file research/159/calendar/moments.wls
+PASS triangular moment inversion
+PASS nonsingular coefficient map
+PASS two matched and one distinct
+PASS arcsine and Abel normalization
+Jacobian of trace and determinant divided by pi InputForm[{{(33 + 62*Sqrt[3])/702, (9 + 11*Sqrt[3])/117}, {(105 + 104*Sqrt[3])/9126, 5/338 + 2/(39*Sqrt[3])}}]
+determinant divided by pi^2 InputForm[(89 + 12*Sqrt[3])/79092]
+PASS local invertibility
+PASS Jacobian determinant
+PASS translation control
+PASS eight visits, common axis and perpendicular axes
+PASS eight visits, equal angles
+PASS phase substitution
+Running -local -file research/159/calendar/precision.wls
+PASS means on the maximum
+PASS one margin
+PASS cubic square
+coefficients of the gap after clearing 3 times the denominator product: {8570880, 4604160, 953920, 95040, 4400}
+PASS bound for every d >= 4
+PASS quadratic envelope
+PASS tuning and both tails
+PASS cut where uniform diameter first improves the trivial bound
+PASS integer cutoffs at 95 percent
+Running -local -file research/160/calendar/phase.wls
+PASS gap and signed difference multisets
+PASS both centred identities including self blocks
+PASS translation and reflection controls
+PASS strict centred modulus difference
+PASS strict diameter threshold
+PASS first positive counts at 95 percent
+PASS relative reduction at t=0.42 based on A
+PASS equal-cosine Gaussian special case
+PASS calendar (6 processes). These checks do not certify an entire article.

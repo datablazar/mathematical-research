@@ -1,0 +1,4 @@
+Nine visits, determinant divided by pi^2 = sqrt(3)/6591 + 89/79092
+Eight visits, squared-cosine polynomial = z*(z - 1)
+Eight visits, squared-cosine polynomial = (z - 1 + 4/pi**2)**2
+Eight visits, moment gaps F minus E = [0, 0, 4*(-6 + pi**2)/(693*pi**3)]
