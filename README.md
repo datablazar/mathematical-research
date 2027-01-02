@@ -6,7 +6,7 @@
 
 Highlights include an answer to a [probability question recorded in 1989](#nm-004-results), a proof of a [2017 conjecture on differential inequalities](#nm-009-results) and an example showing how [rearranging telescope visits can change the risk of a false alarm](#bs-003-results).
 
-GPT-6.3 Astra was used for development, computation, proof-writing and drafting. Claude Opus 5.6 provided successive reviews.
+*GPT-6.3 Astra was used for mathematical development, computation, proof-writing and drafting. Claude Opus 5.6 provided successive reviews.*
 
 Select a title to open the PDF. Cite the paper via *Paper DOI* and the accompanying code and checks via *Software DOI*.
 
