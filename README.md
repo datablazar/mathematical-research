@@ -2,7 +2,7 @@
 
 **Sohail Ahmed** · The Open University, United Kingdom · [ORCID](https://orcid.org/0009-0001-1404-9484)
 
-Thirteen preprints in two research programmes. GPT-6.3 Astra was used for development, computation, proof-writing and drafting. Claude Opus 5.6 provided successive reviews. OpenAI Codex helped develop arguments and prepare checks for NM-013. The verification guides describe which results were checked with Lean, Mathematica and Python.
+GPT-6.3 Astra was used for development, computation, proof-writing and drafting. Claude Opus 5.6 provided successive reviews.
 
 **Select a title to open the PDF.** Use *Paper DOI* to cite the mathematics and *Software DOI* for the corresponding code and verification files.
 
