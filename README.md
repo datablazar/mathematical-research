@@ -4,16 +4,7 @@
 
 GPT-6.3 Astra was used for development, computation, proof-writing and drafting. Claude Opus 5.6 provided successive reviews.
 
-## Why these papers matter
-
-| Explore | The question behind the results |
-| --- | --- |
-| [Analysis and probability](#new-mathematics--analysis-and-probability) | **Which estimates survive a change of scale?** A bound for random fluctuations survives arbitrarily fine grids. A classical estimate for derivatives deteriorates at a precisely determined rate. |
-| [Computability](#new-mathematics--computability) | **Can an algorithm reach a theoretical limit?** A unique rate of approximation can exist even when every computable attempt to realise it fails. Requiring a smooth conversion between approximations imposes another limit. |
-| [Polynomials and optimisation](#new-mathematics--polynomials-and-optimisation) | **How much can we infer from a short list of numbers?** One result limits how accurately we can estimate a polynomial’s largest root. Another shows how many experiments are needed to infer relative costs from exact success probabilities. |
-| [Inference from incomplete data](#blue-skies--inference-from-incomplete-data) | **Which conclusions survive incomplete observations?** The papers put limits on how much a correlation can change and show why even detailed summaries of observing times can miss a difference in false-alarm risk. |
-
-Select a title to read the PDF. Use *Paper DOI* to cite the mathematics and *Software DOI* for the accompanying code and verification files.
+**Select a title to open the PDF.** Use *Paper DOI* to cite the mathematics and *Software DOI* for the corresponding code and verification files.
 
 [Theorem guide](#theorem-guide) · [Reproduce the results](#reproduce-the-results) · [Identifiers and checksums](papers.json)
 
@@ -23,31 +14,31 @@ Select a title to read the PDF. Use *Paper DOI* to cite the mathematics and *Sof
 
 ### NM-013 · [Directional maximal inequalities away from the wave cone](papers/NM-013/13-Ahmed-Wave-v1.pdf)
 
-**Filtering averages by sign can slow the growth of a bound without stopping it.** For the constraint $(X^4,Y^2)$, the weight depends on the product of two direction components. Using the positive part of this product instead of its absolute value reduces growth from log *N* / log log *N* to log log *N*. The paper identifies when further weighting gives a uniform bound.
+**Pinpoints when weighting by direction can keep a maximum under control.** For the constraint $(X^4,Y^2)$, counting only same-sign contributions cuts growth from log *N* / log log *N* to log log *N*. The paper gives an exact test for which further weights in this family stop the growth altogether.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25895346) · [Software DOI](https://doi.org/10.5281/zenodo.25895348) · [Theorems](#nm-013-results)
 
 ### NM-009 · [Anisotropic Ornstein inequalities without a parity assumption](papers/NM-009/09-Ahmed-Qualitative-v1.pdf)
 
-**A finite calculation decides whether an inequality holds for every test function.** For scalar constant-coefficient differential operators of the same weighted order, the L¹ estimate holds exactly when the target is a linear combination of the others. This proves Conjecture 1 of Kazaniecki, Stolyarov and Wojciechowski while disproving their proposed route through Conjecture 15.
+**Resolves an Ornstein conjecture by reducing an inequality over infinitely many functions to finite linear algebra.** For scalar constant-coefficient operators of the same weighted order, the L¹ estimate holds exactly when the target is a linear combination of the others. This proves Conjecture 1 of Kazaniecki, Stolyarov and Wojciechowski and disproves their Conjecture 15.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25866252) · [Software DOI](https://doi.org/10.5281/zenodo.25866254) · [Theorems](#nm-009-results)
 
 ### NM-005 · [The sharp degree bound for the mixed second derivative](papers/05/05-Ahmed-Derivatives-v2.pdf)
 
-**When a uniform bound fails, how much is lost at a given resolution?** In a classical case of the problem in NM-009, the pure horizontal and vertical second derivatives cannot uniformly control the mixed derivative in L¹. At degree *N*, the best constant grows like log *N* / log log *N*, closing the gap between the previous bounds.
+**Closes the gap between the known bounds in a classical problem about derivatives.** Ornstein showed that the pure second derivatives cannot uniformly control the mixed derivative in L¹. This paper measures exactly how fast that control deteriorates, with the best constant growing like log *N* / log log *N* at degree *N*.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860178) · [Software DOI](https://doi.org/10.5281/zenodo.25860180) · [Theorems](#nm-005-results)
 
 ### NM-011 · [Sharp regularity in monomial division](papers/NM-011/11-Ahmed-Division-v1.pdf)
 
-**Can the smoothest solution of a polynomial equation always be described by polynomial equalities and inequalities?** In a three-variable example, the best possible Hölder exponent is 2 − √3. General solutions attain it. Solutions with such a description, called semialgebraic solutions, attain every smaller positive exponent but miss the optimum.
+**Finds an exact limit to what semialgebraic solutions can achieve.** Even for a polynomial equation in three variables, restricting solutions to those described by polynomial equalities and inequalities rules out the optimal smoothness. General solutions attain the Hölder exponent 2 − √3, while semialgebraic ones attain every smaller positive exponent.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25866248) · [Software DOI](https://doi.org/10.5281/zenodo.25866250) · [Theorems](#nm-011-results)
 
 ### NM-004 · [Davis inequalities and sharp moment growth on commuting grids](papers/04/04-Ahmed-Davis-v2.pdf)
 
-**How much do accumulated fluctuations tell us about the largest excursion of a random process?** For martingales on commuting grids, the expected maximum and the expected square root of the sum of squared changes bound each other. The constants depend only on dimension, answering a question Imkeller recorded in 1989.
+**Answers a question Imkeller recorded in 1989, in every finite dimension.** For martingales on commuting grids, the square root of the sum of squared changes and the largest excursion give comparable measures of size in expectation. The comparison stays valid however fine the grid becomes.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860175) · [Software DOI](https://doi.org/10.5281/zenodo.25860177) · [Theorems](#nm-004-results)
 
@@ -55,19 +46,19 @@ Select a title to read the PDF. Use *Paper DOI* to cite the mathematics and *Sof
 
 ### NM-001 · [The range of Solovay derivatives at random reals](papers/01/01-Ahmed-Solovay-v2.pdf)
 
-**The choice of random benchmark makes no difference to the set of possible rates.** A Solovay derivative compares how fast two approximations converge. The paper finds a single Δ⁰₃ real that cannot occur as a derivative for any eligible benchmark, answering a question of Hoyrup, Nava Saucedo and Stull.
+**Finds a rate of approximation that no eligible random benchmark can realise.** A Solovay derivative compares how fast two approximations converge. Every eligible random benchmark gives the same set of rates, and a single Δ⁰₃ real lies outside them all. This answers a question of Hoyrup, Nava Saucedo and Stull.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860166) · [Software DOI](https://doi.org/10.5281/zenodo.25860168) · [Theorems](#nm-001-results)
 
 ### NM-002 · [Semicomputable directions and unattained Solovay derivatives](papers/02/02-Ahmed-Directions-v2.pdf)
 
-**A uniquely determined rate can elude every algorithm.** The upper and lower Solovay derivatives can agree even though no computable pair of approximations achieves their common value. The paper also classifies the sets of computable directions in which a point’s projection can be approximated from below by an algorithm.
+**Shows that a uniquely determined rate can elude every algorithm.** The upper and lower Solovay derivatives can agree even though no computable pair of approximations attains their common value. A second result classifies exactly which sets of computable directions allow a point’s projection to be approximated from below.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860169) · [Software DOI](https://doi.org/10.5281/zenodo.25860171) · [Theorems](#nm-002-results)
 
 ### NM-003 · [Strong Solovay reducibility and continuity of the derivative](papers/03/03-Ahmed-Continuity-v2.pdf)
 
-**Even a very small slope does not guarantee a smooth conversion between approximations.** The paper constructs two numbers for which a differentiable conversion exists with slope as small as desired, yet no conversion has a continuous derivative. This obstruction persists even without a computability requirement, answering a question of Kumabe, Miyabe and Suzuki.
+**Identifies a limit on smoothness that persists even when the conversion need not be computable.** In the example, a differentiable function can convert one approximation into another with arbitrarily small slope, yet no continuously differentiable function can do so. This answers a question of Kumabe, Miyabe and Suzuki.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860172) · [Software DOI](https://doi.org/10.5281/zenodo.25860174) · [Theorems](#nm-003-results)
 
@@ -75,13 +66,13 @@ Select a title to read the PDF. Use *Paper DOI* to cite the mathematics and *Sof
 
 ### NM-006 · [Largest roots of polynomials with matching moments](papers/06/06-Ahmed-Largest-roots-v2.pdf)
 
-**Two polynomials can agree on their first few coefficients and have very different largest roots.** For monic polynomials of degree *n* with nonnegative real roots, matching the first two coefficients after the leading term allows a worst-case ratio of roughly √*n* / 2. The paper gives sharp asymptotics for any fixed number of matches from two upwards, without assuming Erdős’s girth conjecture.
+**Determines how accurately the leading coefficients can pin down a polynomial’s largest root.** For monic degree-*n* polynomials with nonnegative real roots, matching the first two coefficients after the leading term allows a worst-case ratio of roughly √*n* / 2. The paper gives sharp asymptotics for any fixed number of matches from two upwards, removing the dependence on Erdős’s girth conjecture.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860181) · [Software DOI](https://doi.org/10.5281/zenodo.25860185) · [Theorems](#nm-006-results)
 
 ### NM-007 · [Random spanning forests and skipped totals in integer optimisation](papers/07/07-Ahmed-Forests-v2.pdf)
 
-**Some targets are impossible to reach by adjusting a price.** In a network with integer decisions, the optimum can jump over whole runs of totals. For a quadratic cost model, a random spanning forest gives the probability law of the entire pattern of gaps, including which totals get skipped together.
+**Explains why some targets remain out of reach at every price.** In a quadratic network model with integer decisions, the optimum can jump over whole runs of totals. A random spanning forest gives the full probability law of the gaps, revealing which totals tend to be skipped together.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860186) · [Software DOI](https://doi.org/10.5281/zenodo.25860190) · [Theorems](#nm-007-results)
 
@@ -89,19 +80,19 @@ Select a title to read the PDF. Use *Paper DOI* to cite the mathematics and *Sof
 
 ### BS-001 · [Sharp algebraic degrees for Pearson correlation with interval data](papers/08/08-Ahmed-Correlation-v1.pdf)
 
-**How hard is it to find the extremes of a correlation when some observations are known only within ranges?** For rational inputs, both extremes satisfy polynomial equations over the rationals of degree at most six, regardless of the number of uncertain pairs. With shared bounds, the sharp degree drops to four and the arithmetic cost grows only linearly.
+**Puts a fixed ceiling on the algebraic complexity of extreme correlations, however many uncertain observations are added.** For rational inputs the sharp degree is six. When all added pairs share the same bounds, it falls to four and both extremes can be found with a linear number of arithmetic operations.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860286) · [Software DOI](https://doi.org/10.5281/zenodo.25860290) · [Theorems](#bs-001-results)
 
 ### BS-002 · [Sharp marginal coverage of interval tables under column deletion](papers/09/09-Ahmed-Intervals-v1.pdf)
 
-**A table can pass every test that leaves out one column and still have no perfect fit.** The paper finds the best coverage probability one randomised fit can guarantee for each cell. In one example, arbitrarily small changes to initially equal interval widths within rows cut that probability from 5/6 to 16/21.
+**Quantifies what a successful consistency check really guarantees.** If deleting any one column makes an interval table fit perfectly, the paper finds the sharp probability a single randomised fit can guarantee for each cell. In one example, tiny changes to interval widths cut coverage from 5/6 to 16/21.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860292) · [Software DOI](https://doi.org/10.5281/zenodo.25860294) · [Theorems](#bs-002-results)
 
 ### BS-003 · [Recovering principal angles from the larger of two squared projections](papers/10/10-Ahmed-Angles-v1.pdf)
 
-**Two observing schedules can look identical by standard tests yet differ in how often noise looks like a signal.** With the dimension and common rank fixed, the distribution of the larger of two squared projections reveals all the angles between the subspaces. This explains how two nine-date schedules with the same gaps in a different order and identical squared spectral windows can give different false-alarm probabilities for two fixed frequencies.
+**Reveals a blind spot in assessing whether noise could mimic a signal.** Two nine-date observing schedules can share the same gaps in different orders and identical squared spectral windows, yet give different false-alarm probabilities for two fixed frequencies. The key is recovering the angles between two subspaces from the distribution of a single maximum.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860296) · [Software DOI](https://doi.org/10.5281/zenodo.25860298) · [Theorems](#bs-003-results)
 
