@@ -14,31 +14,51 @@ GPT-6.3 Astra was used for development, computation, proof-writing and drafting.
 
 ### NM-013 · [Directional maximal inequalities away from the wave cone](papers/NM-013/13-Ahmed-Wave-v1.pdf)
 
-**Pinpoints when weighting by direction can keep a maximum under control.** For the constraint $(X^4,Y^2)$, counting only same-sign contributions cuts growth from log *N* / log log *N* to log log *N*. The paper gives an exact test for which further weights in this family stop the growth altogether.
+**Pinpoints when weighting averages by direction can keep extreme values under control.**
+
+In [2016](https://doi.org/10.4007/annals.2016.184.3.10), De Philippis and Rindler showed that differential constraints restrict the directions in which mass can concentrate. This paper asks how strongly to discount averages near those directions. For a family of two-component systems, it gives an exact test for when one bound works at every scale.
+
+**In plain English** — When you zoom in and out, counting only readings with matching signs can greatly reduce the peaks you see.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25895346) · [Software DOI](https://doi.org/10.5281/zenodo.25895348) · [Theorems](#nm-013-results)
 
 ### NM-009 · [Anisotropic Ornstein inequalities without a parity assumption](papers/NM-009/09-Ahmed-Qualitative-v1.pdf)
 
-**Resolves an Ornstein conjecture by reducing an inequality over infinitely many functions to finite linear algebra.** For scalar constant-coefficient operators of the same weighted order, the L¹ estimate holds exactly when the target is a linear combination of the others. This proves Conjecture 1 of Kazaniecki, Stolyarov and Wojciechowski and disproves their Conjecture 15.
+**Settles a 2017 conjecture about derivatives and rules out the authors’ proposed proof strategy.**
+
+Ornstein’s [1962 theorem](https://doi.org/10.1007/BF00253928) treated derivatives of the same order. [Kazaniecki, Stolyarov and Wojciechowski](https://doi.org/10.2140/apde.2017.10.351) allowed different weights for different directions, subject to a parity restriction. This paper removes that restriction, proving their Conjecture 1 and refuting Conjecture 15.
+
+**In plain English** — A single algebra check tells you whether one measurement can be bounded by the others for every possible input.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25866252) · [Software DOI](https://doi.org/10.5281/zenodo.25866254) · [Theorems](#nm-009-results)
 
 ### NM-005 · [The sharp degree bound for the mixed second derivative](papers/05/05-Ahmed-Derivatives-v2.pdf)
 
-**Closes the gap between the known bounds in a classical problem about derivatives.** Ornstein showed that the pure second derivatives cannot uniformly control the mixed derivative in L¹. This paper measures exactly how fast that control deteriorates, with the best constant growing like log *N* / log log *N* at degree *N*.
+**Closes the gap between upper and lower bounds in a problem rooted in Ornstein’s 1962 theorem.**
+
+[Donald Ornstein](https://doi.org/10.1007/BF00253928) showed that the pure second derivatives cannot uniformly control the mixed derivative in L¹. In [work published online in 2023](https://doi.org/10.4171/RMI/1441), Kazaniecki and Wojciechowski proved a lower bound of order √(log *N*) and noted an upper bound of order log *N*. This paper gives matching bounds of order log *N* / log log *N* at degree *N*.
+
+**In plain English** — This measures how much twist you can miss by checking a surface’s curvature only left to right and front to back.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860178) · [Software DOI](https://doi.org/10.5281/zenodo.25860180) · [Theorems](#nm-005-results)
 
 ### NM-011 · [Sharp regularity in monomial division](papers/NM-011/11-Ahmed-Division-v1.pdf)
 
-**Finds an exact limit to what semialgebraic solutions can achieve.** Even for a polynomial equation in three variables, restricting solutions to those described by polynomial equalities and inequalities rules out the optimal smoothness. General solutions attain the Hölder exponent 2 − √3, while semialgebraic ones attain every smaller positive exponent.
+**Finds the best possible smoothness and shows why algebraic descriptions can fall just short.**
+
+In [2006](https://arxiv.org/abs/math/0608611), Brenner studied when polynomials can be combined using continuous coefficients. [Fefferman and Kollár](https://arxiv.org/abs/1103.0964) gave general criteria in 2011. This paper determines the optimal regularity for monomial division. In one example, general solutions reach the Hölder exponent 2 − √3, while semialgebraic solutions attain every smaller positive exponent.
+
+**In plain English** — With polynomial rules alone, you can get as close as you like to the best smoothness and still never reach it.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25866248) · [Software DOI](https://doi.org/10.5281/zenodo.25866250) · [Theorems](#nm-011-results)
 
 ### NM-004 · [Davis inequalities and sharp moment growth on commuting grids](papers/04/04-Ahmed-Davis-v2.pdf)
 
-**Answers a question Imkeller recorded in 1989, in every finite dimension.** For martingales on commuting grids, the square root of the sum of squared changes and the largest excursion give comparable measures of size in expectation. The comparison stays valid however fine the grid becomes.
+**Answers a question recorded more than 35 years ago and extends the result to every finite dimension.**
+
+In [1989](https://doi.org/10.1007/BF01442879), Imkeller recorded an open question about extending the Davis inequality to two-dimensional grids. In [2025](https://arxiv.org/abs/2511.08712), Rzeszut proved one direction of the comparison. This paper establishes both directions on commuting grids, with constants depending only on dimension.
+
+**In plain English** — For these random processes, combining the individual fluctuations tells us how large the biggest swing is on average.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860175) · [Software DOI](https://doi.org/10.5281/zenodo.25860177) · [Theorems](#nm-004-results)
 
@@ -46,19 +66,31 @@ GPT-6.3 Astra was used for development, computation, proof-writing and drafting.
 
 ### NM-001 · [The range of Solovay derivatives at random reals](papers/01/01-Ahmed-Solovay-v2.pdf)
 
-**Finds a rate of approximation that no eligible random benchmark can realise.** A Solovay derivative compares how fast two approximations converge. Every eligible random benchmark gives the same set of rates, and a single Δ⁰₃ real lies outside them all. This answers a question of Hoyrup, Nava Saucedo and Stull.
+**Answers a 2018 question with a single counterexample that works for every eligible random benchmark.**
+
+[Hoyrup, Nava Saucedo and Stull](https://doi.org/10.4230/LIPIcs.ICALP.2018.129) asked whether every number in the complexity class Δ⁰₃ could occur as a Solovay derivative. This paper shows that all eligible random benchmarks give the same set of rates and constructs a Δ⁰₃ number outside that set.
+
+**In plain English** — Changing the random number you measure progress against still leaves some speeds out of reach.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860166) · [Software DOI](https://doi.org/10.5281/zenodo.25860168) · [Theorems](#nm-001-results)
 
 ### NM-002 · [Semicomputable directions and unattained Solovay derivatives](papers/02/02-Ahmed-Directions-v2.pdf)
 
-**Shows that a uniquely determined rate can elude every algorithm.** The upper and lower Solovay derivatives can agree even though no computable pair of approximations attains their common value. A second result classifies exactly which sets of computable directions allow a point’s projection to be approximated from below.
+**Resolves two questions from 2018 and 2019 about the limits of computer approximation.**
+
+[Hoyrup, Nava Saucedo and Stull](https://doi.org/10.4230/LIPIcs.ICALP.2018.129) asked whether some pair of computable approximations could always attain both Solovay derivatives. This paper shows that every pair can fail even when the two values agree. It also answers [Hoyrup and Stull’s 2019 question](https://doi.org/10.4230/LIPIcs.MFCS.2019.48) by classifying the directions in which a point’s projection can be approximated from below.
+
+**In plain English** — The maths can pinpoint a single rate of progress that no algorithm can achieve.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860169) · [Software DOI](https://doi.org/10.5281/zenodo.25860171) · [Theorems](#nm-002-results)
 
 ### NM-003 · [Strong Solovay reducibility and continuity of the derivative](papers/03/03-Ahmed-Continuity-v2.pdf)
 
-**Identifies a limit on smoothness that persists even when the conversion need not be computable.** In the example, a differentiable function can convert one approximation into another with arbitrarily small slope, yet no continuously differentiable function can do so. This answers a question of Kumabe, Miyabe and Suzuki.
+**Shows that even an arbitrarily small slope cannot guarantee a smooth conversion between approximations.**
+
+In a [2026 paper](https://doi.org/10.1177/22113568251406825), Kumabe, Miyabe and Suzuki characterised strong Solovay reducibility using a differentiable function and asked whether its derivative could always be continuous. This paper gives a counterexample even for two positive numbers computably approximable from below. Allowing noncomputable functions still gives a negative answer.
+
+**In plain English** — Even a very gentle curve can have a slope that keeps fluctuating as you zoom in on one point.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860172) · [Software DOI](https://doi.org/10.5281/zenodo.25860174) · [Theorems](#nm-003-results)
 
@@ -66,13 +98,21 @@ GPT-6.3 Astra was used for development, computation, proof-writing and drafting.
 
 ### NM-006 · [Largest roots of polynomials with matching moments](papers/06/06-Ahmed-Largest-roots-v2.pdf)
 
-**Determines how accurately the leading coefficients can pin down a polynomial’s largest root.** For monic degree-*n* polynomials with nonnegative real roots, matching the first two coefficients after the leading term allows a worst-case ratio of roughly √*n* / 2. The paper gives sharp asymptotics for any fixed number of matches from two upwards, removing the dependence on Erdős’s girth conjecture.
+**Finds the sharp limit on estimating the largest root without assuming Erdős’s girth conjecture.**
+
+In [2017](https://arxiv.org/abs/1704.03892), Anari, Oveis Gharan, Saberi and Srivastava asked how much the first few coefficients reveal about a polynomial’s largest root. Their strongest lower bound for a fixed number of coefficients relied on a conjecture in graph theory. For polynomials with nonnegative real roots, this paper establishes the growth rate unconditionally and determines the leading constant.
+
+**In plain English** — Two equations can start with exactly the same few terms yet have very different largest solutions.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860181) · [Software DOI](https://doi.org/10.5281/zenodo.25860185) · [Theorems](#nm-006-results)
 
 ### NM-007 · [Random spanning forests and skipped totals in integer optimisation](papers/07/07-Ahmed-Forests-v2.pdf)
 
-**Explains why some targets remain out of reach at every price.** In a quadratic network model with integer decisions, the optimum can jump over whole runs of totals. A random spanning forest gives the full probability law of the gaps, revealing which totals tend to be skipped together.
+**Uses the mathematics of avalanches to explain why some targets are out of reach at every price.**
+
+In [1993](https://doi.org/10.1016/0378-4371%2893%2990267-8), Gabrielov calculated the probabilities of groups of sites giving way together. This paper finds the same probability weights in a quadratic network model. A random spanning forest captures the entire pattern of integer totals skipped as the price changes.
+
+**In plain English** — In the paper’s opening example, zero or two units can be cheapest, but no price makes one unit cheapest.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860186) · [Software DOI](https://doi.org/10.5281/zenodo.25860190) · [Theorems](#nm-007-results)
 
@@ -80,19 +120,31 @@ GPT-6.3 Astra was used for development, computation, proof-writing and drafting.
 
 ### BS-001 · [Sharp algebraic degrees for Pearson correlation with interval data](papers/08/08-Ahmed-Correlation-v1.pdf)
 
-**Puts a fixed ceiling on the algebraic complexity of extreme correlations, however many uncertain observations are added.** For rational inputs the sharp degree is six. When all added pairs share the same bounds, it falls to four and both extremes can be found with a linear number of arithmetic operations.
+**Finds a fixed limit on the algebraic complexity of extreme correlations, however many uncertain observations are added.**
+
+[Jalal-Kamali and Kreinovich](https://doi.org/10.1016/j.ymssp.2012.12.003) studied correlation under interval uncertainty in 2013. This paper shows that for rational inputs the extreme Pearson correlations have algebraic degree at most six. With shared bounds, the sharp degree drops to four and the arithmetic cost grows only linearly.
+
+**In plain English** — If some readings are only known within ranges, we can still work out how strong or weak the link could be.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860286) · [Software DOI](https://doi.org/10.5281/zenodo.25860290) · [Theorems](#bs-001-results)
 
 ### BS-002 · [Sharp marginal coverage of interval tables under column deletion](papers/09/09-Ahmed-Intervals-v1.pdf)
 
-**Quantifies what a successful consistency check really guarantees.** If deleting any one column makes an interval table fit perfectly, the paper finds the sharp probability a single randomised fit can guarantee for each cell. In one example, tiny changes to interval widths cut coverage from 5/6 to 16/21.
+**Finds the best coverage guarantee when removing any one column makes an inconsistent table fit.**
+
+In [1991](https://doi.org/10.1016/0004-3702%2891%2990006-6), Dechter, Meiri and Pearl studied how to satisfy interval constraints on differences between times. This paper asks how often one randomised fit can satisfy each cell of an interval table. In one example, tiny changes to interval widths cut the optimal guarantee from 5/6 to 16/21.
+
+**In plain English** — Leave out any one column and everything fits, yet the full table can contradict itself.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860292) · [Software DOI](https://doi.org/10.5281/zenodo.25860294) · [Theorems](#bs-002-results)
 
 ### BS-003 · [Recovering principal angles from the larger of two squared projections](papers/10/10-Ahmed-Angles-v1.pdf)
 
-**Reveals a blind spot in assessing whether noise could mimic a signal.** Two nine-date observing schedules can share the same gaps in different orders and identical squared spectral windows, yet give different false-alarm probabilities for two fixed frequencies. The key is recovering the angles between two subspaces from the distribution of a single maximum.
+**Reveals a blind spot in how astronomers assess whether noise could mimic a signal.**
+
+In [2015](https://doi.org/10.1093/mnras/stv719), Süveges and colleagues used features of observing schedules to estimate the significance of periodic signals. This paper shows that even the full squared spectral window can miss a difference in false-alarm risk. Two nine-date schedules with the same gaps in different orders give different probabilities for two fixed frequencies.
+
+**In plain English** — Rearranging the gaps between telescope visits can change how often noise looks like a real signal.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860296) · [Software DOI](https://doi.org/10.5281/zenodo.25860298) · [Theorems](#bs-003-results)
 
@@ -242,7 +294,7 @@ The common-rectangle algorithm uses a linear number of rational arithmetic opera
 
 ## Reproduce the results
 
-Run the finite checks with Python 3.13 and a POSIX shell. The first command checks the full collection. The second selects two papers by permanent ID.
+For the finite checks, use the [v2.3 source archive](https://github.com/datablazar/mathematical-research/archive/refs/tags/v2.3.zip) with Python 3.13 and a POSIX shell. Its checksum manifest includes the README as it appeared at release. Unzip the archive and open its root directory. The first command checks the full collection. The second selects two papers by permanent ID.
 
 ```sh
 sh verify.sh
