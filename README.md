@@ -2,6 +2,10 @@
 
 **Sohail Ahmed** · The Open University, United Kingdom · [ORCID](https://orcid.org/0009-0001-1404-9484)
 
+**13 preprints across two research programmes** · 10 in [New Mathematics](new-mathematics/) and 3 in [Blue Skies](blue-skies/). Each paper has a separately archived software supplement.
+
+Highlights include an answer to a [probability question recorded in 1989](#nm-004-results), a proof of a [2017 conjecture on differential inequalities](#nm-009-results) and an example showing how [rearranging telescope visits can change the risk of a false alarm](#bs-003-results).
+
 GPT-6.3 Astra was used for development, computation, proof-writing and drafting. Claude Opus 5.6 provided successive reviews.
 
 Select a title to open the PDF. Cite the paper via *Paper DOI* and the accompanying code and checks via *Software DOI*.
