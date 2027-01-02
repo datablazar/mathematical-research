@@ -4,7 +4,7 @@
 
 GPT-6.3 Astra was used for development, computation, proof-writing and drafting. Claude Opus 5.6 provided successive reviews.
 
-**Select a title to open the PDF.** Use *Paper DOI* to cite the mathematics and *Software DOI* for the corresponding code and verification files.
+Select a title to open the PDF. Cite the paper via *Paper DOI* and the accompanying code and checks via *Software DOI*.
 
 [Theorem guide](#theorem-guide) · [Reproduce the results](#reproduce-the-results) · [Identifiers and checksums](papers.json)
 
@@ -14,11 +14,9 @@ GPT-6.3 Astra was used for development, computation, proof-writing and drafting.
 
 ### NM-013 · [Directional maximal inequalities away from the wave cone](papers/NM-013/13-Ahmed-Wave-v1.pdf)
 
-**Pinpoints when weighting averages by direction can keep extreme values under control.**
+**Determines when weighting averages by direction gives a uniform bound across scales.**
 
-In [2016](https://doi.org/10.4007/annals.2016.184.3.10), De Philippis and Rindler showed that differential constraints restrict the directions in which mass can concentrate. This paper asks how strongly to discount averages near those directions. For a family of two-component systems, it gives an exact test for when one bound works at every scale.
-
-**In plain English** — When you zoom in and out, counting only readings with matching signs can greatly reduce the peaks you see.
+In [2016](https://doi.org/10.4007/annals.2016.184.3.10), De Philippis and Rindler showed that differential constraints restrict the directions in which mass can concentrate. For a family of two-component systems, this paper gives an exact L¹ boundedness criterion for weights that discount averages near those directions.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25895346) · [Software DOI](https://doi.org/10.5281/zenodo.25895348) · [Theorems](#nm-013-results)
 
@@ -28,8 +26,6 @@ In [2016](https://doi.org/10.4007/annals.2016.184.3.10), De Philippis and Rindle
 
 Ornstein’s [1962 theorem](https://doi.org/10.1007/BF00253928) treated derivatives of the same order. [Kazaniecki, Stolyarov and Wojciechowski](https://doi.org/10.2140/apde.2017.10.351) allowed different weights for different directions, subject to a parity restriction. This paper removes that restriction, proving their Conjecture 1 and refuting Conjecture 15.
 
-**In plain English** — A single algebra check tells you whether one measurement can be bounded by the others for every possible input.
-
 [Paper DOI](https://doi.org/10.5281/zenodo.25866252) · [Software DOI](https://doi.org/10.5281/zenodo.25866254) · [Theorems](#nm-009-results)
 
 ### NM-005 · [The sharp degree bound for the mixed second derivative](papers/05/05-Ahmed-Derivatives-v2.pdf)
@@ -38,27 +34,21 @@ Ornstein’s [1962 theorem](https://doi.org/10.1007/BF00253928) treated derivati
 
 [Donald Ornstein](https://doi.org/10.1007/BF00253928) showed that the pure second derivatives cannot uniformly control the mixed derivative in L¹. In [work published online in 2023](https://doi.org/10.4171/RMI/1441), Kazaniecki and Wojciechowski proved a lower bound of order √(log *N*) and noted an upper bound of order log *N*. This paper gives matching bounds of order log *N* / log log *N* at degree *N*.
 
-**In plain English** — This measures how much twist you can miss by checking a surface’s curvature only left to right and front to back.
-
 [Paper DOI](https://doi.org/10.5281/zenodo.25860178) · [Software DOI](https://doi.org/10.5281/zenodo.25860180) · [Theorems](#nm-005-results)
 
 ### NM-011 · [Sharp regularity in monomial division](papers/NM-011/11-Ahmed-Division-v1.pdf)
 
-**Finds the best possible smoothness and shows why algebraic descriptions can fall just short.**
+**Identifies the optimal Hölder exponent and shows when semialgebraic solutions cannot attain it.**
 
 In [2006](https://arxiv.org/abs/math/0608611), Brenner studied when polynomials can be combined using continuous coefficients. [Fefferman and Kollár](https://arxiv.org/abs/1103.0964) gave general criteria in 2011. This paper determines the optimal regularity for monomial division. In one example, general solutions reach the Hölder exponent 2 − √3, while semialgebraic solutions attain every smaller positive exponent.
-
-**In plain English** — With polynomial rules alone, you can get as close as you like to the best smoothness and still never reach it.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25866248) · [Software DOI](https://doi.org/10.5281/zenodo.25866250) · [Theorems](#nm-011-results)
 
 ### NM-004 · [Davis inequalities and sharp moment growth on commuting grids](papers/04/04-Ahmed-Davis-v2.pdf)
 
-**Answers a question recorded more than 35 years ago and extends the result to every finite dimension.**
+**Establishes the Davis inequality on commuting grids in every finite dimension, answering a question recorded over 35 years ago.**
 
 In [1989](https://doi.org/10.1007/BF01442879), Imkeller recorded an open question about extending the Davis inequality to two-dimensional grids. In [2025](https://arxiv.org/abs/2511.08712), Rzeszut proved one direction of the comparison. This paper establishes both directions on commuting grids, with constants depending only on dimension.
-
-**In plain English** — For these random processes, combining the individual fluctuations tells us how large the biggest swing is on average.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860175) · [Software DOI](https://doi.org/10.5281/zenodo.25860177) · [Theorems](#nm-004-results)
 
@@ -70,17 +60,13 @@ In [1989](https://doi.org/10.1007/BF01442879), Imkeller recorded an open questio
 
 [Hoyrup, Nava Saucedo and Stull](https://doi.org/10.4230/LIPIcs.ICALP.2018.129) asked whether every number in the complexity class Δ⁰₃ could occur as a Solovay derivative. This paper shows that all eligible random benchmarks give the same set of rates and constructs a Δ⁰₃ number outside that set.
 
-**In plain English** — Changing the random number you measure progress against still leaves some speeds out of reach.
-
 [Paper DOI](https://doi.org/10.5281/zenodo.25860166) · [Software DOI](https://doi.org/10.5281/zenodo.25860168) · [Theorems](#nm-001-results)
 
 ### NM-002 · [Semicomputable directions and unattained Solovay derivatives](papers/02/02-Ahmed-Directions-v2.pdf)
 
 **Resolves two questions from 2018 and 2019 about the limits of computer approximation.**
 
-[Hoyrup, Nava Saucedo and Stull](https://doi.org/10.4230/LIPIcs.ICALP.2018.129) asked whether some pair of computable approximations could always attain both Solovay derivatives. This paper shows that every pair can fail even when the two values agree. It also answers [Hoyrup and Stull’s 2019 question](https://doi.org/10.4230/LIPIcs.MFCS.2019.48) by classifying the directions in which a point’s projection can be approximated from below.
-
-**In plain English** — The maths can pinpoint a single rate of progress that no algorithm can achieve.
+[Hoyrup, Nava Saucedo and Stull](https://doi.org/10.4230/LIPIcs.ICALP.2018.129) asked whether some pair of computable approximations could always attain both Solovay derivatives. The paper constructs an example where the two values agree yet no computable pair attains them. It also answers [Hoyrup and Stull’s 2019 question](https://doi.org/10.4230/LIPIcs.MFCS.2019.48) by classifying the directions in which a point’s projection can be approximated from below.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860169) · [Software DOI](https://doi.org/10.5281/zenodo.25860171) · [Theorems](#nm-002-results)
 
@@ -88,9 +74,7 @@ In [1989](https://doi.org/10.1007/BF01442879), Imkeller recorded an open questio
 
 **Shows that even an arbitrarily small slope cannot guarantee a smooth conversion between approximations.**
 
-In a [2026 paper](https://doi.org/10.1177/22113568251406825), Kumabe, Miyabe and Suzuki characterised strong Solovay reducibility using a differentiable function and asked whether its derivative could always be continuous. This paper gives a counterexample even for two positive numbers computably approximable from below. Allowing noncomputable functions still gives a negative answer.
-
-**In plain English** — Even a very gentle curve can have a slope that keeps fluctuating as you zoom in on one point.
+In a [2026 paper](https://doi.org/10.1177/22113568251406825), Kumabe, Miyabe and Suzuki characterised strong Solovay reducibility using a differentiable function and asked whether its derivative could always be continuous. The counterexample uses two positive numbers computably approximable from below and holds even when the function need not be computable.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860172) · [Software DOI](https://doi.org/10.5281/zenodo.25860174) · [Theorems](#nm-003-results)
 
@@ -98,11 +82,9 @@ In a [2026 paper](https://doi.org/10.1177/22113568251406825), Kumabe, Miyabe and
 
 ### NM-006 · [Largest roots of polynomials with matching moments](papers/06/06-Ahmed-Largest-roots-v2.pdf)
 
-**Finds the sharp limit on estimating the largest root without assuming Erdős’s girth conjecture.**
+**Determines the sharp asymptotics for the largest-root ratio without assuming Erdős’s girth conjecture.**
 
 In [2017](https://arxiv.org/abs/1704.03892), Anari, Oveis Gharan, Saberi and Srivastava asked how much the first few coefficients reveal about a polynomial’s largest root. Their strongest lower bound for a fixed number of coefficients relied on a conjecture in graph theory. For polynomials with nonnegative real roots, this paper establishes the growth rate unconditionally and determines the leading constant.
-
-**In plain English** — Two equations can start with exactly the same few terms yet have very different largest solutions.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860181) · [Software DOI](https://doi.org/10.5281/zenodo.25860185) · [Theorems](#nm-006-results)
 
@@ -112,19 +94,15 @@ In [2017](https://arxiv.org/abs/1704.03892), Anari, Oveis Gharan, Saberi and Sri
 
 In [1993](https://doi.org/10.1016/0378-4371%2893%2990267-8), Gabrielov calculated the probabilities of groups of sites giving way together. This paper finds the same probability weights in a quadratic network model. A random spanning forest captures the entire pattern of integer totals skipped as the price changes.
 
-**In plain English** — In the paper’s opening example, zero or two units can be cheapest, but no price makes one unit cheapest.
-
 [Paper DOI](https://doi.org/10.5281/zenodo.25860186) · [Software DOI](https://doi.org/10.5281/zenodo.25860190) · [Theorems](#nm-007-results)
 
 ## Blue Skies · Inference from incomplete data
 
 ### BS-001 · [Sharp algebraic degrees for Pearson correlation with interval data](papers/08/08-Ahmed-Correlation-v1.pdf)
 
-**Finds a fixed limit on the algebraic complexity of extreme correlations, however many uncertain observations are added.**
+**Bounds the algebraic degree of extreme correlations independently of the number of uncertain observations.**
 
 [Jalal-Kamali and Kreinovich](https://doi.org/10.1016/j.ymssp.2012.12.003) studied correlation under interval uncertainty in 2013. This paper shows that for rational inputs the extreme Pearson correlations have algebraic degree at most six. With shared bounds, the sharp degree drops to four and the arithmetic cost grows only linearly.
-
-**In plain English** — If some readings are only known within ranges, we can still work out how strong or weak the link could be.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860286) · [Software DOI](https://doi.org/10.5281/zenodo.25860290) · [Theorems](#bs-001-results)
 
@@ -134,17 +112,13 @@ In [1993](https://doi.org/10.1016/0378-4371%2893%2990267-8), Gabrielov calculate
 
 In [1991](https://doi.org/10.1016/0004-3702%2891%2990006-6), Dechter, Meiri and Pearl studied how to satisfy interval constraints on differences between times. This paper asks how often one randomised fit can satisfy each cell of an interval table. In one example, tiny changes to interval widths cut the optimal guarantee from 5/6 to 16/21.
 
-**In plain English** — Leave out any one column and everything fits, yet the full table can contradict itself.
-
 [Paper DOI](https://doi.org/10.5281/zenodo.25860292) · [Software DOI](https://doi.org/10.5281/zenodo.25860294) · [Theorems](#bs-002-results)
 
 ### BS-003 · [Recovering principal angles from the larger of two squared projections](papers/10/10-Ahmed-Angles-v1.pdf)
 
 **Reveals a blind spot in how astronomers assess whether noise could mimic a signal.**
 
-In [2015](https://doi.org/10.1093/mnras/stv719), Süveges and colleagues used features of observing schedules to estimate the significance of periodic signals. This paper shows that even the full squared spectral window can miss a difference in false-alarm risk. Two nine-date schedules with the same gaps in different orders give different probabilities for two fixed frequencies.
-
-**In plain English** — Rearranging the gaps between telescope visits can change how often noise looks like a real signal.
+In [2015](https://doi.org/10.1093/mnras/stv719), Süveges and colleagues used features of observing schedules to estimate the significance of periodic signals. For two fixed frequencies, this paper exhibits two nine-date schedules with identical squared spectral windows and the same gaps in different orders, yet different false-alarm probabilities.
 
 [Paper DOI](https://doi.org/10.5281/zenodo.25860296) · [Software DOI](https://doi.org/10.5281/zenodo.25860298) · [Theorems](#bs-003-results)
 
