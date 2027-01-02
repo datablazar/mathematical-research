@@ -1,0 +1,40 @@
+624 nonzero frequencies checked, including a one-sided rank loss
+944 arc endpoint checks for weights (1,2). No maximal estimate tested.
+2184 nonzero frequencies, 36 single terms, 2148 mixed terms changed by the projection.
+13104 exact comparisons at the six intermediate scales.
+Quadratic tubes: 960/1000 same-residue collisions. All in forbidden bins.
+Largest relative inverse error 2/8191. Rational enclosures for log bins.
+Fractional powers: seven exact collisions with q>1, last q-1 below 10^-119.
+Controls: residues alone fail. On a straight line all exact differences return.
+Gram: exact energy 2-1/n at the off-diagonal limit, through n=5101.
+Control: three identical characters at one atom exceed the bound without separation.
+Endpoint: 35 exact tail sums. Control: the weak first tail alone grows with the cap.
+Filters. 192 pairs of orders, 3264 deleted-factor controls.
+Six exact Fourier lifts. 4392 axial-centre and 10980 modulated modes.
+Without correction 14360 violations. With correction zero.
+Scale budgets. 60 power-of-two examples, including rough densities.
+Powers. 252 rationally parametrised tangent checks, d up to 256.
+Overlap, running maxima and endpoint bridge. 168 trees, 6096 paths, 60 nontrivial hit sets.
+Summation by parts. 39/40 failures after reversing the direction term.
+Moment splitting. 595 moments, 392 failures using unweighted scaling.
+Two Fourier tails, rescaled remainder and common envelope. 144 exact budgets.
+Delayed recurrence. 840 coefficients, 640 violations without the long discount.
+Boundary masses. Tail sums and grouping verified at 30 lengths and delays.
+Freezing directions. 72 exact changes of centre, 28542 entry bounds.
+Control. Choosing the kernel at the moving point loses factors 2 through 257 on seven grids.
+Dyadic split. 4464 shell costs. Taking the larger estimate fails 4384 times.
+Two-block exact tests and monotone jumps
+band (2, 2, 1, 1) lg_delta -12 modes 1444 bad 0 raw_bad 1176 lg_weighted -189 lg_target -68 lg_stale -387
+band (2, 2, 1, 1) lg_delta -780 modes 1444 bad 0 raw_bad 1176 lg_weighted -189 lg_target -68 lg_stale 381
+sweep (2, 2, 1, 1) modes 1884 bad 0 raw_bad 1736 lg_correction -81
+band (4, 2, 1, 2) lg_delta -20 modes 1444 bad 0 raw_bad 1224 lg_weighted -316 lg_target -116 lg_stale -1283
+band (4, 2, 1, 2) lg_delta -1940 modes 1444 bad 0 raw_bad 1224 lg_weighted -316 lg_target -116 lg_stale 637
+sweep (4, 2, 1, 2) modes 1884 bad 0 raw_bad 1736 lg_correction -159
+band (2, 4, 2, 1) lg_delta -12 modes 1444 bad 0 raw_bad 1224 lg_weighted -197 lg_target -68 lg_stale -771
+band (2, 4, 2, 1) lg_delta -1164 modes 1444 bad 0 raw_bad 1224 lg_weighted -381 lg_target -68 lg_stale 381
+sweep (2, 4, 2, 1) modes 1884 bad 0 raw_bad 1736 lg_correction -161
+band (6, 4, 2, 3) lg_delta -28 modes 1444 bad 0 raw_bad 1224 lg_weighted -891 lg_target -164 lg_stale -5379
+band (6, 4, 2, 3) lg_delta -6300 modes 1444 bad 0 raw_bad 1224 lg_weighted -891 lg_target -164 lg_stale 893
+sweep (6, 4, 2, 3) modes 1884 bad 0 raw_bad 1736 lg_correction -478
+jump lists 48 thresholds 26384 lost_endpoint_controls 48
+PASS

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Use the corresponding paper directory’s CITATION.cff for the computations and the corresponding preprint for the mathematical claims. See papers.json for identifiers."
 title: "Mathematical preprints and individual software supplements"
 type: software
-version: "2.2"
+version: "2.3"
 authors:
   - family-names: Ahmed
     given-names: Sohail

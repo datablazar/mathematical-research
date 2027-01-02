@@ -13,3 +13,4 @@
 | [NM-007 · Forests](NM-007-Forests/) | Random spanning forests and skipped totals in integer optimisation | [07](../papers/07/) |
 | [NM-011 · Division](NM-011-Division/) | Sharp regularity in monomial division | — |
 | [NM-009 · Ornstein](NM-009-Ornstein/) | Anisotropic Ornstein inequalities without a parity assumption | — |
+| [NM-013 · Wave](NM-013-Wave/) | Directional maximal inequalities away from the wave cone | — |

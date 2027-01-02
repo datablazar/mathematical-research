@@ -1,0 +1,916 @@
+def Angular.recover.{u_1, u_2} : {H : Type u_1} →
+  {G : Type u_2} →
+    [inst : NormedAddCommGroup H] →
+      [inst_1 : InnerProductSpace ℂ H] →
+        [inst_2 : NormedAddCommGroup G] → [inst_3 : InnerProductSpace ℂ G] → (H →ₗ[ℂ] G) → H → H → H :=
+fun {H} {G} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup G] [InnerProductSpace ℂ G] A v y =>
+  y - (inner ℂ (A v) (A y) / inner ℂ (A v) (A v)) • v
+def Products.area : (ℝ → ℝ) → ℝ :=
+fun f => ∫ (x : ℝ) in 0..2 * Real.pi, f x
+def Products.wave : ℕ → ℝ → ℝ → ℝ :=
+fun k s x => Real.cos (↑k * x + s)
+structure Products.Band (d : ℕ) (f : ℝ → ℝ) : Prop
+number of parameters: 2
+fields:
+  Products.Band.cont : Continuous f
+  Products.Band.high : ∀ (m : ℕ), d ≤ m → ∀ (s : ℝ), (Products.area fun x => f x * Products.wave m s x) = 0
+constructor:
+  Products.Band.mk {d : ℕ} {f : ℝ → ℝ} (cont : Continuous f)
+    (high : ∀ (m : ℕ), d ≤ m → ∀ (s : ℝ), (Products.area fun x => f x * Products.wave m s x) = 0) : Products.Band d f
+def Products.major : ℝ → ℝ :=
+fun c => 1 + c / 2 - c ^ 2 / 12
+def Products.G : (ℕ → ℕ) → (ℕ → ℝ) → ℕ → ℝ → ℝ :=
+fun k s x => Nat.brecOn (motive := fun x => ℝ → ℝ) x (Products.G._f k s)
+def Products.Y : (ℕ → ℕ) → (ℕ → ℝ) → ℕ → ℝ → ℝ :=
+fun k s x => Nat.brecOn (motive := fun x => ℝ → ℝ) x (Products.Y._f k s)
+def Products.peak : (ℕ → ℕ) → (ℕ → ℝ) → ℕ → ℝ → ℝ :=
+fun k s x => Nat.brecOn (motive := fun x => ℝ → ℝ) x (Products.peak._f k s)
+def Products.total : (ℕ → ℝ → ℝ) → ℕ → ℝ → ℝ :=
+fun F n x => ∑ i ∈ Finset.range n, F (i + 1) x
+def Products.roots : (ℕ → ℕ) → (ℕ → ℝ) → ℕ → ℝ → ℝ :=
+fun k s n x => Products.total (fun i x => √(Products.G k s i x)) n x
+def Concentration.fejer : ℕ → ℝ → ℝ :=
+fun M x => (∑ i ∈ Finset.range M, ∑ j ∈ Finset.range M, Real.cos ((↑i - ↑j) * x)) / ↑M
+def Concentration.mixture : (ℝ → ℝ) → MeasureTheory.Measure ℝ → ℝ → ℝ → ℝ :=
+fun p ν r x => ∫ (z : ℝ), p ((x - z) / r) / r ∂ν
+def Concentration.integrand : ℕ → (ℝ → ℝ) → MeasureTheory.Measure ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun M p ν r t y => Concentration.fejer M y * Concentration.mixture p ν r (t - y)
+def Concentration.Covers : ℕ → ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun M K α p f =>
+  ∀ t ∈ Set.Icc (1 / ↑M) (1 / 4),
+    ∃ r ν,
+      MeasureTheory.IsProbabilityMeasure ν ∧
+        t ≤ r ∧
+          r ≤ K * t ∧
+            α ≤ ν.real (Set.Icc (-r) r) ∧
+              MeasureTheory.Integrable (Concentration.integrand M p ν r t) MeasureTheory.volume ∧
+                ∫ (y : ℝ), Concentration.integrand M p ν r t y ≤ f t
+def Concentration.radius.{u_1} : {ι : Type u_1} → [Fintype ι] → [Nonempty ι] → (ι → ℤ) → (ι → ℕ) → ℤ → ℝ :=
+fun {ι} [Fintype ι] [Nonempty ι] k w j => Finset.univ.sup' ⋯ fun i => |↑(k i)| * (2 ^ w i) ^ j
+def Concentration.AtScales.{u_1} : {ι : Type u_1} →
+  [Fintype ι] → [Nonempty ι] → ℕ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → (ι → ℤ) → (ι → ℕ) → Prop :=
+fun {ι} [Fintype ι] [Nonempty ι] M α p f k w =>
+  ∀ (j : ℤ),
+    ∃ ν,
+      MeasureTheory.IsProbabilityMeasure ν ∧
+        α ≤ ν.real (Set.Icc (-Concentration.radius k w j) (Concentration.radius k w j)) ∧
+          ∀ t ∈ Set.Icc (1 / ↑M) (1 / 4),
+            MeasureTheory.Integrable (Concentration.integrand M p ν (Concentration.radius k w j) t)
+                MeasureTheory.volume ∧
+              ∫ (y : ℝ), Concentration.integrand M p ν (Concentration.radius k w j) t y ≤ f t
+def Transfer.tested.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] → [InnerProductSpace ℝ H] → (H → ℝ) → ℝ → H → ℝ :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] w b z => ‖z‖ * w (NormedSpace.normalize z) ^ b
+def Transfer.cost : ℝ → ℝ → ℝ :=
+fun L a => 1 + 4 * L / a
+def Transfer.peak.{u_2, u_3} : {ι : Type u_2} → {Ω : Type u_3} → [Fintype ι] → [Nonempty ι] → (ι → Ω → ℝ) → Ω → ℝ :=
+fun {ι} {Ω} [Fintype ι] [Nonempty ι] F x => Finset.univ.sup' ⋯ fun i => F i x
+def Transfer.error.{u_1, u_2, u_3} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [InnerProductSpace ℝ H] →
+      {ι : Type u_2} → {Ω : Type u_3} → [Fintype ι] → [Nonempty ι] → (ι → Ω → ℝ) → (ι → Ω → H) → H → Ω → ℝ :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι} {Ω} [Fintype ι] [Nonempty ι] G Z v =>
+  Transfer.peak fun i x => ‖Z i x - G i x • v‖
+def Transfer.observed.{u_1, u_2, u_3} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [InnerProductSpace ℝ H] →
+      {ι : Type u_2} → {Ω : Type u_3} → [Fintype ι] → [Nonempty ι] → (ι → Ω → H) → (H → ℝ) → ℝ → Ω → ℝ :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι} {Ω} [Fintype ι] [Nonempty ι] Z w b =>
+  Transfer.peak fun i x => Transfer.tested w b (Z i x)
+def Concentration.LocalMass : MeasureTheory.Measure ℝ → ℝ → Prop :=
+fun μ c => ∀ (a b : ℝ), -3 ≤ a → a ≤ b → b ≤ 3 → c * (b - a) ≤ μ.real (Set.Icc a b)
+@[reducible] def Concentration.iid.{u_1} : (ι : Type u_1) →
+  [Fintype ι] → MeasureTheory.Measure ℝ → MeasureTheory.Measure (ι → ℝ) :=
+fun ι [Fintype ι] μ => MeasureTheory.Measure.pi fun x => μ
+def Concentration.circle : MeasureTheory.Measure ℝ :=
+ENNReal.ofReal (1 / (2 * Real.pi)) • MeasureTheory.volume.restrict (Set.Icc (-Real.pi) Real.pi)
+def Concentration.phase.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℤ) → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] k x => ∑ i, ↑(k i) * x i
+def Concentration.multiplier.{u_1} : {ι : Type u_1} → (ι → ℤ) → (ι → ℕ) → ℤ → ι → ℝ :=
+fun {ι} k w j i => ↑(k i) * (2 ^ w i) ^ j
+def Concentration.average.{u_1} : {ι : Type u_1} →
+  [Fintype ι] → ℕ → MeasureTheory.Measure ℝ → (ι → ℤ) → (ι → ℕ) → ℤ → ℝ → ℝ :=
+fun {ι} [Fintype ι] M μ k w j t =>
+  ∫ (x : ι → ℝ), Concentration.fejer M (t - ∑ i, Concentration.multiplier k w j i * x i) ∂Concentration.iid ι μ
+def Concentration.maximal.{u_1} : {ι : Type u_1} →
+  [Fintype ι] → ℕ → MeasureTheory.Measure ℝ → (ι → ℤ) → (ι → ℕ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] M μ k w t => ⨆ j, Concentration.average M μ k w j t
+def Concentration.boxProbability : MeasureTheory.Measure ℝ → ℕ → ℝ :=
+fun μ d => μ.real (Set.Icc (-(1 / ↑d)) (1 / ↑d)) ^ (d - 1)
+def Concentration.lineField.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] →
+    {H : Type u_2} → [inst : NormedAddCommGroup H] → [InnerProductSpace ℝ H] → ℕ → (ι → ℤ) → H → (ι → ℝ) → H :=
+fun {ι} [Fintype ι] {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] M k v x =>
+  Concentration.fejer M (Concentration.phase k x) • v
+def Concentration.smooth.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] →
+    {H : Type u_2} →
+      [inst : NormedAddCommGroup H] →
+        [InnerProductSpace ℝ H] → MeasureTheory.Measure ℝ → (ι → ℕ) → ℤ → ((ι → ℝ) → H) → (ι → ℝ) → H :=
+fun {ι} [Fintype ι] {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] μ w j U x =>
+  ∫ (y : ι → ℝ), U fun i => x i - (2 ^ w i) ^ j * y i ∂Concentration.iid ι μ
+def Concentration.observedMax.{u_1, u_2} : {ι : Type u_1} →
+  [Fintype ι] →
+    {H : Type u_2} →
+      [inst : NormedAddCommGroup H] →
+        [InnerProductSpace ℝ H] → MeasureTheory.Measure ℝ → (ι → ℕ) → (H → ℝ) → ℝ → ((ι → ℝ) → H) → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] μ w W b U x =>
+  ⨆ j, Transfer.tested W b (Concentration.smooth μ w j U x)
+def Concentration.dyadic.{u_1} : {Ω : Type u_1} → (ℕ → Ω → ℝ) → Ω → ℝ :=
+fun {Ω} X x => ∑' (n : ℕ), (1 / 2) ^ n * X n x
+def Concentration.cosines.{u_1, u_2, u_3} : {ι : Type u_1} →
+  [Fintype ι] →
+    {H : Type u_2} →
+      [inst : NormedAddCommGroup H] →
+        [inst_1 : InnerProductSpace ℝ H] →
+          {G : Type u_3} →
+            [inst_2 : AddCommGroup G] → [inst_3 : Module ℝ G] → ((ι → ℤ) → H →ₗ[ℝ] G) → ℕ → Submodule ℝ ((ι → ℝ) → H) :=
+fun {ι} [Fintype ι] {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {G} [AddCommGroup G] [Module ℝ G] A N =>
+  Submodule.span ℝ
+    {F |
+      ∃ r u,
+        (∀ (i : ι), (r i).natAbs ≤ N) ∧
+          (r ≠ 0 → (A r) u = 0 ∧ (A (-r)) u = 0) ∧ F = fun x => Real.cos (Concentration.phase r x) • u}
+def Running.maximum.{u_1} : {Ω : Type u_1} → (ℕ → Ω → ℝ) → ℕ → Ω → ℝ :=
+fun {Ω} X n => (Finset.range (n + 1)).sup' ⋯ X
+def Running.guardValue : ℝ → ℝ → ℝ :=
+fun a x => if 2 * x ≤ a then a ^ 2 / 2 - x ^ 2 else (x - a) ^ 2
+def Running.guardSlope : ℝ → ℝ → ℝ :=
+fun a x => if 2 * x ≤ a then -1 else 1 - a / x
+def ChoosePeaks.keep.{u_1} : {Ω : Type u_1} → Finset ℕ → (ℕ → Ω → ℝ) → (ℕ → Ω → ℝ) → ℝ → ℕ → Set Ω :=
+fun {Ω} s H G c j => {x | (∀ i ∈ s.erase j, H i x < H j x) ∧ ∑ i ∈ s with i < j, G i x ≤ c * H j x}
+def FilterSteps.step : ℝ → (ℕ → ℝ) → ℕ → ℝ :=
+fun η u k => u k - η * u (k + 1)
+def FilterSteps.cascade : List ℝ → (ℕ → ℝ) → ℕ → ℝ :=
+fun x x_1 => List.brecOn (motive := fun x => (ℕ → ℝ) → ℕ → ℝ) x FilterSteps.cascade._f x_1
+def FilterSteps.cost : List ℝ → ℝ :=
+fun x => List.brecOn x FilterSteps.cost._f
+def FilterSteps.indices : ℕ → ℕ → List ℕ :=
+fun a p =>
+  List.map (fun j => 2 * (j + 1)) (List.range (p / 2 - 1)) ++ List.map (fun j => 2 * a - 1 + 2 * j) (List.range (p / 2))
+def FilterSteps.dyadic : ℕ → ℕ → List ℝ :=
+fun a p => List.map (fun d => (2 ^ d)⁻¹) (FilterSteps.indices a p)
+def FilterSteps.symbol : List ℝ → ℝ → ℝ :=
+fun x x_1 => List.brecOn (motive := fun x => ℝ → ℝ) x FilterSteps.symbol._f x_1
+def PowerGaps.gap : ℝ → ℝ → ℝ → ℝ :=
+fun p r a => r ^ p - a ^ p - p * a ^ (p - 1) * (r - a)
+def OverlapPower.hit.{u_1} : {Ω : Type u_1} → (ℕ → Ω → ℝ) → (ℕ → Ω → ℝ) → ℕ → Set Ω :=
+fun {Ω} P N n => {ω | ∃ j ≤ n, P j ω ≤ N j ω}
+def PositiveTests.increment.{u_1} : {Ω : Type u_1} → (ℕ → Ω → ℝ) → ℕ → Ω → ℝ :=
+fun {Ω} w x =>
+  match (motive := ℕ → Ω → ℝ) x with
+  | 0 => w 0
+  | i.succ => w (i + 1) - w i
+def PositiveTests.gap.{u_2} : {E : Type u_2} → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → E → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] e x => ‖x‖ - inner ℝ e x
+def Defect.J : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun q B r s => PowerGaps.gap q r B + B ^ (q - 1) * (r - s)
+Angular.transverse.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (x v : H) (hv : ‖v‖ = 1) :
+  ‖x - inner ℝ v x • v‖ ^ 2 ≤ 2 * ‖x‖ * (‖x‖ - inner ℝ v x)
+'Angular.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Angular.two_angles.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {B : ℝ} (x u v : H)
+  (hx : ‖x‖ ≤ B) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) : B * ‖u - v‖ ^ 2 ≤ 4 * (B - inner ℝ u x + (B - inner ℝ v x))
+'Angular.two_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Angular.nearby.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {B B' C : ℝ} (x y u v : H)
+  (hx : ‖x‖ ≤ B) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (sx : inner ℝ u x = ‖x‖) (sy : inner ℝ v y = ‖y‖) (hc : 0 ≤ C)
+  (forward : ∀ (w : H), ‖w‖ = 1 → B - inner ℝ w x ≤ C * (B' - inner ℝ w y))
+  (back : ∀ (w : H), ‖w‖ = 1 → B' - inner ℝ w y ≤ C * (B - inner ℝ w x)) : B * ‖u - v‖ ^ 2 ≤ 4 * (1 + C ^ 2) * (B - ‖x‖)
+'Angular.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+Angular.recovery.{u_1, u_2} {H : Type u_1} {G : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [NormedAddCommGroup G] [InnerProductSpace ℂ G] (A : H →ₗ[ℂ] G) (v z : H) (hv : A v ≠ 0) (hz : A z = 0) :
+  Angular.recover A v (z - inner ℂ v z • v) = z
+'Angular.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+Angular.stack.{u_1} {I : Type u_1} [Fintype I] (a b z : I → ℂ) :
+  ∑ j, a j * z j = 0 ∧ ∑ j, b j * star (z j) = 0 ↔ ∑ j, a j * z j = 0 ∧ ∑ j, star (b j) * z j = 0
+'Angular.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.majorant (c : ℝ) (hl : -1 ≤ c) (hu : c ≤ 1) : √(1 + c) ≤ Products.major c
+'Products.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.grow {d' k : ℕ} {f : ℝ → ℝ} (hf : Products.Band k f) (hd : 3 * k ≤ d') (s : ℝ) :
+  (Products.Band d' fun x => f x * (1 + Products.wave k s x)) ∧
+    (Products.area fun x => f x * (1 + Products.wave k s x)) = Products.area f
+'Products.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.cover {d' k : ℕ} {f : ℝ → ℝ} (hf : Products.Band k f) (hd : 3 * k ≤ d') (s : ℝ) :
+  (Products.Band d' fun x => f x * Products.major (Products.wave k s x)) ∧
+    (Products.area fun x => f x * Products.major (Products.wave k s x)) = 23 / 24 * Products.area f
+'Products.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.moments {k : ℕ → ℕ} (s : ℕ → ℝ) (h0 : 0 < k 0) (h : ∀ (n : ℕ), 3 * k n ≤ k (n + 1)) (n : ℕ) :
+  Products.Band (k n) (Products.G k s n) ∧
+    Products.Band (k n) (Products.Y k s n) ∧
+      Products.area (Products.G k s n) = 2 * Real.pi ∧ Products.area (Products.Y k s n) ≤ 24 * (2 * Real.pi)
+'Products.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.product_formula (k : ℕ → ℕ) (s : ℕ → ℝ) (n : ℕ) (x : ℝ) :
+  Products.G k s n x = ∏ j ∈ Finset.range n, (1 + Real.cos (↑(k j) * x + s j))
+'Products.product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.peak_spec (k : ℕ → ℕ) (s : ℕ → ℝ) (n : ℕ) (x b : ℝ) :
+  Products.peak k s n x ≤ b ↔
+    0 ≤ b ∧ ∀ i ∈ Finset.range n, ∏ j ∈ Finset.range (i + 1), (1 + Real.cos (↑(k j) * x + s j)) ≤ b
+'Products.peak_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.comparison (k : ℕ → ℕ) (s : ℕ → ℝ) (n : ℕ) (x : ℝ) :
+  95 * Products.total (Products.G k s) n x - 2 * Products.total (Products.Y k s) n x ≤ 47 ^ 2 * Products.peak k s n x
+'Products.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.maximum (k : ℕ → ℕ) (s : ℕ → ℝ) (h0 : 0 < k 0) (h : ∀ (n : ℕ), 3 * k n ≤ k (n + 1)) (n : ℕ) :
+  ↑n / 47 * (2 * Real.pi) ≤ ∫ (x : ℝ) in 0..2 * Real.pi, Products.peak k s n x
+'Products.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+arc_support (t h r y : ℝ) (ht : h ≤ t) (hr : t ≤ r) (hy : |y| ≤ h) : |t - y| ≤ 2 * r
+'arc_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+arc_growth (a b : ℝ) (ha : 0 < a) (hab : a ≤ b) (f : ℝ → ℝ) (hf : IntervalIntegrable f MeasureTheory.volume a b)
+  (h : ∀ x ∈ Set.Icc a b, x⁻¹ ≤ f x) : Real.log (b / a) ≤ ∫ (x : ℝ) in a..b, f x
+'arc_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.squares (M : ℕ) (x : ℝ) :
+  Concentration.fejer M x =
+    ((∑ i ∈ Finset.range M, Real.cos (↑i * x)) ^ 2 + (∑ i ∈ Finset.range M, Real.sin (↑i * x)) ^ 2) / ↑M
+'Concentration.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.positive (M : ℕ) (x : ℝ) : 0 ≤ Concentration.fejer M x
+'Concentration.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.mass (M : ℕ) (h : 0 < M) : ∫ (x : ℝ) in -Real.pi..Real.pi, Concentration.fejer M x = 2 * Real.pi
+'Concentration.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.central (M : ℕ) (hm : 0 < M) (x : ℝ) (hx : |x| ≤ 1 / ↑M) : ↑M / 2 ≤ Concentration.fejer M x
+'Concentration.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.density {p : ℝ → ℝ} {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν] {r x c α B : ℝ}
+  (hr : 0 < r) (hx : |x| ≤ 2 * r) (hc : 0 < c) (mass : α ≤ ν.real (Set.Icc (-r) r)) (cont : Continuous p)
+  (range : ∀ (z : ℝ), 0 ≤ p z ∧ p z ≤ B) (low : ∀ (z : ℝ), |z| ≤ 3 → c ≤ p z) :
+  α * c / r ≤ Concentration.mixture p ν r x
+'Concentration.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.lower {M : ℕ} {p : ℝ → ℝ} {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν]
+  {r t c α K B : ℝ} (hm : 0 < M) (ht : 1 / ↑M ≤ t) (hr : t ≤ r) (ub : r ≤ K * t) (hc : 0 < c) (ha : 0 < α)
+  (mass : α ≤ ν.real (Set.Icc (-r) r)) (cont : Continuous p) (range : ∀ (z : ℝ), 0 ≤ p z ∧ p z ≤ B)
+  (low : ∀ (z : ℝ), |z| ≤ 3 → c ≤ p z)
+  (int : MeasureTheory.Integrable (Concentration.integrand M p ν r t) MeasureTheory.volume) :
+  α * c / (K * t) ≤ ∫ (y : ℝ), Concentration.integrand M p ν r t y
+'Concentration.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.line_log {M : ℕ} {p f : ℝ → ℝ} {B K c α : ℝ} (hm : 4 ≤ M) (hc : 0 < c) (ha : 0 < α) (hk : 0 < K)
+  (cont : Continuous p) (range : ∀ (z : ℝ), 0 ≤ p z ∧ p z ≤ B) (low : ∀ (z : ℝ), |z| ≤ 3 → c ≤ p z)
+  (cov : Concentration.Covers M K α p f) (int : IntervalIntegrable f MeasureTheory.volume (1 / ↑M) (1 / 4)) :
+  α * c / K * Real.log (↑M / 4) ≤ ∫ (t : ℝ) in 1 / ↑M..1 / 4, f t
+'Concentration.line_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.radius_formula.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (k : ι → ℤ) (w : ι → ℕ) (j : ℤ) :
+  Concentration.radius k w j = Finset.univ.sup' ⋯ fun i => |↑(k i)| * 2 ^ (j * ↑(w i))
+'Concentration.radius_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.choose_scale.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {k : ι → ℤ} {w : ι → ℕ} {Λ : ℕ} (hk : k ≠ 0)
+  (hw : ∀ (i : ι), 0 < w i) (hΛ : ∀ (i : ι), w i ≤ Λ) {t : ℝ} (ht : 0 < t) :
+  ∃ j, Concentration.radius k w (j - 1) < t ∧ t ≤ Concentration.radius k w j ∧ Concentration.radius k w j ≤ 2 ^ Λ * t
+'Concentration.choose_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.covers_scales.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {k : ι → ℤ} {w : ι → ℕ} {Λ M : ℕ}
+  {p f : ℝ → ℝ} {α : ℝ} (hk : k ≠ 0) (hw : ∀ (i : ι), 0 < w i) (hΛ : ∀ (i : ι), w i ≤ Λ) (hm : 0 < M)
+  (hs : Concentration.AtScales M α p f k w) : Concentration.Covers M (2 ^ Λ) α p f
+'Concentration.covers_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.anisotropic_log.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {k : ι → ℤ} {w : ι → ℕ} {Λ M : ℕ}
+  {p f : ℝ → ℝ} {B c α : ℝ} (hk : k ≠ 0) (hw : ∀ (i : ι), 0 < w i) (hΛ : ∀ (i : ι), w i ≤ Λ) (hm : 4 ≤ M) (hc : 0 < c)
+  (ha : 0 < α) (cont : Continuous p) (range : ∀ (z : ℝ), 0 ≤ p z ∧ p z ≤ B) (low : ∀ (z : ℝ), |z| ≤ 3 → c ≤ p z)
+  (hs : Concentration.AtScales M α p f k w) (int : IntervalIntegrable f MeasureTheory.volume (1 / ↑M) (1 / 4)) :
+  α * c / 2 ^ Λ * Real.log (↑M / 4) ≤ ∫ (t : ℝ) in 1 / ↑M..1 / 4, f t
+'Concentration.anisotropic_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transfer.tested_zero.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (w : H → ℝ) (b : ℝ) :
+  Transfer.tested w b 0 = 0
+'Transfer.tested_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transfer.direction_error.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {v : H} (hv : ‖v‖ = 1)
+  {g : ℝ} (hg : 0 ≤ g) {z : H} (hz : z ≠ 0) : g * ‖NormedSpace.normalize z - v‖ ≤ 2 * ‖z - g • v‖
+'Transfer.direction_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transfer.pointwise.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {v : H} {w : H → ℝ} {b L : ℝ}
+  (hv : ‖v‖ = 1) (ha : 0 < w v) (hb : 0 < b) (hL : 0 ≤ L) (nn : ∀ (x : H), ‖x‖ = 1 → 0 ≤ w x)
+  (lip : ∀ (x y : H), ‖x‖ = 1 → ‖y‖ = 1 → |w x - w y| ≤ L * ‖x - y‖) {g : ℝ} (hg : 0 ≤ g) (z : H) :
+  (w v / 2) ^ b * g ≤ Transfer.tested w b z + (w v / 2) ^ b * Transfer.cost L (w v) * ‖z - g • v‖
+'Transfer.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transfer.integrated.{u_1, u_2, u_3} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {v : H} {w : H → ℝ}
+  {b L : ℝ} {ι : Type u_2} {Ω : Type u_3} [Fintype ι] [Nonempty ι] [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  {G : ι → Ω → ℝ} {Z : ι → Ω → H} {F : Ω → ℝ} (hv : ‖v‖ = 1) (ha : 0 < w v) (hb : 0 < b) (hL : 0 ≤ L)
+  (nn : ∀ (x : H), ‖x‖ = 1 → 0 ≤ w x) (lip : ∀ (x y : H), ‖x‖ = 1 → ‖y‖ = 1 → |w x - w y| ≤ L * ‖x - y‖)
+  (hg : ∀ (i : ι) (x : Ω), 0 ≤ G i x) (dom : ∀ (i : ι) (x : Ω), Transfer.tested w b (Z i x) ≤ F x)
+  (ig : MeasureTheory.Integrable (Transfer.peak G) μ) (ie : MeasureTheory.Integrable (Transfer.error G Z v) μ)
+  (iF : MeasureTheory.Integrable F μ) :
+  (w v / 2) ^ b * (∫ (x : Ω), Transfer.peak G x ∂μ - Transfer.cost L (w v) * ∫ (x : Ω), Transfer.error G Z v x ∂μ) ≤
+    ∫ (x : Ω), F x ∂μ
+'Transfer.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transfer.maximum.{u_1, u_2, u_3} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {v : H} {w : H → ℝ}
+  {b L : ℝ} {ι : Type u_2} {Ω : Type u_3} [Fintype ι] [Nonempty ι] [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  {G : ι → Ω → ℝ} {Z : ι → Ω → H} (hv : ‖v‖ = 1) (ha : 0 < w v) (hb : 0 < b) (hL : 0 ≤ L)
+  (nn : ∀ (x : H), ‖x‖ = 1 → 0 ≤ w x) (lip : ∀ (x y : H), ‖x‖ = 1 → ‖y‖ = 1 → |w x - w y| ≤ L * ‖x - y‖)
+  (hg : ∀ (i : ι) (x : Ω), 0 ≤ G i x) (ig : MeasureTheory.Integrable (Transfer.peak G) μ)
+  (ie : MeasureTheory.Integrable (Transfer.error G Z v) μ) (it : MeasureTheory.Integrable (Transfer.observed Z w b) μ)
+  (n : ℕ) (mass : ↑n / 47 ≤ ∫ (x : Ω), Transfer.peak G x ∂μ)
+  (small : ∫ (x : Ω), Transfer.error G Z v x ∂μ ≤ ↑n / (94 * Transfer.cost L (w v))) :
+  (w v / 2) ^ b * (↑n / 94) ≤ ∫ (x : Ω), Transfer.observed Z w b x ∂μ
+'Transfer.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.localMass_of_density {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] {c : ℝ}
+  {f : ℝ → ENNReal} (hc : 0 ≤ c) (hμ : μ = MeasureTheory.volume.withDensity f)
+  (hf : ∀ᵐ (z : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc (-3) 3), ENNReal.ofReal c ≤ f z) :
+  Concentration.LocalMass μ c
+'Concentration.localMass_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.fejer_bound (M : ℕ) (t : ℝ) : |Concentration.fejer M t| ≤ ↑M
+'Concentration.fejer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.fejer_periodic (M : ℕ) : Function.Periodic (Concentration.fejer M) (2 * Real.pi)
+'Concentration.fejer_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.fejer_integrable.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] (M : ℕ) {g : Ω → ℝ} (hg : AEMeasurable g μ) :
+  MeasureTheory.Integrable (fun z => Concentration.fejer M (g z)) μ
+'Concentration.fejer_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.single_average {M : ℕ} {u a c : ℝ} {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  (hm : 0 < M) (hc : 0 < c) (hl : Concentration.LocalMass μ c) (hr : 1 / ↑M ≤ |a|) (hu : |u| ≤ 2 * |a|) :
+  c / |a| ≤ ∫ (z : ℝ), Concentration.fejer M (u - a * z) ∂μ
+'Concentration.single_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.resample_preserving.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (μ : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure μ] (i : ι) :
+  MeasureTheory.MeasurePreserving (fun p => Function.update p.1 i p.2) ((Concentration.iid ι μ).prod μ)
+    (Concentration.iid ι μ)
+'Concentration.resample_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.resample.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (μ : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure μ] (i : ι) {f : (ι → ℝ) → ℝ}
+  (hf : MeasureTheory.Integrable f (Concentration.iid ι μ)) :
+  ∫ (x : ι → ℝ), f x ∂Concentration.iid ι μ =
+    ∫ (x : ι → ℝ), ∫ (y : ℝ), f (Function.update x i y) ∂μ ∂Concentration.iid ι μ
+'Concentration.resample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.resample_integrable.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (μ : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure μ] (i : ι) {f : (ι → ℝ) → ℝ}
+  (hf : MeasureTheory.Integrable f (Concentration.iid ι μ)) :
+  MeasureTheory.Integrable (fun x => ∫ (y : ℝ), f (Function.update x i y) ∂μ) (Concentration.iid ι μ)
+'Concentration.resample_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.box_mass.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (μ : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure μ] (i : ι) (b : ℝ) :
+  (Concentration.iid ι μ).real {x | ∀ (j : ι), j ≠ i → |x j| ≤ b} = μ.real (Set.Icc (-b) b) ^ (Fintype.card ι - 1)
+'Concentration.box_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.integral_circle (f : ℝ → ℝ) :
+  ∫ (t : ℝ), f t ∂Concentration.circle = (∫ (t : ℝ) in -Real.pi..Real.pi, f t) / (2 * Real.pi)
+'Concentration.integral_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.circle_affine {n : ℤ} (hn : n ≠ 0) (a : ℝ) {g : ℝ → ℝ} (hg : Measurable g)
+  (per : Function.Periodic g (2 * Real.pi)) {B : ℝ} (bound : ∀ (t : ℝ), |g t| ≤ B) :
+  ∫ (t : ℝ), g (↑n * t + a) ∂Concentration.circle = (∫ (t : ℝ) in -Real.pi..Real.pi, g t) / (2 * Real.pi)
+'Concentration.circle_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.measurable_phase.{u_1} {ι : Type u_1} [Fintype ι] (k : ι → ℤ) : Measurable (Concentration.phase k)
+'Concentration.measurable_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.phase_update.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (k : ι → ℤ) (x : ι → ℝ) (i : ι) (t : ℝ) :
+  Concentration.phase k (Function.update x i t) = ↑(k i) * t + ∑ j ∈ Finset.univ.erase i, ↑(k j) * x j
+'Concentration.phase_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.phase_law.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] {k : ι → ℤ} (hk : k ≠ 0)
+  {g : ℝ → ℝ} (hg : Measurable g) (per : Function.Periodic g (2 * Real.pi)) {B : ℝ} (bound : ∀ (t : ℝ), |g t| ≤ B) :
+  ∫ (x : ι → ℝ), g (Concentration.phase k x) ∂Concentration.iid ι Concentration.circle =
+    (∫ (t : ℝ) in -Real.pi..Real.pi, g t) / (2 * Real.pi)
+'Concentration.phase_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.average_bounds.{u_1} {ι : Type u_1} [Fintype ι] (M : ℕ) (μ : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure μ] (k : ι → ℤ) (w : ι → ℕ) (j : ℤ) (t : ℝ) :
+  0 ≤ Concentration.average M μ k w j t ∧ Concentration.average M μ k w j t ≤ ↑M
+'Concentration.average_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.average_measurable.{u_1} {ι : Type u_1} [Fintype ι] (M : ℕ) (μ : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure μ] (k : ι → ℤ) (w : ι → ℕ) (j : ℤ) : Measurable (Concentration.average M μ k w j)
+'Concentration.average_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.average_le_maximal.{u_1} {ι : Type u_1} [Fintype ι] {μ : MeasureTheory.Measure ℝ} {M : ℕ} {k : ι → ℤ}
+  {w : ι → ℕ} {t : ℝ} [MeasureTheory.IsProbabilityMeasure μ] (j : ℤ) :
+  Concentration.average M μ k w j t ≤ Concentration.maximal M μ k w t
+'Concentration.average_le_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.maximal_bounds.{u_1} {ι : Type u_1} [Fintype ι] (M : ℕ) (μ : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure μ] (k : ι → ℤ) (w : ι → ℕ) (t : ℝ) :
+  0 ≤ Concentration.maximal M μ k w t ∧ Concentration.maximal M μ k w t ≤ ↑M
+'Concentration.maximal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.maximal_measurable.{u_1} {ι : Type u_1} [Fintype ι] (M : ℕ) (μ : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure μ] (k : ι → ℤ) (w : ι → ℕ) : Measurable (Concentration.maximal M μ k w)
+'Concentration.maximal_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.maximal_periodic.{u_1} {ι : Type u_1} [Fintype ι] (M : ℕ) (μ : MeasureTheory.Measure ℝ) (k : ι → ℤ)
+  (w : ι → ℕ) : Function.Periodic (Concentration.maximal M μ k w) (2 * Real.pi)
+'Concentration.maximal_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.maximal_integrable.{u_1} {ι : Type u_1} [Fintype ι] {μ : MeasureTheory.Measure ℝ} {M : ℕ} {k : ι → ℤ}
+  {w : ι → ℕ} [MeasureTheory.IsProbabilityMeasure μ] (a b : ℝ) :
+  IntervalIntegrable (Concentration.maximal M μ k w) MeasureTheory.volume a b
+'Concentration.maximal_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.box_pos {μ : MeasureTheory.Measure ℝ} {c : ℝ} {d : ℕ} (hd : 0 < d) (hc : 0 < c)
+  (law : Concentration.LocalMass μ c) : 0 < Concentration.boxProbability μ d
+'Concentration.box_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.average_lower.{u_1} {ι : Type u_1} [Fintype ι] {μ : MeasureTheory.Measure ℝ} {M : ℕ} {k : ι → ℤ}
+  {w : ι → ℕ} {j : ℤ} {c t : ℝ} [MeasureTheory.IsProbabilityMeasure μ] [Nonempty ι] [DecidableEq ι] (hm : 0 < M)
+  (hc : 0 < c) (law : Concentration.LocalMass μ c) (ht : 1 / ↑M ≤ t) (hr : t ≤ Concentration.radius k w j) :
+  Concentration.boxProbability μ (Fintype.card ι) * c / Concentration.radius k w j ≤ Concentration.average M μ k w j t
+'Concentration.average_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.maximal_profile.{u_1} {ι : Type u_1} [Fintype ι] {μ : MeasureTheory.Measure ℝ} {M : ℕ} {k : ι → ℤ}
+  {w : ι → ℕ} {c t : ℝ} [MeasureTheory.IsProbabilityMeasure μ] [Nonempty ι] [DecidableEq ι] {Λ : ℕ} (hk : k ≠ 0)
+  (hw : ∀ (i : ι), 0 < w i) (hl : ∀ (i : ι), w i ≤ Λ) (hm : 0 < M) (hc : 0 < c) (law : Concentration.LocalMass μ c)
+  (ht : 1 / ↑M ≤ t) : Concentration.boxProbability μ (Fintype.card ι) * c / 2 ^ Λ / t ≤ Concentration.maximal M μ k w t
+'Concentration.maximal_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.phase_mass.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] [DecidableEq ι] {k : ι → ℤ} {M : ℕ} (hk : k ≠ 0)
+  (hm : 0 < M) :
+  ∫ (x : ι → ℝ), Concentration.fejer M (Concentration.phase k x) ∂Concentration.iid ι Concentration.circle = 1
+'Concentration.phase_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.torus_log.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] [DecidableEq ι] {k : ι → ℤ} {w : ι → ℕ}
+  {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ] {M Λ : ℕ} {c : ℝ} (hk : k ≠ 0)
+  (hw : ∀ (i : ι), 0 < w i) (hl : ∀ (i : ι), w i ≤ Λ) (hm : 4 ≤ M) (hc : 0 < c) (law : Concentration.LocalMass μ c) :
+  Concentration.boxProbability μ (Fintype.card ι) * c / 2 ^ Λ * Real.log (↑M / 4) / (2 * Real.pi) ≤
+    ∫ (x : ι → ℝ), Concentration.maximal M μ k w (Concentration.phase k x) ∂Concentration.iid ι Concentration.circle
+'Concentration.torus_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.norm_line.{u_1, u_2} {ι : Type u_1} [Fintype ι] {k : ι → ℤ} {M : ℕ} {H : Type u_2} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] {v : H} [Nonempty ι] [DecidableEq ι] (hk : k ≠ 0) (hm : 0 < M) (hv : ‖v‖ = 1) :
+  ∫ (x : ι → ℝ), ‖Concentration.lineField M k v x‖ ∂Concentration.iid ι Concentration.circle = 1
+'Concentration.norm_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.tested_on_ray.{u_2} {b : ℝ} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {v : H}
+  {W : H → ℝ} (hv : ‖v‖ = 1) {a : ℝ} (ha : 0 ≤ a) : Transfer.tested W b (a • v) = W v ^ b * a
+'Concentration.tested_on_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.smooth_line.{u_1, u_2} {ι : Type u_1} [Fintype ι] {H : Type u_2} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] (M : ℕ) (k : ι → ℤ) (w : ι → ℕ) (μ : MeasureTheory.Measure ℝ) (v : H)
+  (j : ℤ) (x : ι → ℝ) :
+  Concentration.smooth μ w j (Concentration.lineField M k v) x =
+    Concentration.average M μ k w j (Concentration.phase k x) • v
+'Concentration.smooth_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.observed_line.{u_1, u_2} {ι : Type u_1} [Fintype ι] {μ : MeasureTheory.Measure ℝ} {H : Type u_2}
+  [NormedAddCommGroup H] [InnerProductSpace ℝ H] {v : H} {W : H → ℝ} [CompleteSpace H]
+  [MeasureTheory.IsProbabilityMeasure μ] (hv : ‖v‖ = 1) (hW : 0 < W v) (M : ℕ) (k : ι → ℤ) (w : ι → ℕ) (b : ℝ)
+  (x : ι → ℝ) :
+  Concentration.observedMax μ w W b (Concentration.lineField M k v) x =
+    W v ^ b * Concentration.maximal M μ k w (Concentration.phase k x)
+'Concentration.observed_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.weighted_mass.{u_1, u_2} {ι : Type u_1} [Fintype ι] {k : ι → ℤ} {w : ι → ℕ} {μ : MeasureTheory.Measure ℝ}
+  {M Λ : ℕ} {c : ℝ} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {v : H} {W : H → ℝ} [CompleteSpace H]
+  [MeasureTheory.IsProbabilityMeasure μ] [Nonempty ι] [DecidableEq ι] (hk : k ≠ 0) (hw : ∀ (i : ι), 0 < w i)
+  (hl : ∀ (i : ι), w i ≤ Λ) (hm : 4 ≤ M) (hv : ‖v‖ = 1) (hW : 0 < W v) (b : ℝ) (hc : 0 < c)
+  (law : Concentration.LocalMass μ c) :
+  ∫ (x : ι → ℝ), ‖Concentration.lineField M k v x‖ ∂Concentration.iid ι Concentration.circle = 1 ∧
+    0 < Concentration.boxProbability μ (Fintype.card ι) ∧
+      W v ^ b * (Concentration.boxProbability μ (Fintype.card ι) * c / 2 ^ Λ * Real.log (↑M / 4) / (2 * Real.pi)) ≤
+        ∫ (x : ι → ℝ),
+          Concentration.observedMax μ w W b (Concentration.lineField M k v) x ∂Concentration.iid ι Concentration.circle
+'Concentration.weighted_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.weighted_log.{u_1, u_2} {ι : Type u_1} [Fintype ι] {k : ι → ℤ} {w : ι → ℕ} {μ : MeasureTheory.Measure ℝ}
+  {M Λ : ℕ} {c : ℝ} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {v : H} {W : H → ℝ} [CompleteSpace H]
+  [MeasureTheory.IsProbabilityMeasure μ] [Nonempty ι] [DecidableEq ι] (hk : k ≠ 0) (hw : ∀ (i : ι), 0 < w i)
+  (hl : ∀ (i : ι), w i ≤ Λ) (hm : 4 ≤ M) (hv : ‖v‖ = 1) (hW : 0 < W v) (b : ℝ) (hc : 0 < c) {ρ : ℝ → ENNReal}
+  (hμ : μ = MeasureTheory.volume.withDensity ρ)
+  (hρ : ∀ᵐ (z : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc (-3) 3), ENNReal.ofReal c ≤ ρ z) :
+  ∫ (x : ι → ℝ), ‖Concentration.lineField M k v x‖ ∂Concentration.iid ι Concentration.circle = 1 ∧
+    0 < Concentration.boxProbability μ (Fintype.card ι) ∧
+      W v ^ b * (Concentration.boxProbability μ (Fintype.card ι) * c / 2 ^ Λ * Real.log (↑M / 4) / (2 * Real.pi)) ≤
+        ∫ (x : ι → ℝ),
+          Concentration.observedMax μ w W b (Concentration.lineField M k v) x ∂Concentration.iid ι Concentration.circle
+'Concentration.weighted_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.localMass_conv {q ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure q]
+  [MeasureTheory.IsProbabilityMeasure ν] {f : ℝ → ℝ}
+  (hq : q = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (f x)) (hf : Continuous f)
+  (hp : ∀ (x : ℝ), 0 < f x) : ∃ c, 0 < c ∧ Concentration.LocalMass (q.conv ν) c
+'Concentration.localMass_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.measurable_dyadic.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {X : ℕ → Ω → ℝ}
+  (h : ∀ (n : ℕ), Measurable (X n)) : Measurable (Concentration.dyadic X)
+'Concentration.measurable_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.dyadic_summable.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {X : ℕ → Ω → ℝ}
+  {q : MeasureTheory.Measure ℝ} (hx : ∀ (n : ℕ), MeasureTheory.MeasurePreserving (X n) P q)
+  (hi : MeasureTheory.Integrable id q) : ∀ᵐ (x : Ω) ∂P, Summable fun n => ‖(1 / 2) ^ n * X n x‖
+'Concentration.dyadic_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.dyadic_split.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {X : ℕ → Ω → ℝ}
+  {q : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure P]
+  (hx : ∀ (n : ℕ), MeasureTheory.MeasurePreserving (X n) P q) (hi : MeasureTheory.Integrable id q)
+  (ind : ProbabilityTheory.iIndepFun X P) :
+  ∃ ν, MeasureTheory.IsProbabilityMeasure ν ∧ MeasureTheory.Measure.map (Concentration.dyadic X) P = q.conv ν
+'Concentration.dyadic_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.dyadic_local.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X : ℕ → Ω → ℝ} {q γ η : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsProbabilityMeasure γ] [MeasureTheory.IsProbabilityMeasure η] {f : ℝ → ℝ}
+  (hx : ∀ (n : ℕ), MeasureTheory.MeasurePreserving (X n) P q) (hi : MeasureTheory.Integrable id q)
+  (ind : ProbabilityTheory.iIndepFun X P) (law : q = γ.conv η)
+  (hγ : γ = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (f x)) (hf : Continuous f)
+  (hp : ∀ (x : ℝ), 0 < f x) :
+  ∃ c, 0 < c ∧ Concentration.LocalMass (MeasureTheory.Measure.map (Concentration.dyadic X) P) c
+'Concentration.dyadic_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.dyadic_log.{u_1, u_2, u_3} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X : ℕ → Ω → ℝ} {q γ η : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsProbabilityMeasure γ] [MeasureTheory.IsProbabilityMeasure η] {f : ℝ → ℝ} {ι : Type u_2} [Fintype ι]
+  [Nonempty ι] [DecidableEq ι] {k : ι → ℤ} {w : ι → ℕ} {Λ : ℕ} {H : Type u_3} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] [CompleteSpace H] {v : H} {W : H → ℝ}
+  (hx : ∀ (n : ℕ), MeasureTheory.MeasurePreserving (X n) P q) (hi : MeasureTheory.Integrable id q)
+  (ind : ProbabilityTheory.iIndepFun X P) (law : q = γ.conv η)
+  (hγ : γ = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (f x)) (hf : Continuous f)
+  (hp : ∀ (x : ℝ), 0 < f x) (hk : k ≠ 0) (hw : ∀ (i : ι), 0 < w i) (hl : ∀ (i : ι), w i ≤ Λ) (hv : ‖v‖ = 1)
+  (hW : 0 < W v) (b : ℝ) :
+  ∃ A,
+    0 < A ∧
+      ∀ (M : ℕ),
+        4 ≤ M →
+          ∫ (x : ι → ℝ), ‖Concentration.lineField M k v x‖ ∂Concentration.iid ι Concentration.circle = 1 ∧
+            A * Real.log (↑M / 4) ≤
+              ∫ (x : ι → ℝ),
+                Concentration.observedMax (MeasureTheory.Measure.map (Concentration.dyadic X) P) w W b
+                  (Concentration.lineField M k v) x ∂Concentration.iid ι Concentration.circle
+'Concentration.dyadic_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.phase_smul.{u_1} {ι : Type u_1} [Fintype ι] (m : ℤ) (k : ι → ℤ) (x : ι → ℝ) :
+  Concentration.phase (m • k) x = ↑m * Concentration.phase k x
+'Concentration.phase_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.expansion.{u_1, u_2} {ι : Type u_1} [Fintype ι] {H : Type u_2} [NormedAddCommGroup H]
+  [InnerProductSpace ℝ H] (M : ℕ) (k : ι → ℤ) (v : H) :
+  Concentration.lineField M k v =
+    (↑M)⁻¹ • ∑ a ∈ Finset.range M, ∑ b ∈ Finset.range M, fun x => Real.cos (Concentration.phase ((↑a - ↑b) • k) x) • v
+'Concentration.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.line_in_cosines.{u_1, u_2, u_3} {ι : Type u_1} [Fintype ι] {k : ι → ℤ} {M N K : ℕ} {H : Type u_2}
+  [NormedAddCommGroup H] [InnerProductSpace ℝ H] {v : H} {G : Type u_3} [AddCommGroup G] [Module ℝ G]
+  {A : (ι → ℤ) → H →ₗ[ℝ] G} (along : ∀ (m : ℤ), m ≠ 0 → (A (m • k)) v = 0) (hk : ∀ (i : ι), (k i).natAbs ≤ K)
+  (size : M * K ≤ N) : Concentration.lineField M k v ∈ Concentration.cosines A N
+'Concentration.line_in_cosines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.degree_log {N K : ℕ} (hk : 0 < K) (hn : (8 * K) ^ 2 ≤ N) :
+  4 ≤ N / K ∧ Real.log ↑N ≤ 2 * Real.log (↑(N / K) / 4)
+'Concentration.degree_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.line_obstruction.{u_1, u_2, u_3, u_4} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X : ℕ → Ω → ℝ} {q γ η : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsProbabilityMeasure γ] [MeasureTheory.IsProbabilityMeasure η] {f : ℝ → ℝ} {ι : Type u_2} [Fintype ι]
+  [Nonempty ι] [DecidableEq ι] {k : ι → ℤ} {w : ι → ℕ} {H : Type u_3} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [CompleteSpace H] {v : H} {W : H → ℝ} {G : Type u_4} [AddCommGroup G] [Module ℝ G] {A : (ι → ℤ) → H →ₗ[ℝ] G}
+  (hx : ∀ (n : ℕ), MeasureTheory.MeasurePreserving (X n) P q) (hi : MeasureTheory.Integrable id q)
+  (ind : ProbabilityTheory.iIndepFun X P) (law : q = γ.conv η)
+  (hγ : γ = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (f x)) (hf : Continuous f)
+  (hp : ∀ (x : ℝ), 0 < f x) (hk : k ≠ 0) (hw : ∀ (i : ι), 0 < w i) (hv : ‖v‖ = 1) (hW : 0 < W v)
+  (along : ∀ (m : ℤ), m ≠ 0 → (A (m • k)) v = 0) (b : ℝ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (N : ℕ),
+        (8 * Finset.univ.sup fun i => (k i).natAbs) ^ 2 ≤ N →
+          ∃ U ∈ Concentration.cosines A N,
+            ∫ (x : ι → ℝ), ‖U x‖ ∂Concentration.iid ι Concentration.circle = 1 ∧
+              C * Real.log ↑N ≤
+                ∫ (x : ι → ℝ),
+                  Concentration.observedMax (MeasureTheory.Measure.map (Concentration.dyadic X) P) w W b U
+                    x ∂Concentration.iid ι Concentration.circle
+'Concentration.line_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.synthesis.{u_1, u_2} {ι : Type u_1} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (s : Finset ι)
+  (x : ι → H) (a : ι → ℂ) (R : ℝ) (rows : ∀ i ∈ s, ∑ j ∈ s, ‖inner ℂ (x i) (x j)‖ ≤ R) :
+  ‖∑ i ∈ s, a i • x i‖ ^ 2 ≤ R * ∑ i ∈ s, ‖a i‖ ^ 2
+'Planar.synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.gram_bound.{u_1, u_2} {ι : Type u_1} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (s : Finset ι)
+  (ne : s.Nonempty) (x : ι → H) (u : H) (R : ℝ) (rows : ∀ i ∈ s, ∑ j ∈ s, ‖inner ℂ (x i) (x j)‖ ≤ R) :
+  ∑ i ∈ s, ‖inner ℂ (x i) u‖ ^ 2 ≤ R * ‖u‖ ^ 2
+'Planar.gram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.characters.{u_1, u_2} {ι : Type u_1} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (s : Finset ι)
+  (x : ι → H) (u : H) (m : ℝ) (hu : ‖u‖ ^ 2 = m) (diag : ∀ i ∈ s, ‖x i‖ ^ 2 = m)
+  (off : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ↑s.card * ‖inner ℂ (x i) (x j)‖ ≤ m) : ∑ i ∈ s, ‖inner ℂ (x i) u‖ ^ 2 ≤ 2 * m ^ 2
+'Planar.characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.modulus_arms.{u_1} {ι : Type u_1} (s : Finset ι) (z : ι → ℂ) (y a : ℝ) (ha : 0 ≤ a)
+  (sep : ∀ i ∈ s, 1 ≤ ||y| - ‖z i‖ * a|) : 1 ≤ ‖∏ i ∈ s, (↑y - z i * ↑a)‖
+'Planar.modulus_arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.collision_ratio (g : ℝ → ℝ) (x m q t : ℝ) (hx : 0 < x) (hm : 0 < m) (ht1 : t ≤ 1) (growth : m * x ≤ g x - 1)
+  (err : |g x - q| ≤ m * (t / 10) * x) : 1 < q
+'Planar.collision_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.inverse_stability (g : ℝ → ℝ) (x u m q t : ℝ) (hx : 0 < x) (hu : 0 < u) (hm : 0 < m) (ht : 0 < t) (ht1 : t ≤ 1)
+  (inverse : g u = q) (slope : m * |x - u| ≤ |g x - g u|) (err : |g x - q| ≤ m * (t / 10) * x) :
+  |Real.log (1 + 1 / x) - Real.log (1 + 1 / u)| ≤ t
+'Planar.inverse_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.separation_lower (u X t : ℝ) (hu : 0 < u) (huX : u ≤ X) (ht : 0 < t) (small : 10 * t * (1 + X) ≤ 1) :
+  10 * t ≤ Real.log (1 + 1 / u)
+'Planar.separation_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.forbidden_bins (a b l t : ℝ) (ht : 0 < t) (hl : 10 * t ≤ l) (dist : |a - b - l| ≤ t) :
+  have k := ⌊a / t⌋ - ⌊b / t⌋;
+  0 < k ∧ |↑k - l / t| ≤ 2
+'Planar.forbidden_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.weak_layers.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] (H : Ω → ℝ) (n : ℕ) (B : ℝ) (meas : Measurable H)
+  (integ : MeasureTheory.Integrable H μ) (cap : ∀ (x : Ω), H x ≤ B)
+  (weak : ∀ (k : ℕ), 2 ^ k * μ.real {x | 2 ^ k < H x} ≤ 1)
+  (square : ∀ (k : ℕ), (2 ^ k) ^ 2 * μ.real {x | 2 ^ k < H x} ≤ 2 ^ n) : ∫ (x : Ω), H x ∂μ ≤ ↑n + 3
+'Planar.weak_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.near_cost (r t : ℝ) (hr : 0 < r) (ht : 0 < t) (ht1 : t ≤ 1) (htr : t ≤ 2 * r) :
+  (1 - Real.log r) / (1 - Real.log t) ≤ 2
+'Planar.near_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.power_cost (r b : ℝ) (hr : 0 < r) (hr1 : r ≤ 1) (hb : 0 < b) : r ^ b * (1 - Real.log r) ≤ 1 + 1 / b
+'Planar.power_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running.step {x y M : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x ≤ M) :
+  max M y + y ^ 2 / max M y ≤ M + x ^ 2 / M + 2 * (x / M) * (y - x) + 4 * (√y - √x) ^ 2
+'Running.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running.maximum_le.{u_1} {Ω : Type u_1} {X : ℕ → Ω → ℝ} {n : ℕ} (ω : Ω) {c : ℝ} :
+  Running.maximum X n ω ≤ c ↔ ∀ j ≤ n, X j ω ≤ c
+'Running.maximum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running.pathwise.{u_1} {Ω : Type u_1} {X : ℕ → Ω → ℝ} {n : ℕ} (ω : Ω) (h0 : ∀ i ≤ n, 0 ≤ X i ω) :
+  Running.maximum X n ω + X n ω ^ 2 / Running.maximum X n ω ≤
+    2 * X 0 ω +
+      ∑ i ∈ Finset.range n,
+        (2 * (X i ω / Running.maximum X i ω * (X (i + 1) ω - X i ω)) + 4 * (√(X (i + 1) ω) - √(X i ω)) ^ 2)
+'Running.pathwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running.maximum_integrable.{u_1} {Ω : Type u_1} {X : ℕ → Ω → ℝ} {n : ℕ} {m₀ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} (hi : ∀ i ≤ n, MeasureTheory.Integrable (X i) μ) :
+  MeasureTheory.Integrable (Running.maximum X n) μ
+'Running.maximum_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running.integral_maximum.{u_1} {Ω : Type u_1} {X : ℕ → Ω → ℝ} {n : ℕ} {m₀ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} {ℱ : MeasureTheory.Filtration ℕ m₀} [MeasureTheory.SigmaFiniteFiltration μ ℱ]
+  (ha : ∀ i ≤ n, MeasureTheory.StronglyMeasurable (X i)) (hi : ∀ i ≤ n, MeasureTheory.Integrable (X i) μ)
+  (h0 : ∀ i ≤ n, ∀ᵐ (ω : Ω) ∂μ, 0 ≤ X i ω) :
+  ∫ (ω : Ω), Running.maximum X n ω ∂μ ≤
+    2 * ∫ (ω : Ω), X 0 ω ∂μ + 2 * ∑ i ∈ Finset.range n, ∫ (ω : Ω), |μ[X (i + 1) - X i | ↑ℱ i] ω| ∂μ +
+      4 * ∑ i ∈ Finset.range n, ∫ (ω : Ω), (√(X (i + 1) ω) - √(X i ω)) ^ 2 ∂μ
+'Running.integral_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running.guard_lower {a x : ℝ} (hx : 0 ≤ x) : (x - a) ^ 2 ≤ 2 * Running.guardValue a x
+'Running.guard_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running.guard_bounded {a x : ℝ} (ha : 0 ≤ a) : |Running.guardSlope a x| ≤ 1
+'Running.guard_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running.guard_step {a x y : ℝ} (ha : 0 ≤ a) :
+  Running.guardValue a y ≤ Running.guardValue a x + Running.guardSlope a x * (y ^ 2 - x ^ 2) + 2 * (y - x) ^ 2
+'Running.guard_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running.bridge_pathwise.{u_1} {Ω : Type u_1} {X : ℕ → Ω → ℝ} {n : ℕ} (ω : Ω) (h0 : ∀ i ≤ n, 0 ≤ X i ω) :
+  (√(X n ω) - √(X 0 ω)) ^ 2 ≤
+    ∑ i ∈ Finset.range n,
+      (2 * (Running.guardSlope √(X 0 ω) √(X i ω) * (X (i + 1) ω - X i ω)) + 4 * (√(X (i + 1) ω) - √(X i ω)) ^ 2)
+'Running.bridge_pathwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running.integral_bridge.{u_1} {Ω : Type u_1} {X : ℕ → Ω → ℝ} {n : ℕ} {m₀ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} {ℱ : MeasureTheory.Filtration ℕ m₀} [MeasureTheory.SigmaFiniteFiltration μ ℱ]
+  (ha : ∀ i ≤ n, MeasureTheory.StronglyMeasurable (X i)) (hi : ∀ i ≤ n, MeasureTheory.Integrable (X i) μ)
+  (h0 : ∀ i ≤ n, ∀ᵐ (ω : Ω) ∂μ, 0 ≤ X i ω) :
+  ∫ (ω : Ω), (√(X n ω) - √(X 0 ω)) ^ 2 ∂μ ≤
+    2 * ∑ i ∈ Finset.range n, ∫ (ω : Ω), |μ[X (i + 1) - X i | ↑ℱ i] ω| ∂μ +
+      4 * ∑ i ∈ Finset.range n, ∫ (ω : Ω), (√(X (i + 1) ω) - √(X i ω)) ^ 2 ∂μ
+'Running.integral_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChoosePeaks.disjoint.{u_1} {Ω : Type u_1} (s : Finset ℕ) (H G : ℕ → Ω → ℝ) (c : ℝ) :
+  (↑s).PairwiseDisjoint (ChoosePeaks.keep s H G c)
+'ChoosePeaks.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChoosePeaks.previous_error.{u_1, u_2} {Ω : Type u_1} {s : Finset ℕ} {H G : ℕ → Ω → ℝ} {c : ℝ} {E : Type u_2}
+  [NormedAddCommGroup E] (e : ℕ → Ω → E) {j : ℕ} {x : Ω} (hx : x ∈ ChoosePeaks.keep s H G c j)
+  (he : ∀ i ∈ s, i < j → ‖e i x‖ ≤ G i x) : ‖∑ i ∈ s with i < j, e i x‖ ≤ c * H j x
+'ChoosePeaks.previous_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChoosePeaks.pointwise.{u_1} {Ω : Type u_1} {s : Finset ℕ} {H G : ℕ → Ω → ℝ} {c : ℝ} (hc : 0 < c) (x : Ω)
+  (hH : ∀ i ∈ s, 0 ≤ H i x) (hG : ∀ i ∈ s, 0 ≤ G i x) {j : ℕ} (hj : j ∈ s) :
+  H j x ≤
+    (ChoosePeaks.keep s H G c j).indicator (H j) x + ∑ i ∈ s.erase j, √(H i x * H j x) +
+      (√c)⁻¹ * ∑ i ∈ s with i < j, √(G i x * H j x)
+'ChoosePeaks.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChoosePeaks.measurable.{u_1} {Ω : Type u_1} {s : Finset ℕ} {H G : ℕ → Ω → ℝ} [MeasurableSpace Ω]
+  (mH : ∀ i ∈ s, Measurable (H i)) (mG : ∀ i ∈ s, Measurable (G i)) (c : ℝ) {j : ℕ} (hj : j ∈ s) :
+  MeasurableSet (ChoosePeaks.keep s H G c j)
+'ChoosePeaks.measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChoosePeaks.retained.{u_1} {Ω : Type u_1} {s : Finset ℕ} {H G : ℕ → Ω → ℝ} {c : ℝ} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} (hc : 0 < c) (hH : ∀ i ∈ s, ∀ (x : Ω), 0 ≤ H i x) (hG : ∀ i ∈ s, ∀ (x : Ω), 0 ≤ G i x)
+  (mH : ∀ i ∈ s, Measurable (H i)) (mG : ∀ i ∈ s, Measurable (G i)) (iH : ∀ i ∈ s, MeasureTheory.Integrable (H i) μ)
+  (iG : ∀ i ∈ s, MeasureTheory.Integrable (G i) μ) :
+  ∑ j ∈ s, ∫ (x : Ω), H j x ∂μ - ∑ j ∈ s, ∑ i ∈ s.erase j, ∫ (x : Ω), √(H i x * H j x) ∂μ -
+      (√c)⁻¹ * ∑ j ∈ s, ∑ i ∈ s with i < j, ∫ (x : Ω), √(G i x * H j x) ∂μ ≤
+    ∑ j ∈ s, ∫ (x : Ω) in ChoosePeaks.keep s H G c j, H j x ∂μ
+'ChoosePeaks.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+FilterSteps.one_step (η : ℝ) (h0 : 0 ≤ η) (h1 : η < 1) (u : ℕ → ℝ) (i m : ℕ) (hi : i ≤ m) :
+  (1 - η) * ∑ k ∈ Finset.Ico i m, |u k| ≤ ∑ k ∈ Finset.Ico i m, |FilterSteps.step η u k| + |u m|
+'FilterSteps.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FilterSteps.backwards (r : List ℝ) (hr : ∀ η ∈ r, 0 ≤ η ∧ η < 1) (y : ℕ → ℝ) (i m : ℕ) (hi : i ≤ m) :
+  ∑ k ∈ Finset.Ico i m, |y k - y (k + 1)| ≤
+    FilterSteps.cost r *
+      (∑ k ∈ Finset.Ico i m, |FilterSteps.cascade (1 :: r) y k| + ∑ k ∈ Finset.Ico m (m + r.length), |y k - y (k + 1)|)
+'FilterSteps.backwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+FilterSteps.paired_bound (r : List ℝ) (hr : ∀ η ∈ r, 0 ≤ η ∧ η < 1) (y y' : ℕ → ℝ) (i m : ℕ) (hi : i ≤ m) (U : ℕ → ℝ)
+  (V : ℝ) (force : ∀ k ∈ Finset.Ico i m, |FilterSteps.cascade (1 :: r) y k| + |FilterSteps.cascade (1 :: r) y' k| ≤ U k)
+  (tail : ∀ k ∈ Finset.Ico m (m + r.length), |y k - y (k + 1)| + |y' k - y' (k + 1)| ≤ V) (last : |y m - y' m| ≤ V) :
+  |y i - y m| + |y' i - y' m| + |y m - y' m| ≤ FilterSteps.cost r * (∑ k ∈ Finset.Ico i m, U k + ↑r.length * V) + V
+'FilterSteps.paired_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FilterSteps.dyadic_valid (a p : ℕ) (ha : 0 < a) (hp : 2 ≤ p) (he : p % 2 = 0) :
+  (FilterSteps.dyadic a p).length + 1 = p ∧ ∀ η ∈ FilterSteps.dyadic a p, 0 ≤ η ∧ η < 1
+'FilterSteps.dyadic_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+FilterSteps.dyadic_mode (r : List ℝ) (d k : ℕ) (c : ℝ) :
+  FilterSteps.cascade r (fun j => c * (2 ^ j) ^ d) k = FilterSteps.symbol r (2 ^ d) * (c * (2 ^ k) ^ d)
+'FilterSteps.dyadic_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+FilterSteps.taylor (a p d : ℕ) (ha : 0 < a) (he : p % 2 = 0) (hd : d ≤ p + 2 * a - 2) (x y : ℝ)
+  (even : d % 2 = 0 → x = y) (odd : d % 2 = 1 → d < 2 * a - 1 → x = 0 ∧ y = 0) :
+  have w := FilterSteps.symbol (1 :: FilterSteps.dyadic a p) (2 ^ d);
+  (d < p → w * x = 0 ∧ w * y = 0) ∧ w * x = w * y
+'FilterSteps.taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Angular.moving.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (D : ℕ → V →ₗ[ℝ] ℝ) (L : ℕ → V) (n : ℕ) :
+  (D 0) (L 0) =
+    ∑ k ∈ Finset.range n, (D k) (L k - L (k + 1)) + ∑ k ∈ Finset.range n, (D k - D (k + 1)) (L (k + 1)) + (D n) (L n)
+'Angular.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerGaps.radial {p r a : ℝ} (hp : 1 ≤ p) (hr : 0 ≤ r) (ha : 0 ≤ a) :
+  r * (r ^ ((p - 1) / 2) - a ^ ((p - 1) / 2)) ^ 2 ≤ PowerGaps.gap p r a
+'PowerGaps.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerGaps.half_power {p r a : ℝ} (hp : 1 ≤ p) (hp' : p ≤ 2) (hr : 0 ≤ r) (ha : 0 ≤ a) :
+  (p - 1) * (r ^ (p / 2) - a ^ (p / 2)) ^ 2 ≤ PowerGaps.gap p r a
+'PowerGaps.half_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerGaps.directed_sharp {p r a : ℝ} (hp : 1 ≤ p) (hr : 0 ≤ r) (ha : 0 ≤ a) {c : ℝ} (hc : |c| ≤ 2) :
+  r ^ p * c ^ 2 ≤ p * r * a ^ (p - 1) * c ^ 2 + 4 * PowerGaps.gap p r a
+'PowerGaps.directed_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerGaps.directed_optimal {p : ℝ} (hp : 1 < p) {b k : ℝ}
+  (bound :
+    ∀ (r a c : ℝ), 0 ≤ r → 0 ≤ a → |c| ≤ 2 → r ^ p * c ^ 2 ≤ b * r * a ^ (p - 1) * c ^ 2 + k * PowerGaps.gap p r a) :
+  4 ≤ k ∧ (k = 4 → p ≤ b)
+'PowerGaps.directed_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerGaps.directed {p r a : ℝ} (hp : 1 ≤ p) (hp' : p ≤ 2) (hr : 0 ≤ r) (ha : 0 ≤ a) {c : ℝ} (hc : |c| ≤ 2) :
+  r ^ p * c ^ 2 ≤ 2 * r * a ^ (p - 1) * c ^ 2 + 8 * PowerGaps.gap p r a
+'PowerGaps.directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OverlapPower.hit_measurable.{u_1} {Ω : Type u_1} {P N : ℕ → Ω → ℝ} {m : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m} (hP : MeasureTheory.Submartingale P ℱ μ) (hN : MeasureTheory.Submartingale N ℱ μ)
+  (n : ℕ) : MeasurableSet (OverlapPower.hit P N n)
+'OverlapPower.hit_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+OverlapPower.overlap_add_compl.{u_1} {Ω : Type u_1} {P N : ℕ → Ω → ℝ} {m : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} {ℱ : MeasureTheory.Filtration ℕ m} [MeasureTheory.SigmaFiniteFiltration μ ℱ]
+  (hP : MeasureTheory.Submartingale P ℱ μ) (hN : MeasureTheory.Submartingale N ℱ μ) (n : ℕ) :
+  ∫ (ω : Ω) in OverlapPower.hit P N n, P n ω ∂μ + ∫ (ω : Ω) in (OverlapPower.hit P N n)ᶜ, N n ω ∂μ ≤
+    ∫ (ω : Ω), min (P 0 ω) (N 0 ω) ∂μ + (∫ (ω : Ω), P n ω ∂μ - ∫ (ω : Ω), P 0 ω ∂μ) +
+      (∫ (ω : Ω), N n ω ∂μ - ∫ (ω : Ω), N 0 ω ∂μ)
+'OverlapPower.overlap_add_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+OverlapPower.overlap.{u_1} {Ω : Type u_1} {P N : ℕ → Ω → ℝ} {m : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m} [MeasureTheory.SigmaFiniteFiltration μ ℱ] (hP : MeasureTheory.Submartingale P ℱ μ)
+  (hN : MeasureTheory.Submartingale N ℱ μ) (n : ℕ) (hn : ∀ᵐ (ω : Ω) ∂μ, ω ∉ OverlapPower.hit P N n → 0 ≤ N n ω) :
+  ∫ (ω : Ω) in OverlapPower.hit P N n, P n ω ∂μ ≤
+    ∫ (ω : Ω), min (P 0 ω) (N 0 ω) ∂μ + (∫ (ω : Ω), P n ω ∂μ - ∫ (ω : Ω), P 0 ω ∂μ) +
+      (∫ (ω : Ω), N n ω ∂μ - ∫ (ω : Ω), N 0 ω ∂μ)
+'OverlapPower.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveTests.test_decomposition_fin.{u_1, u_2} {Ω : Type u_1} {m₀ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m₀} {w : ℕ → Ω → ℝ} {n : ℕ} {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [CompleteSpace E] {F : Ω → E} [MeasureTheory.SigmaFiniteFiltration μ ℱ]
+  (hf : MeasureTheory.Integrable F μ) (ha : ∀ i ≤ n, MeasureTheory.StronglyMeasurable (w i))
+  (hi : ∀ i ≤ n, MeasureTheory.Integrable (PositiveTests.increment w i • F) μ) :
+  ∫ (ω : Ω), w n ω • F ω ∂μ = ∑ i ∈ Finset.range (n + 1), ∫ (ω : Ω), PositiveTests.increment w i ω • μ[F | ↑ℱ i] ω ∂μ
+'PositiveTests.test_decomposition_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveTests.positive_test_fin.{u_1, u_2} {Ω : Type u_1} {m₀ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m₀} {w : ℕ → Ω → ℝ} {n : ℕ} {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [CompleteSpace E] {F : Ω → E} [MeasureTheory.SigmaFiniteFiltration μ ℱ]
+  (hf : MeasureTheory.Integrable F μ) (ha : ∀ i ≤ n, MeasureTheory.StronglyMeasurable (w i)) {B : ℕ → ℝ}
+  (hb : ∀ i ≤ n, ∀ᵐ (ω : Ω) ∂μ, 0 ≤ PositiveTests.increment w i ω ∧ PositiveTests.increment w i ω ≤ B i) {e : E}
+  (he : ‖e‖ ≤ 1) (heF : inner ℝ e (∫ (ω : Ω), F ω ∂μ) = ‖∫ (ω : Ω), F ω ∂μ‖) :
+  0 ≤ PositiveTests.gap e (∫ (ω : Ω), w n ω • F ω ∂μ) ∧
+    PositiveTests.gap e (∫ (ω : Ω), w n ω • F ω ∂μ) ≤
+      ∑ i ∈ Finset.range (n + 1), B i * (∫ (ω : Ω), ‖μ[F | ↑ℱ i] ω‖ ∂μ - ‖∫ (ω : Ω), F ω ∂μ‖)
+'PositiveTests.positive_test_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveTests.test_decomposition.{u_1, u_2} {Ω : Type u_1} {m₀ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m₀} {w : ℕ → Ω → ℝ} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [CompleteSpace E] {F : Ω → E} [MeasureTheory.SigmaFiniteFiltration μ ℱ] {W : Ω → ℝ}
+  (hf : MeasureTheory.Integrable F μ) (hw : MeasureTheory.Integrable (W • F) μ)
+  (ha : ∀ (i : ℕ), MeasureTheory.StronglyMeasurable (w i))
+  (h0 : ∀ (i : ℕ), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ PositiveTests.increment w i ω)
+  (hl : ∀ᵐ (ω : Ω) ∂μ, Filter.Tendsto (fun n => w n ω) Filter.atTop (nhds (W ω))) :
+  HasSum (fun i => ∫ (ω : Ω), PositiveTests.increment w i ω • μ[F | ↑ℱ i] ω ∂μ) (∫ (ω : Ω), W ω • F ω ∂μ)
+'PositiveTests.test_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveTests.positive_test.{u_1, u_2} {Ω : Type u_1} {m₀ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m₀} {w : ℕ → Ω → ℝ} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [CompleteSpace E] {F : Ω → E} [MeasureTheory.SigmaFiniteFiltration μ ℱ] {W : Ω → ℝ}
+  (hf : MeasureTheory.Integrable F μ) (ha : ∀ (i : ℕ), MeasureTheory.StronglyMeasurable (w i))
+  (hl : ∀ᵐ (ω : Ω) ∂μ, Filter.Tendsto (fun n => w n ω) Filter.atTop (nhds (W ω))) {B : ℕ → ℝ} (hB : Summable B)
+  (hB0 : ∀ (i : ℕ), 0 ≤ B i)
+  (hb : ∀ (i : ℕ), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ PositiveTests.increment w i ω ∧ PositiveTests.increment w i ω ≤ B i) {e : E}
+  (he : ‖e‖ ≤ 1) (heF : inner ℝ e (∫ (ω : Ω), F ω ∂μ) = ‖∫ (ω : Ω), F ω ∂μ‖) :
+  0 ≤ PositiveTests.gap e (∫ (ω : Ω), W ω • F ω ∂μ) ∧
+    PositiveTests.gap e (∫ (ω : Ω), W ω • F ω ∂μ) ≤
+      ∑' (i : ℕ), B i * (∫ (ω : Ω), ‖μ[F | ↑ℱ i] ω‖ ∂μ - ‖∫ (ω : Ω), F ω ∂μ‖)
+'PositiveTests.positive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveTests.dyadic_test.{u_1, u_2} {Ω : Type u_1} {m₀ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m₀} {w : ℕ → Ω → ℝ} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [CompleteSpace E] {F : Ω → E} [MeasureTheory.SigmaFiniteFiltration μ ℱ] {W : Ω → ℝ}
+  (hf : MeasureTheory.Integrable F μ) (ha : ∀ (i : ℕ), MeasureTheory.StronglyMeasurable (w i))
+  (hl : ∀ᵐ (ω : Ω) ∂μ, Filter.Tendsto (fun n => w n ω) Filter.atTop (nhds (W ω))) {C : ℝ} (hC : 0 ≤ C)
+  (hb :
+    ∀ (i : ℕ), ∀ᵐ (ω : Ω) ∂μ, 0 ≤ PositiveTests.increment w i ω ∧ PositiveTests.increment w i ω ≤ C * (1 / 2) ^ (i + 1))
+  {e : E} (he : ‖e‖ = 1) (heF : inner ℝ e (∫ (ω : Ω), F ω ∂μ) = ‖∫ (ω : Ω), F ω ∂μ‖) :
+  have V := ∫ (ω : Ω), W ω • F ω ∂μ;
+  have M := ‖∫ (ω : Ω), F ω ∂μ‖;
+  have Δ := ∑' (i : ℕ), (1 / 2) ^ (i + 1) * (∫ (ω : Ω), ‖μ[F | ↑ℱ i] ω‖ ∂μ - M);
+  0 ≤ Δ ∧
+    ‖V‖ ≤ C * (M + Δ) ∧
+      0 ≤ PositiveTests.gap e V ∧ PositiveTests.gap e V ≤ C * Δ ∧ ‖V - inner ℝ e V • e‖ ^ 2 ≤ 2 * ‖V‖ * (C * Δ)
+'PositiveTests.dyadic_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveTests.delayed_test.{u_1, u_2} {Ω : Type u_1} {m₀ : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {ℱ : MeasureTheory.Filtration ℕ m₀} {w : ℕ → Ω → ℝ} {E : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [CompleteSpace E] {F : Ω → E} [MeasureTheory.SigmaFiniteFiltration μ ℱ] {W : Ω → ℝ}
+  (hf : MeasureTheory.Integrable F μ) (d : ℕ) (ha : ∀ (i : ℕ), MeasureTheory.StronglyMeasurable (w i))
+  (hl : ∀ᵐ (ω : Ω) ∂μ, Filter.Tendsto (fun n => w n ω) Filter.atTop (nhds (W ω))) {C : ℝ} (hC : 0 ≤ C)
+  (hinit : ∀ᵐ (ω : Ω) ∂μ, 0 ≤ w d ω ∧ w d ω ≤ C * (1 / 2))
+  (hb :
+    ∀ (i : ℕ),
+      ∀ᵐ (ω : Ω) ∂μ,
+        0 ≤ PositiveTests.increment w (d + i + 1) ω ∧ PositiveTests.increment w (d + i + 1) ω ≤ C * (1 / 2) ^ (i + 2))
+  {e : E} (he : ‖e‖ = 1) (heF : inner ℝ e (∫ (ω : Ω), F ω ∂μ) = ‖∫ (ω : Ω), F ω ∂μ‖) :
+  have V := ∫ (ω : Ω), W ω • F ω ∂μ;
+  have M := ‖∫ (ω : Ω), F ω ∂μ‖;
+  have Δ := ∑' (i : ℕ), (1 / 2) ^ (i + 1) * (∫ (ω : Ω), ‖μ[F | ↑ℱ (d + i)] ω‖ ∂μ - M);
+  0 ≤ Δ ∧
+    ‖V‖ ≤ C * (M + Δ) ∧
+      0 ≤ PositiveTests.gap e V ∧ PositiveTests.gap e V ≤ C * Δ ∧ ‖V - inner ℝ e V • e‖ ^ 2 ≤ 2 * ‖V‖ * (C * Δ)
+'PositiveTests.delayed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.area_add {f g : ℝ → ℝ} (hf : Continuous f) (hg : Continuous g) :
+  (Products.area fun x => f x + g x) = Products.area f + Products.area g
+'Products.area_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.area_lin {f g h : ℝ → ℝ} (a b c : ℝ) (hf : Continuous f) (hg : Continuous g) (hh : Continuous h) :
+  (Products.area fun x => a * f x + b * g x + c * h x) = a * Products.area f + b * Products.area g + c * Products.area h
+'Products.area_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.wave_cont (m : ℕ) (s : ℝ) : Continuous (Products.wave m s)
+'Products.wave_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration.continuous (M : ℕ) : Continuous (Concentration.fejer M)
+'Concentration.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.Band.const {d : ℕ} (hd : 0 < d) (c : ℝ) : Products.Band d fun x => c
+'Products.Band.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+Products.Band.add {d : ℕ} {f g : ℝ → ℝ} (hf : Products.Band d f) (hg : Products.Band d g) :
+  Products.Band d fun x => f x + g x
+'Products.Band.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Branching.depth.{u_1} {E : Type u_1} {w : E → ℝ} {B : E → E} {S : ℕ → E → E} {h : ℕ} {f : ℕ → E → ℝ} {F : ℕ → ℝ}
+  {M C : ℝ} (hh : 1 ≤ h) (hw : ∀ (x : E), 0 ≤ w x) (hB : ∀ (x : E), w (B x) ≤ w x / 8)
+  (hS : ∀ (k : ℕ) (x : E), w (S k x) ≤ (1 / 4) ^ h * w x / 2)
+  (hrec : ∀ (k : ℕ) (x : E), f k x ≤ f (k + 1) (B x) + f (k + h) (S k x) + w x * F k) (hM : 0 ≤ M)
+  (hbound : ∀ (k : ℕ) (x : E), f k x ≤ M * w x) (hF : ∀ (k : ℕ), 0 ≤ F k) (hC : ∀ (k : ℕ), F k ≤ C) (n k : ℕ) (x : E) :
+  f k x ≤ w x * ∑' (j : ℕ), (1 / 4) ^ j * F (k + j) + M * w x * (1 / 4) ^ n
+'Branching.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Branching.delayed.{u_1} {E : Type u_1} {w : E → ℝ} {B : E → E} {S : ℕ → E → E} {h : ℕ} {f : ℕ → E → ℝ} {F : ℕ → ℝ}
+  {M C : ℝ} (hh : 1 ≤ h) (hw : ∀ (x : E), 0 ≤ w x) (hB : ∀ (x : E), w (B x) ≤ w x / 8)
+  (hS : ∀ (k : ℕ) (x : E), w (S k x) ≤ (1 / 4) ^ h * w x / 2)
+  (hrec : ∀ (k : ℕ) (x : E), f k x ≤ f (k + 1) (B x) + f (k + h) (S k x) + w x * F k) (hM : 0 ≤ M)
+  (hbound : ∀ (k : ℕ) (x : E), f k x ≤ M * w x) (hF : ∀ (k : ℕ), 0 ≤ F k) (hC : ∀ (k : ℕ), F k ≤ C) (x : E) :
+  f 0 x ≤ w x * ∑' (k : ℕ), (1 / 4) ^ k * F k
+'Branching.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Annuli.inner {d : ℕ} {A C R S b c : ℝ} (hd : 2 ≤ d) (hC : 0 ≤ C) (hR : 0 < R) (hS : 0 ≤ S) (hRA : R ≤ A)
+  (hRS : R * S ≤ A) (hcs : c ^ 2 ≤ R ^ d * b) (hb : b * R ≤ C * A ^ 2) : c ^ 2 * S ≤ C * A ^ (d + 1)
+'Annuli.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Annuli.outer {d m : ℕ} {A C R S b c : ℝ} (hm : d < 2 * m) (hC : 0 ≤ C) (hA : 0 ≤ A) (hR : 0 < R) (hS : 0 ≤ S)
+  (hAR : A ≤ R) (hAS : A * S ≤ R) (hcs : c ^ 2 ≤ R ^ d * b) (hb : b * R ^ (2 * m) ≤ C * A ^ (2 * m + 1)) :
+  c ^ 2 * S ≤ C * A ^ (d + 1)
+'Annuli.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Annuli.shell_sum {d m : ℕ} {A C : ℝ} {b c : ℕ → ℝ} (hd : 2 ≤ d) (hm : d < 2 * m) (hA : 1 ≤ A) (hC : 0 ≤ C)
+  (hc : ∀ (l : ℕ), 0 ≤ c l) (hcs : ∀ (l : ℕ), c l ^ 2 ≤ (2 ^ l) ^ d * b l)
+  (hinner : ∀ (l : ℕ), 2 ^ l ≤ A → b l * 2 ^ l ≤ C * A ^ 2)
+  (houter : ∀ (l : ℕ), A < 2 ^ l → b l * (2 ^ l) ^ (2 * m) ≤ C * A ^ (2 * m + 1)) :
+  Summable c ∧ (∑' (l : ℕ), c l) ^ 2 ≤ 64 * C * A ^ (d + 1)
+'Annuli.shell_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Annuli.kernel_bound.{u_1, u_2} {d m : ℕ} {A C : ℝ} {Ω : Type u_1} {E : Type u_2} [MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [NormedAddCommGroup E] {K : Ω → E} {s : ℕ → Set Ω} {V : ℝ} (hd : 2 ≤ d) (hm : d < 2 * m)
+  (hA : 1 ≤ A) (hC : 0 ≤ C) (hV : 0 ≤ V) (hs : ∀ (l : ℕ), MeasurableSet (s l))
+  (hdisj : Pairwise (Function.onFun Disjoint s)) (hcover : ⋃ l, s l = Set.univ) (hfin : ∀ (l : ℕ), μ (s l) ≠ ⊤)
+  (hvol : ∀ (l : ℕ), μ.real (s l) ≤ V * (2 ^ l) ^ d) (hK : ∀ (l : ℕ), MeasureTheory.MemLp K 2 (μ.restrict (s l)))
+  (hinner : ∀ (l : ℕ), 2 ^ l ≤ A → (∫ (x : Ω) in s l, ‖K x‖ ^ 2 ∂μ) * 2 ^ l ≤ C * A ^ 2)
+  (houter : ∀ (l : ℕ), A < 2 ^ l → (∫ (x : Ω) in s l, ‖K x‖ ^ 2 ∂μ) * (2 ^ l) ^ (2 * m) ≤ C * A ^ (2 * m + 1)) :
+  MeasureTheory.Integrable K μ ∧ (∫ (x : Ω), ‖K x‖ ∂μ) ^ 2 ≤ 64 * (V * C) * A ^ (d + 1)
+'Annuli.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Centres.change_centre.{u_1, u_2} {G : Type u_1} {V : Type u_2} [MeasurableSpace G] [MeasurableSpace V] [AddCommGroup G]
+  [MeasurableAdd₂ G] {μ : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure μ] [μ.IsAddRightInvariant]
+  {ν : MeasureTheory.Measure V} [MeasureTheory.IsProbabilityMeasure ν] {s : V → G} (hs : Measurable s)
+  {F : G → V → ENNReal} (hF : Measurable (Function.uncurry F)) :
+  ∫⁻ (x : G), ∫⁻ (z : V), F (x + s z) z ∂ν ∂μ = ∫⁻ (a : G), ∫⁻ (z : V), F a z ∂ν ∂μ
+'Centres.change_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Centres.envelope.{u_2} {V : Type u_2} [MeasurableSpace V] {ν : MeasureTheory.Measure V} [AddCommGroup V]
+  [MeasurableAdd₂ V] {σ : MeasureTheory.Measure V} [σ.IsAddRightInvariant] {A L C : ENNReal} {K q : V → ENNReal}
+  (hν : ν ≤ L • σ) (hmass : ∫⁻ (u : V), K u ∂σ ≤ A) (hsupp : ∀ᵐ (z : V) ∂ν, ∀ (u : V), K u ≠ 0 → L ≤ C * q (u - z))
+  (v : V) : ∫⁻ (z : V), K (v + z) ∂ν ≤ C * A * q v
+'Centres.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Centres.integrated.{u_1, u_2} {G : Type u_1} {V : Type u_2} [MeasurableSpace G] [MeasurableSpace V] [AddCommGroup G]
+  [MeasurableAdd₂ G] {μ : MeasureTheory.Measure G} [MeasureTheory.IsProbabilityMeasure μ] [μ.IsAddRightInvariant]
+  {ν : MeasureTheory.Measure V} [AddCommGroup V] [MeasurableAdd₂ V] {σ : MeasureTheory.Measure V}
+  [σ.IsAddRightInvariant] {A L C : ENNReal} [MeasureTheory.IsProbabilityMeasure ν] [MeasureTheory.SFinite σ] {s : V → G}
+  (hs : Measurable s) {K R : G → V → ENNReal} {q : V → ENNReal} (hK : Measurable (Function.uncurry K))
+  (hR : Measurable (Function.uncurry R)) (hq : Measurable q) (hν : ν ≤ L • σ)
+  (hmass : ∀ (a : G), ∫⁻ (u : V), K a u ∂σ ≤ A)
+  (hsupp : ∀ (a : G), ∀ᵐ (z : V) ∂ν, ∀ (u : V), K a u ≠ 0 → L ≤ C * q (u - z)) :
+  ∫⁻ (x : G), ∫⁻ (z : V), ∫⁻ (u : V), K (x + s z) u * R (x + s z) (u - z) ∂σ ∂ν ∂μ ≤
+    C * A * ∫⁻ (a : G), ∫⁻ (v : V), q v * R a v ∂σ ∂μ
+'Centres.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Defect.nonneg {q B r s : ℝ} (hq : 1 ≤ q) (hB : 0 ≤ B) (hr : 0 ≤ r) (hs : s ≤ r) : 0 ≤ Defect.J q B r s
+'Defect.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Defect.integrable.{u_1, u_2} {q : ℝ} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Ω : Type u_2}
+  [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {F : Ω → E}
+  (hF : MeasureTheory.Integrable F μ) (hpow : MeasureTheory.Integrable (fun x => ‖F x‖ ^ q) μ) (e : E) (B : ℝ) :
+  MeasureTheory.Integrable (fun x => Defect.J q B ‖F x‖ (inner ℝ e (F x))) μ
+'Defect.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Defect.average.{u_1, u_2} {q B : ℝ} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Ω : Type u_2}
+  [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {F : Ω → E} {e : E}
+  [CompleteSpace E] (hq : 1 ≤ q) (hF : MeasureTheory.Integrable F μ)
+  (hpow : MeasureTheory.Integrable (fun x => ‖F x‖ ^ q) μ) (hB : B = ∫ (x : Ω), ‖F x‖ ∂μ) (he : ‖e‖ = 1)
+  (hdir : ∫ (x : Ω), F x ∂μ = ‖∫ (x : Ω), F x ∂μ‖ • e) :
+  ∫ (x : Ω), Defect.J q B ‖F x‖ (inner ℝ e (F x)) ∂μ ≤ ∫ (x : Ω), ‖F x‖ ^ q ∂μ - ‖∫ (x : Ω), F x ∂μ‖ ^ q
+'Defect.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Defect.pointwise.{u_1} {q B : ℝ} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {f e v : E} {φ : E → ℝ}
+  {L : ℝ} (hq : 1 ≤ q) (hB : 0 ≤ B) (he : ‖e‖ = 1) (hv : ‖v‖ = 1) (hf : f = ‖f‖ • v) (hφ : 0 ≤ φ v) (hφ' : φ v ≤ 1)
+  (hL : 0 ≤ L) (hlip : |φ e - φ v| ≤ L * ‖e - v‖) :
+  B ^ ((q - 1) / 2) * √‖f‖ * φ e ≤ ‖f‖ ^ (q / 2) * φ v + (1 + 2 * L) * √(Defect.J q B ‖f‖ (inner ℝ e f))
+'Defect.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spatial.condensed (w : ℕ → ℝ) (hw : Antitone w) (h0 : 0 ≤ w 0) (m : ℕ) :
+  ∑ k ∈ Finset.range (m + 1), 2 ^ k * w (2 ^ k) ≤ 2 * ∑ i ∈ Finset.range (2 ^ m), w i
+'Spatial.condensed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spatial.prefix (x w : ℕ → ℝ) (C : ℝ) (n : ℕ) (prefixBound : ∀ k ≤ n, ∑ i ∈ Finset.range k, x i ≤ C * ↑k)
+  (nonneg : ∀ (i : ℕ), 0 ≤ w i) (decr : ∀ (i : ℕ), w (i + 1) ≤ w i) :
+  ∑ i ∈ Finset.range n, w i * x i ≤ C * ∑ i ∈ Finset.range n, w i
+'Spatial.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spatial.complement.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x y e a : E) (he : ‖e‖ ≤ 1)
+  (ha : ‖a‖ ≤ 1) (support : inner ℝ e (x + y) = ‖x + y‖) :
+  ‖x‖ - inner ℝ e x ≤ ‖x‖ + ‖y‖ - ‖x + y‖ ∧ ‖x‖ + ‖y‖ - ‖x + y‖ ≤ ‖x‖ - inner ℝ a x + (‖y‖ - inner ℝ a y)
+'Spatial.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spatial.interpolate (f g F G a b c : ℝ) (hfg : 0 < f) (hg : 0 < g) (hab : a ≤ b) (hc : 0 < c) (hc' : c ≤ 1)
+  (hF : c * f ≤ F) (hG : c * g ≤ G) (low : f ≤ b * g) (high : a * G ≤ F) :
+  ∃ t ∈ Set.Icc 0 1,
+    have u := (1 - t) * f + t * F;
+    have v := (1 - t) * g + t * G;
+    a * v ≤ u ∧ u ≤ b * v ∧ c * f ≤ u ∧ c * g ≤ v
+'Spatial.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spatial.attainment (f g : ℝ → ℝ) (h : ℝ) (hh : 0 < h) (hs : h ≤ 1) (hf : ContinuousOn f (Set.Icc (-h) h))
+  (hg : ContinuousOn g (Set.Icc (-h) h)) (err : ∀ u ∈ Set.Icc (-h) h, |f u - 1| ≤ h / 4 ∧ |g u - (1 + u)| ≤ h / 4) :
+  ∃ u ∈ Set.Icc (-h) h, f u = g u ∧ 3 / 4 ≤ f u
+'Spatial.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mixing.crossing_cost.{u_1, u_2, u_3} {X : Type u_1} {I : Type u_2} {J : Type u_3} [MeasurableSpace X]
+  {μ : MeasureTheory.Measure X} (levels : Finset I) (later : I → Finset J) (hit : I → J → Set X) (band : I → ℕ → Set X)
+  (r f : I → X → ENNReal) (C : ENNReal) (hm : ∀ k ∈ levels, ∀ m ∈ later k, MeasurableSet (hit k m))
+  (hd : ∀ k ∈ levels, (↑(later k)).PairwiseDisjoint (hit k)) (hf : ∀ k ∈ levels, Measurable (f k))
+  (cover : ∀ k ∈ levels, ⋃ m ∈ later k, hit k m ⊆ ⋃ n, band k n)
+  (rate : ∀ k ∈ levels, ∀ (n : ℕ), ∀ x ∈ band k n, r k x ≤ ENNReal.ofReal ((1 / 2) ^ n))
+  (estimate : ∀ k ∈ levels, ∀ (n : ℕ), ∫⁻ (x : X) in band k n, f k x ∂μ ≤ ENNReal.ofReal (↑n + 1) * C) :
+  ∑ k ∈ levels, ∑ m ∈ later k, ∫⁻ (x : X) in hit k m, r k x * f k x ∂μ ≤ ↑levels.card * (4 * C)
+'Mixing.crossing_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Planar.cell_energy.{u_1, u_2, u_3, u_4} {I : Type u_1} {P : Type u_2} {K : Type u_3} {H : Type u_4}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] (cells : Finset I) (pos : Finset P) (colours : Finset K)
+  (inside outside : Finset (I × P)) (hi : inside ⊆ cells ×ˢ pos) (ho : outside ⊆ cells ×ˢ pos) (colour : I × P → K)
+  (hc : ∀ i ∈ inside, colour i ∈ colours) (x : I × P → H) (u : H) (m : ℝ) (hu : ‖u‖ ^ 2 = m)
+  (diag : ∀ i ∈ inside, ‖x i‖ ^ 2 = m)
+  (diff : ∀ i ∈ inside, ∀ j ∈ inside, colour i = colour j → i.1 ≠ j.1 → ↑cells.card * ‖inner ℂ (x i) (x j)‖ ≤ m)
+  (small : ∀ i ∈ outside, ↑cells.card * ‖inner ℂ (x i) u‖ ≤ m) :
+  ∑ i ∈ inside, ‖inner ℂ (x i) u‖ ^ 2 + ∑ i ∈ outside, ‖inner ℂ (x i) u‖ ^ 2 ≤
+    (2 * ↑colours.card + 1) * ↑pos.card * m ^ 2
+'Planar.cell_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cone.height.{u_1} {Ω : Type u_1} {m : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {ℱ : MeasureTheory.Filtration ℕ m} {H : ℕ → Ω → ℝ}
+  (mart : MeasureTheory.Martingale H ℱ μ) (n : ℕ) (T : ℝ) (hT : 1 < T) (start : ∀ (w : Ω), H 0 w = 1)
+  (nn : ∀ (i : ℕ) (w : Ω), 0 ≤ H i w) (growth : ∀ (i : ℕ) (w : Ω), H (i + 1) w ≤ 3 / 2 * H i w)
+  (hi : MeasureTheory.Integrable (fun w => √(H n w)) μ) (small : √T * ∫ (w : Ω), √(H n w) ∂μ ≤ 1 / 4) :
+  have A := {w | ∃ i ≤ n, T ≤ H i w};
+  1 / (2 * T) ≤ μ.real A ∧ μ.real A ≤ 1 / T
+'Cone.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cone.inward.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z b : E) (u : ℝ) (hz : 0 < ‖z‖)
+  (hb : ‖b‖ = 1) (hu : 0 ≤ u) (hub : u ≤ inner ℝ z b) : u * inner ℝ z b / (2 * ‖z‖) ≤ ‖z‖ - ‖z - u • b‖
+'Cone.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Individual.simultaneous.{u_1, u_2} {X : Type u_1} {ι : Type u_2} [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [CompleteSpace X] [Countable ι] (D : Set X) (dens : Dense D) (F : ι → X → ENNReal)
+  (op : ∀ (i : ι) (n : ℕ), IsOpen {x | ↑n < F i x}) (high : ∀ (i : ι) (n : ℕ), ∃ x, ‖x‖ ≤ 1 ∧ ↑n < F i x)
+  (grow : ∀ (i : ι) (k : ℕ), 0 < k → ∀ (v : X), F i (↑k • v) ≤ ↑k * F i v)
+  (shift : ∀ (i : ι), ∀ p ∈ D, ∃ C, ∀ (v : X), F i v ≤ F i (p + v) + ↑C) :
+  IsGδ {x | ∀ (i : ι), F i x = ⊤} ∧ Dense {x | ∀ (i : ι), F i x = ⊤}
+'Individual.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]

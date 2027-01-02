@@ -185,5 +185,20 @@
     "project": "New Mathematics",
     "short_name": "Ornstein",
     "catalogue": "new-mathematics/NM-009-Ornstein/README.md"
+  },
+  {
+    "number": "NM-013",
+    "title": "Directional maximal inequalities away from the wave cone",
+    "doi": "10.5281/zenodo.25895346",
+    "pdf_sha256": "cef79bad85877e9c3380b48b8383b17d6d5d650003c95319d1b9b3f8aebb4d24",
+    "guide": "papers/NM-013/EVIDENCE.md",
+    "scope": "Lean verifies selected arguments on maximal products, frequency lines, changes of centre, planar windows, crossings and simultaneous divergence. Python and Wolfram Language test finite examples. Theorems 1.1–1.5, including the classification of singular directions, remain written proofs.",
+    "software_doi": "10.5281/zenodo.25895348",
+    "software_file": "Ahmed-Wave-supplement-1.1.zip",
+    "software_sha256": "07d8d66e7c0d5f38274c6e1037f63a9e7837193efedf1f40a493dc2c7609ed9e",
+    "manuscript_id": "NM-013",
+    "project": "New Mathematics",
+    "short_name": "Wave",
+    "catalogue": "new-mathematics/NM-013-Wave/README.md"
   }
 ]

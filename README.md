@@ -2,7 +2,7 @@
 
 **Sohail Ahmed** · The Open University, United Kingdom · [ORCID](https://orcid.org/0009-0001-1404-9484)
 
-Twelve preprints in two research programmes. GPT-6.3 Astra was used for development, computation, proof-writing, and drafting; Claude Opus 5.6 was used for successive reviews; and lean, mathematica, and python were used for verification.
+Thirteen preprints in two research programmes. GPT-6.3 Astra was used for development, computation, proof-writing and drafting. Claude Opus 5.6 provided successive reviews. OpenAI Codex helped develop arguments and prepare checks for NM-013. The verification guides describe which results were checked with Lean, Mathematica and Python.
 
 **Select a title to open the PDF.** Use *Paper DOI* to cite the mathematics and *Software DOI* for the corresponding code and verification files.
 
@@ -11,6 +11,12 @@ Twelve preprints in two research programmes. GPT-6.3 Astra was used for developm
 <a name="evidence-by-paper"></a>
 
 ## New Mathematics · Analysis and probability
+
+### NM-013 · [Directional maximal inequalities away from the wave cone](papers/NM-013/13-Ahmed-Wave-v1.pdf)
+
+**The signs of two components can change the growth rate of a maximal inequality.** For the constraint $(X^4,Y^2)$, weighting by the absolute product of the unit components gives log *N* / log log *N*. Counting only the positive part of the product brings the rate down to log log *N*.
+
+[Paper DOI](https://doi.org/10.5281/zenodo.25895346) · [Software DOI](https://doi.org/10.5281/zenodo.25895348) · [Theorems](#nm-013-results)
 
 ### NM-009 · [Anisotropic Ornstein inequalities without a parity assumption](papers/NM-009/09-Ahmed-Qualitative-v1.pdf)
 
@@ -93,6 +99,18 @@ Twelve preprints in two research programmes. GPT-6.3 Astra was used for developm
 ## Theorem guide
 
 The numbers below refer to the linked editions. Each verification guide explains what the accompanying checks cover.
+
+### NM-013 results
+
+**Directional maximal inequalities away from the wave cone** · [Four growth rates](new-mathematics/NM-013-Wave/) · [Verification guide](papers/NM-013/EVIDENCE.md)
+
+**Theorem 1.1.** Weighting by a power of the normalised symbol minimum gives a strong L¹ bound without a rank assumption. Powers above *d* + 1 suffice in dimension *d* ≥ 2. For equal dilation weights in the plane, powers above two suffice. The optimal general threshold remains open.
+
+**Theorem 1.2.** On the two-torus the paper determines which directions can occur in the singular part of a constrained measure. Whether exceptional lines contain integer frequencies matters. A nonzero purely singular measure with constant direction exists exactly when that direction lies in the kernel along a whole integer line.
+
+**Theorem 1.3 and Corollary 10.4.** For rows of two even powers with matching weighted degrees, put $t=\max(v_1v_2,0)$. With $a$ bounded, nonnegative and nondecreasing, the test $t\,a(t)$ is uniformly bounded precisely when $\int_0^{1/2} a(t)\,dt/t$ converges. When the integral diverges, a residual set of constrained L¹ fields has a maximum with infinite integral on every nonempty open set.
+
+**Theorems 1.4–1.5.** A summable oscillation condition extends the results to other averages, including dyadic balls and boxes. Over all lengths, separate sums measure the costs of angular and kernel regularity. One kernel for each prescribed modulus attains their combined bound for the quadratic row.
 
 <a name="nm-009--anisotropic-ornstein-inequalities-without-a-parity-assumption"></a>
 

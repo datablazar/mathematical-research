@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 unset PYTHONOPTIMIZE PYTHONPATH PYTHONHOME
 python3 -I -B integrity.py
 case "${1-all}" in
-  all) set -- 01 02 03 04 05 06 07 08 09 10 NM-011 NM-009 ;;
+  all) set -- 01 02 03 04 05 06 07 08 09 10 NM-011 NM-009 NM-013 ;;
   lean)
     test "$#" = 2 || exit 2
     sh papers/02/supplement/lean/priority/replay-priority.sh "$2"

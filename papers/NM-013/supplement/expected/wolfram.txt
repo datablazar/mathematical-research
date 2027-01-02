@@ -1,0 +1,101 @@
+arc.wls
+Joint zero only at the origin. One sign alone has nonzero zeros.
+Arc integral log(m/4) for m>4, vanishing at m=4.
+Fejer coefficient identity passed through order 32.
+Kernels.wls
+Orders a=2 through 10. First nonmatching derivative at order 2a-1.
+Six factors or fewer at a=8. The degree-15 jump sums geometrically.
+Anisotropic example. Constant rank, homogeneous idempotent projection, positive weight at (1,1) kernel and no positive-weight line.
+Products.wls
+Degree-two majorant passes on [-1,1]. Mean 23/24.
+Five factors at ratios three, four and five, zero and rational complex phases. Ratio two breaks the mixed recurrence.
+Final square inequality. Lower bound n/47 with normalised measure.
+Stress.wls
+Mathematica   Exact checks except the labelled stress test
+PASS  beta=3/2 exact collisions
+PASS  ratio descends to 1 from above
+PASS  relative inverse estimate, including q near 1
+High-precision beta=2, exponents 1,12,32,64,100. Max log shift = 6.545454545454545455`7.*^-40
+PASS  perturbed inverse stress
+PASS  mixed row degrees including zero
+PASS  merging roots of a real sum of squares
+PASS  complex roots to real arms by modulus
+PASS  translated tail at every dilation
+PASS  near region in the other coordinate
+PASS  normalised layer integral = 2 + log K
+PASS  derivative for comparison of a power with inverse log
+PASS  cone and line split in the example
+PASS  exact differential lift
+All checks passed.
+Critical.wls
+PASS  running maximum below record
+PASS  running maximum above record
+PASS  endpoint tangent and bounded slope
+PASS  endpoint potential, all nonnegative arguments
+PASS  from changes of scores to changes of square roots
+PASS  signed minimum and predictable drift
+PASS  rescaled determinant isolates change of ratio
+PASS  sum of rescaled forcing costs
+PASS  general filter, 176 pairs of orders
+PASS  deleted factors leave uncancelled jets
+PASS  contraction factors after one difference
+PASS  matched through order 14 and a genuine jump at 15
+PASS  direct dyadic jets, orders 2,4,6,8,10,12
+PASS  uncorrected single difference fails after division
+PASS  lift on both families, p and q even through 12
+PASS  different signs off the axes
+PASS  irrational branch
+PASS  complex directions at the axis, odd orders 3 through 23
+All checks passed.
+Powers.wls
+PASS  two power gaps by coefficient signs for 14 rational powers
+PASS  zero arguments and unit power
+PASS  weighted exponents, whole interval
+PASS  upper-branch cutoff integral and radial derivative
+PASS  cutoff contact, including the endpoint q=1
+PASS  positive quadrant cutoff with order exchange
+PASS  nested open boxes and shifted box inclusion
+PASS  delay mass and moment
+All checks passed.
+Local.wls
+PASS  mixed weighted degrees and the two frequency signs
+PASS  row normalisation on an annulus away from zeros
+PASS  dual moment matrices through degree seven
+PASS  rescaled moments cancel and unscaled first moments detect errors
+PASS  short and delayed successors, delays one to sixty-four
+PASS  Dini tail summation for arbitrary finite masses
+PASS  compact envelope exponent and tail under rescaling
+All checks passed.
+Annuli.wls
+PASS  dyadic shell exponents on both sides of the split
+PASS  absorption, including the equality case
+PASS  outer region pays the polynomial tail
+PASS  planar factors, repeated, conjugate and close poles
+PASS  one-sided exponential has the required Fourier sign
+PASS  weighted homogeneity and opposite-frequency conjugation
+PASS  pairing limit and nonzero moments through order 24
+PASS  parabolic test exponent and vanishing-order requirement
+All checks passed.
+Quotient.wls
+Running maximum slack at s=1 and its derivative factored exactly.
+One-sided quotient controls passed = 144. Removed-last-odd-root controls detected = 144.
+Dyadic cost sum equals 4.
+PASS
+Spatial.wls
+PASS  Affine field
+PASS  Differential constraint
+PASS  Half < t h / delta < 2
+PASS  Whole selected square lies in affine region
+PASS  Angle intervals disjoint
+PASS  Unselected columns farther than 5 h
+PASS  Unselected rows farther than 9 h
+PASS  Those separations exclude the support
+PASS  No translated support meets a sample
+PASS  Endpoint gap survives uniform component errors
+PASS  Error absorbed by column weight for h >= 8 delta
+Fejer second moment   PASS
+post-exclusion ratio   PASS
+strict margin throughout band   PASS
+wrong centre delta=t misses lower edge   PASS
+sweep, ratio z at most one   PASS
+These are scalar checks only.
